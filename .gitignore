@@ -1,0 +1,25 @@
+# Personal notes: never publish these
+private/
+
+# Packages and temporary build files
+node_modules/
+build/.book.html
+*.log
+
+# Secrets
+.env
+.env.*
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Windows and macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Office lock files
+~$*

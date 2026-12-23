@@ -1,0 +1,10 @@
+{
+  "series": "Engineering interview guides",
+  "author": "Devinder Yadav",
+  "books": [
+    { "file": "guides/ef-core.md", "pdf": "pdf/EF-Core.pdf" },
+    { "file": "guides/sql-server.md", "pdf": "pdf/SQL-Server.pdf" },
+    { "file": "guides/csharp-aspnet-core.md", "pdf": "pdf/CSharp-ASPNET-Core.pdf" },
+    { "file": "guides/angular.md", "pdf": "pdf/Angular.pdf" }
+  ]
+}

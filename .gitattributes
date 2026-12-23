@@ -1,0 +1,11 @@
+# Same line endings on every computer
+* text=auto
+*.md text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.cmd text eol=crlf
+
+# Never change these
+*.pdf binary

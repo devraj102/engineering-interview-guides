@@ -1,0 +1,23 @@
+{
+  "name": "engineering-interview-guides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interview guides in Markdown, printed as A4 books",
+  "scripts": {
+    "build": "node build/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-anchor": "^10.1.0",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^26.3.0"
+  }
+}
