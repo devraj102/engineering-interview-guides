@@ -60,7 +60,7 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
 | [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | SNS and EventBridge | Completed |
-| Async, await and threads | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Planned |
+| [Async and await in ASP.NET Core](topics/dotnet/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Completed |
 | OOP and SOLID | Interfaces, abstract classes, inheritance and composition, the five principles | Dependency injection | Planned |
 | Memory and garbage collection | Stack and heap, generations, leaks, disposal | Dependency injection, Async and await | Planned |
 | Collections and LINQ | Choosing a collection, deferred execution, hidden costs | None yet | Planned |

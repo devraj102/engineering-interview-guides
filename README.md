@@ -13,6 +13,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | Topic | Covers | Read | Print |
 | --- | --- | --- | --- |
 | Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 84 pages](pdf/Dependency-Injection.pdf) |
+| Async and await in ASP.NET Core | Small lessons: what runs first, tasks, blocked threads, several calls, errors, cancellation, time limits, background work, shared data, limits, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/async-await.md) | [PDF, 62 pages](pdf/Async-Await.pdf) |
 
 ### AWS
 

@@ -79,5 +79,6 @@ Page counts from December 2026:
 | --- | --- | --- |
 | `topics/dotnet/dependency-injection.md` | 84 | Approved |
 | `topics/aws/lambda-api-gateway.md` | 65 | Same method |
+| `topics/dotnet/async-await.md` | 62 | Small lessons, waiting for the owner's review |
 
 The next topics are in `CURRICULUM.md`, in learning order for each subject. Write them one at a time.
