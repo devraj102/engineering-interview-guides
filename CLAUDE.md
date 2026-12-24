@@ -77,6 +77,7 @@ Page counts from December 2026:
 | Guide | Pages | Style |
 | --- | --- | --- |
 | `topics/dotnet/dependency-injection.md` | 71 | Approved |
+| `topics/dotnet/async-await.md` | 77 | Same method |
 | `topics/aws/sqs.md` | 53 | Same method, still without the spoken examples, answer points and Brush up |
 | `topics/aws/sns-eventbridge.md` | 68 | Same method |
 

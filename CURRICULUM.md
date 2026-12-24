@@ -28,6 +28,7 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | Retries, timeouts and overload | System Design | AWS: the retry rules of each service. .NET: the libraries. |
 | Event filtering and routing | AWS | System Design: when to route by content. |
 | Dependency injection | .NET | Frontend: the injector of Angular. |
+| Threads, tasks and cancellation | .NET | System Design: how many requests are in progress, and timeouts between services. |
 | Transactions, isolation and locking | SQL and Databases | .NET: how EF Core uses them. |
 
 ## Guides
@@ -36,6 +37,8 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
+| How to answer a design question | Requirements, estimates, a first design, going deeper | None yet | Planned |
+| Microservices | Borders, ownership of data, communication, when not to split | SQS, SNS and EventBridge | Planned |
 | Caching | Where to cache, expiry, stale data, stampedes | None yet | Planned |
 | Outbox and saga | Dual writes, outbox, inbox, undoing steps | SQS, SNS and EventBridge | Planned |
 | Designing for failure | Timeouts, retries, idempotency, delivery guarantees, overload | SQS, SNS and EventBridge | Planned |
@@ -46,7 +49,8 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | --- | --- | --- | --- |
 | [Amazon SQS](topics/aws/sqs.md) | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Completed |
 | [Amazon SNS and EventBridge](topics/aws/sns-eventbridge.md) | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Completed |
-| Lambda | Running functions, events, concurrency | SQS, SNS and EventBridge | Planned |
+| Lambda and API Gateway | Running functions, events, concurrency, HTTP in front of them | SQS, SNS and EventBridge | Planned |
+| ECS and containers | Images, tasks and services, scaling, deployments | None yet | Planned |
 | IAM | Identities, policies, roles | None yet | Planned |
 | VPC | Networks, routing, security groups | None yet | Planned |
 | DynamoDB | Keys, access patterns, capacity | None yet | Planned |
@@ -56,18 +60,21 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
 | [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | SNS and EventBridge | Completed |
+| [Async, await and threads](topics/dotnet/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Completed |
+| OOP and SOLID | Interfaces, abstract classes, inheritance and composition, the five principles | Dependency injection | Planned |
+| Memory and garbage collection | Stack and heap, generations, leaks, disposal | Dependency injection, Async and await | Planned |
+| Collections and LINQ | Choosing a collection, deferred execution, hidden costs | None yet | Planned |
 | Middleware | The request pipeline and its order | Dependency injection | Planned |
-| Async and await | Tasks, threads, cancellation, deadlocks | Dependency injection | Planned |
 | Authentication | Sign-in, tokens, cookies, policies | None yet | Planned |
-| EF Core tracking and performance | Change tracking, loading, query cost | Dependency injection | Planned |
+| Web API design | Resources, status codes, versions, errors, paging | None yet | Planned |
+| EF Core | Change tracking, loading, query cost | Dependency injection | Planned |
 
 ### SQL and Databases
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| Indexes | How indexes are built, chosen and paid for | None yet | Planned |
-| Execution plans | Reading plans, estimates, statistics | None yet | Planned |
-| Locking | Transactions, isolation levels, blocking, deadlocks | None yet | Planned |
+| Indexes and execution plans | How indexes are built, chosen and paid for, reading plans, statistics | None yet | Planned |
+| Transactions and locking | Transactions, isolation levels, blocking, deadlocks | None yet | Planned |
 
 ### Frontend Engineering
 
@@ -80,7 +87,6 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| Language models | Tokens, context, sampling, limits | None yet | Planned |
-| Embeddings | Meaning as numbers, similarity search | None yet | Planned |
-| RAG | Chunking, retrieval, ranking, evaluation | None yet | Planned |
-| Agents | Tools, loops, memory, safety | None yet | Planned |
+| Language models and prompts | Tokens, context, sampling, limits, prompts | None yet | Planned |
+| Embeddings and RAG | Meaning as numbers, similarity search, chunking, ranking, evaluation | None yet | Planned |
+| Agents | Tools, skills, the harness, memory, several agents, safety | None yet | Planned |

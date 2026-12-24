@@ -3,6 +3,7 @@
   "author": "Devinder Yadav",
   "books": [
     { "file": "topics/dotnet/dependency-injection.md", "pdf": "pdf/Dependency-Injection.pdf", "contents": ["Experiment", "Problem"], "compact": true },
+    { "file": "topics/dotnet/async-await.md", "pdf": "pdf/Async-Await.pdf", "contents": ["Experiment", "Problem"], "compact": true },
     { "file": "topics/aws/sqs.md", "pdf": "pdf/AWS-SQS.pdf", "contents": ["Experiment", "Problem"], "compact": true },
     { "file": "topics/aws/sns-eventbridge.md", "pdf": "pdf/AWS-SNS-EventBridge.pdf", "contents": ["Experiment", "Problem"], "compact": true }
   ]
