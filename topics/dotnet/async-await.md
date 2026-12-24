@@ -80,6 +80,8 @@ app.MapGet("/sync", () =>
 });
 ```
 
+In ASP.NET Core, lines such as `app.MapGet` stand in the file `Program.cs`, which needs no class around it. Other code in this guide stands in a class.
+
 `Thread.Sleep(1000)` stands for the slow call. It means: wait here for one second.
 
 ### The problem
@@ -178,20 +180,28 @@ This kind of waiting has a name: **input and output**, or **I/O**. The processor
 **Objective.** See the order in which the lines run.
 
 ```csharp
-async Task<int> GetPriceAsync()
+class Program
 {
-    Console.WriteLine("2. Ask the shipping company");
-    await Task.Delay(1000);
-    Console.WriteLine("4. The answer is here");
-    return 5;
-}
+    static async Task Main()
+    {
+        Console.WriteLine("1. Start");
+        Task<int> task = GetPriceAsync();
+        Console.WriteLine("3. I have a task, but no price yet");
+        int price = await task;
+        Console.WriteLine($"5. The price is {price}");
+    }
 
-Console.WriteLine("1. Start");
-Task<int> task = GetPriceAsync();
-Console.WriteLine("3. I have a task, but no price yet");
-int price = await task;
-Console.WriteLine($"5. The price is {price}");
+    static async Task<int> GetPriceAsync()
+    {
+        Console.WriteLine("2. Ask the shipping company");
+        await Task.Delay(1000);
+        Console.WriteLine("4. The answer is here");
+        return 5;
+    }
+}
 ```
+
+This is a complete program, and it starts in `Main`. You can copy it and run it.
 
 **Predict.** The texts already have numbers. Cover them, and ask yourself: which text comes directly after "Ask the shipping company"?
 
@@ -258,15 +268,73 @@ app.MapGet("/who/{id}", async (int id) =>
 We sent 40 requests at the same moment. Here are three of them:
 
 ```text
-request 1 before: thread 10
-request 1 after:  thread 9
-request 4 before: thread 11
-request 4 after:  thread 9
-request 12 before: thread 14
-request 12 after:  thread 14
+request 1 before: thread 9
+request 1 after:  thread 11
 ```
 
 So don't store anything on "your" thread. After an `await`, you may be on another one. If data must follow the request, pass it as a parameter. The type `AsyncLocal<T>` can also carry it across an `await`.
+
+### A calls B, then C
+
+Real code is rarely one method. Here, `A` calls `B`, and later `C`. Think of `B` and `C` as two database queries. `Say` prints a text with the second in front of it.
+
+```csharp
+class Program
+{
+    static System.Diagnostics.Stopwatch clock = new();
+
+    static async Task Main()
+    {
+        clock.Start();
+        await A();
+    }
+
+    static async Task A()
+    {
+        Say("A starts");
+        await B();
+        await C();
+        Say("A ends");
+    }
+
+    static async Task B()
+    {
+        Say("B starts");
+        await Task.Delay(1000);              // an I/O operation
+        Say("B ends");
+    }
+
+    static async Task C()
+    {
+        Say("C starts");
+        await Task.Delay(1000);              // another I/O operation
+        Say("C ends");
+    }
+
+    static void Say(string text) =>
+        Console.WriteLine($"{clock.Elapsed.TotalSeconds:0} s  {text}");
+}
+```
+
+```text
+0 s  A starts
+0 s  B starts
+1 s  B ends
+1 s  C starts
+2 s  C ends
+2 s  A ends
+```
+
+1. `A` calls `B`. The thread goes into `B`.
+2. `B` starts the I/O operation and reaches its `await`.
+3. The operation isn't finished, so `B` pauses, and then `A` pauses.
+4. **Now** the thread is free.
+5. The I/O operation completes. A free thread continues `B`, maybe a different one.
+6. `B` finishes, so `A` continues and calls `C`.
+7. The same happens again: `C` pauses, and the thread is free.
+8. `C` finishes, and then `A` finishes.
+
+While the I/O is running, **no thread is working on it or waiting for it**.
 
 ### Remember
 
@@ -348,22 +416,29 @@ Asking the shipping company takes a second each time. But the price for a city r
 **Objective.** See what a task looks like when the answer is already there.
 
 ```csharp
-var saved = new Dictionary<string, int>();
-
-async Task<int> GetPriceAsync(string city)
+class Program
 {
-    if (saved.TryGetValue(city, out var price)) return price;
-    await Task.Delay(1000);
-    saved[city] = 5;
-    return 5;
+    // the prices that we already know
+    static Dictionary<string, int> saved = new();
+
+    static async Task Main()
+    {
+        Task<int> first = GetPriceAsync("Delhi");
+        Console.WriteLine($"First call, already finished?  {first.IsCompleted}");
+        await first;
+
+        Task<int> second = GetPriceAsync("Delhi");
+        Console.WriteLine($"Second call, already finished? {second.IsCompleted}");
+    }
+
+    static async Task<int> GetPriceAsync(string city)
+    {
+        if (saved.TryGetValue(city, out var price)) return price;
+        await Task.Delay(1000);
+        saved[city] = 5;
+        return 5;
+    }
 }
-
-Task<int> first = GetPriceAsync("Delhi");
-Console.WriteLine($"First call, already finished?  {first.IsCompleted}");
-await first;
-
-Task<int> second = GetPriceAsync("Delhi");
-Console.WriteLine($"Second call, already finished? {second.IsCompleted}");
 ```
 
 **Predict.** `IsCompleted` says whether a task is finished. We look directly after each call. What do the two lines print?
@@ -401,10 +476,13 @@ This dictionary is fine for one caller. If many requests share it, use a `Concur
 We have an async method:
 
 ```csharp
-static async Task<string> GetPriceAsync()
+public static class Shipping
 {
-    await Task.Delay(1000);        // the shipping company needs one second
-    return "Shipping: 5 euros";
+    public static async Task<string> GetPriceAsync()
+    {
+        await Task.Delay(1000);        // the shipping company needs one second
+        return "Shipping: 5 euros";
+    }
 }
 ```
 
@@ -413,7 +491,7 @@ Now an old method, which isn't async, needs the price. It gets a task, but it wa
 ```csharp
 app.MapGet("/result", () =>
 {
-    return GetPriceAsync().Result;
+    return Shipping.GetPriceAsync().Result;
 });
 ```
 
@@ -479,7 +557,7 @@ Use `await`, and make the calling method async too:
 ```csharp
 app.MapGet("/good", async () =>
 {
-    return await GetPriceAsync();
+    return await Shipping.GetPriceAsync();
 });
 ```
 
@@ -509,9 +587,15 @@ The object that brings the code back to that thread is called the **synchronizat
 The product page needs three things: the stock, the shipping price and the reviews.
 
 ```csharp
-var stock = await GetStockAsync();        // 0.3 s
-var price = await GetPriceAsync();        // 0.5 s
-var reviews = await GetReviewsAsync();    // 0.4 s
+class ProductPage
+{
+    async Task LoadAsync()
+    {
+        var stock = await GetStockAsync();        // 0.3 s
+        var price = await GetPriceAsync();        // 0.5 s
+        var reviews = await GetReviewsAsync();    // 0.4 s
+    }
+}
 ```
 
 No thread is blocked. And still, the customer waits 1.2 seconds. Why?
@@ -525,14 +609,43 @@ Each call starts only when the one before is finished. But the price doesn't nee
 Start all three first. Wait afterwards.
 
 ```csharp
-var stockTask = GetStockAsync();
-var priceTask = GetPriceAsync();
-var reviewsTask = GetReviewsAsync();
-await Task.WhenAll(stockTask, priceTask, reviewsTask);
+class Program
+{
+    static async Task Main()
+    {
+        await GetStockAsync();                    // a first run, to warm up
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        await OneAfterAnotherAsync();
+        Console.WriteLine($"One after another: {clock.Elapsed.TotalSeconds:0.0} s");
 
-var stock = await stockTask;
-var price = await priceTask;
-var reviews = await reviewsTask;
+        clock.Restart();
+        await TogetherAsync();
+        Console.WriteLine($"Together:          {clock.Elapsed.TotalSeconds:0.0} s");
+    }
+
+    static async Task OneAfterAnotherAsync()
+    {
+        var stock = await GetStockAsync();        // 0.3 s
+        var price = await GetPriceAsync();        // 0.5 s
+        var reviews = await GetReviewsAsync();    // 0.4 s
+    }
+
+    static async Task TogetherAsync()
+    {
+        var stockTask = GetStockAsync();
+        var priceTask = GetPriceAsync();
+        var reviewsTask = GetReviewsAsync();
+        await Task.WhenAll(stockTask, priceTask, reviewsTask);
+
+        var stock = await stockTask;
+        var price = await priceTask;
+        var reviews = await reviewsTask;
+    }
+
+    static async Task<int> GetStockAsync() { await Task.Delay(300); return 7; }
+    static async Task<int> GetPriceAsync() { await Task.Delay(500); return 5; }
+    static async Task<int> GetReviewsAsync() { await Task.Delay(400); return 12; }
+}
 ```
 
 ```text
@@ -548,13 +661,22 @@ Now it takes as long as the slowest call, which is the price.
 2. `Task.WhenAll` starts nothing. It gives us one task, which is finished when all three are finished.
 3. The three lines at the end don't wait any more. They only take the results out.
 
+### Started first, step by step
+
+Now `A` starts `B` and `C` before it awaits: `await Task.WhenAll(B(), C());`
+
+1. `A` calls `B`. `B` starts its I/O operation, pauses, and gives back a task.
+2. `A` doesn't await yet, so it goes on and calls `C`.
+3. `C` starts its I/O operation, pauses, and gives back a task.
+4. **Now** `A` awaits both tasks. `A` pauses, and the thread is free.
+5. Both operations run during the same time.
+6. When both are finished, `A` continues.
+
 ### When not to do this
 
 - **The second call needs the result of the first.** Then you must wait.
 - **The calls use the same `DbContext`.** That fails, see [lesson 8](#8-one-dbcontext-one-query-at-a-time).
 - **There are many calls.** Three are fine. A thousand can break the other side, see [lesson 14](#14-not-too-many-at-once).
-
-It also has a price. The page is faster, but the other service now gets the calls at the same moment.
 
 ### Two words that are often mixed up
 
@@ -583,13 +705,19 @@ It also has a price. The page is faster, but the other service now gets the call
 A single call is easy. `await` throws the exception, and you catch it as always:
 
 ```csharp
-try
+class ProductPage
 {
-    var price = await GetPriceAsync();
-}
-catch (HttpRequestException)
-{
-    // show the page without a shipping price
+    async Task ShowAsync()
+    {
+        try
+        {
+            var price = await GetPriceAsync();
+        }
+        catch (HttpRequestException)
+        {
+            // show the page without a shipping price
+        }
+    }
 }
 ```
 
@@ -600,25 +728,32 @@ But what if we wait for three calls, and two of them fail?
 **Objective.** See what `Task.WhenAll` does after an error.
 
 ```csharp
-async Task CallAsync(string name, int time, bool works)
+class Program
 {
-    await Task.Delay(time);
-    if (!works) throw new Exception($"{name} failed");
-    Console.WriteLine($"{name} finished");
-}
+    static async Task Main()
+    {
+        var all = Task.WhenAll(
+            CallAsync("Stock", 100, works: false),
+            CallAsync("Price", 200, works: false),
+            CallAsync("Reviews", 300, works: true));
+        try
+        {
+            await all;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Caught: {ex.Message}");
+            var count = all.Exception!.InnerExceptions.Count;
+            Console.WriteLine($"All errors: {count}");
+        }
+    }
 
-var all = Task.WhenAll(
-    CallAsync("Stock", 100, works: false),
-    CallAsync("Price", 200, works: false),
-    CallAsync("Reviews", 300, works: true));
-try
-{
-    await all;
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"Caught: {ex.Message}");
-    Console.WriteLine($"All errors: {all.Exception!.InnerExceptions.Count}");
+    static async Task CallAsync(string name, int time, bool works)
+    {
+        await Task.Delay(time);
+        if (!works) throw new Exception($"{name} failed");
+        Console.WriteLine($"{name} finished");
+    }
 }
 ```
 
@@ -647,10 +782,13 @@ Second, we caught one error, but there were two. `await` throws only one of them
 A product page without reviews is still useful. So handle the error inside the call that may fail:
 
 ```csharp
-async Task<int> GetReviewsOrZeroAsync()
+class ProductPage
 {
-    try { return await GetReviewsAsync(); }
-    catch (HttpRequestException) { return 0; }
+    async Task<int> GetReviewsOrZeroAsync()
+    {
+        try { return await GetReviewsAsync(); }
+        catch (HttpRequestException) { return 0; }
+    }
 }
 ```
 
@@ -661,19 +799,38 @@ Now `Task.WhenAll` doesn't see this error, and the page is shown.
 Sometimes the other results are worthless after one error. Then give all calls the same token, and let the failing call cancel it:
 
 ```csharp
-using var stopAll = new CancellationTokenSource();
-
-async Task CallAsync(string name, int time, bool works)
+class Program
 {
-    try
+    static CancellationTokenSource stopAll = new();
+
+    static async Task Main()
     {
-        await Task.Delay(time, stopAll.Token);
-        if (!works) throw new Exception($"{name} failed");
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            await Task.WhenAll(
+                CallAsync("Reviews", 5000, works: true),
+                CallAsync("Stock", 100, works: false));
+        }
+        catch (Exception e)
+        {
+            var seconds = clock.Elapsed.TotalSeconds;
+            Console.WriteLine($"{e.Message} after {seconds:0.0} s");
+        }
     }
-    catch
+
+    static async Task CallAsync(string name, int time, bool works)
     {
-        stopAll.Cancel();                  // tell the others
-        throw;
+        try
+        {
+            await Task.Delay(time, stopAll.Token);
+            if (!works) throw new Exception($"{name} failed");
+        }
+        catch
+        {
+            stopAll.Cancel();                  // tell the others
+            throw;
+        }
     }
 }
 ```
@@ -704,9 +861,14 @@ You may also meet `Task.WhenAny`. It's finished when the **first** task is finis
 We learned to start calls together. So why not do the same with two database queries?
 
 ```csharp
-var count = db.Orders.CountAsync();
-var total = db.Orders.SumAsync(o => o.Total);   // the same db object
-await Task.WhenAll(count, total);
+public class OrderReport
+{
+    public static async Task BothAsync(ShopDb db)
+    {
+        var count = db.Orders.CountAsync();
+        var total = db.Orders.SumAsync(o => o.Total);   // the same db object
+        await Task.WhenAll(count, total);
+    }
 ```
 
 ### The problem
@@ -731,19 +893,30 @@ A `DbContext` is made for one piece of work at a time. It has one connection, an
 Usually, simply wait for each query:
 
 ```csharp
-var count = await db.Orders.CountAsync();
-var total = await db.Orders.SumAsync(o => o.Total);
+class OrderReport
+{
+    async Task ShowAsync(ShopDb db)
+    {
+        var count = await db.Orders.CountAsync();
+        var total = await db.Orders.SumAsync(o => o.Total);
+    }
+}
 ```
 
 This is the normal way. If the queries are slow, and only then, give each its own `DbContext`:
 
 ```csharp
-await using var db1 = await factory.CreateDbContextAsync();
-await using var db2 = await factory.CreateDbContextAsync();
+public static async Task<(int, decimal)> BothSafelyAsync(
+    IDbContextFactory<ShopDb> factory)
+{
+    await using var db1 = await factory.CreateDbContextAsync();
+    await using var db2 = await factory.CreateDbContextAsync();
 
-var count = db1.Orders.CountAsync();
-var total = db2.Orders.SumAsync(o => o.Total);
-await Task.WhenAll(count, total);
+    var count = db1.Orders.CountAsync();
+    var total = db2.Orders.SumAsync(o => o.Total);
+    await Task.WhenAll(count, total);
+    return (await count, await total);
+}
 ```
 
 The `factory` is an `IDbContextFactory<ShopDb>`. You register it with `AddDbContextFactory`.
@@ -879,11 +1052,16 @@ In lesson 9, the customer stopped waiting. Now look at the other side: the shipp
 ### The solution: a limit for one call
 
 ```csharp
-static async Task<string> GetRateAsync(HttpClient http, CancellationToken stop)
+public class RateClient
 {
-    using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
-    limit.CancelAfter(TimeSpan.FromSeconds(2));
-    return await http.GetStringAsync("https://rates.example/today", limit.Token);
+    public static async Task<string> GetRateAsync(
+        HttpClient http, CancellationToken stop)
+    {
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        limit.CancelAfter(TimeSpan.FromSeconds(2));
+        return await http.GetStringAsync(
+            "https://rates.example/today", limit.Token);
+    }
 }
 ```
 
@@ -894,18 +1072,24 @@ A `CancellationTokenSource` is the object that can cancel a token. This one is *
 What does the customer see when the two seconds are over? Without a `catch`, an error. But the page is still useful without a price:
 
 ```csharp
-static async Task<string> GetPriceOrDefaultAsync(CancellationToken stop)
+public class PriceService
 {
-    using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
-    limit.CancelAfter(TimeSpan.FromSeconds(2));
-    try
+    public static async Task<string> GetPriceOrDefaultAsync(CancellationToken stop)
     {
-        return await AskShippingCompanyAsync(limit.Token);
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        limit.CancelAfter(TimeSpan.FromSeconds(2));
+        try
+        {
+            return await AskShippingCompanyAsync(limit.Token);
+        }
+        catch (OperationCanceledException) when (!stop.IsCancellationRequested)
+        {
+            return "Price not available";          // our limit, not the customer
+        }
     }
-    catch (OperationCanceledException) when (!stop.IsCancellationRequested)
-    {
-        return "Price not available";          // our limit, not the customer
-    }
+
+    static Task<string> AskShippingCompanyAsync(CancellationToken stop) =>
+        Supplier.AskAsync(5000, stop);
 }
 ```
 
@@ -969,17 +1153,20 @@ After an order, the shop sends a mail. The customer shouldn't wait for the mail 
 There are two tempting ways. The first is `async void`:
 
 ```csharp
-static async void SendMail()
+public static partial class OrderMail
 {
-    await Task.Delay(100);
-    throw new InvalidOperationException("The mail server is down");
+    public static async void SendMail()
+    {
+        await Task.Delay(100);
+        throw new InvalidOperationException("The mail server is down");
+    }
 }
 ```
 
 ```csharp
 app.MapPost("/order-void", () =>
 {
-    SendMail();
+    OrderMail.SendMail();
     return "Thank you";
 });
 ```
@@ -987,17 +1174,20 @@ app.MapPost("/order-void", () =>
 The second returns a task, and throws it away. The `_ =` means "I don't need this result":
 
 ```csharp
-static async Task SendMailAsync()
+public static partial class OrderMail
 {
-    await Task.Delay(100);
-    throw new InvalidOperationException("The mail server is down");
+    public static async Task SendMailAsync()
+    {
+        await Task.Delay(100);
+        throw new InvalidOperationException("The mail server is down");
+    }
 }
 ```
 
 ```csharp
 app.MapPost("/order-forget", () =>
 {
-    _ = SendMailAsync();
+    _ = OrderMail.SendMailAsync();
     return "Thank you";
 });
 ```
@@ -1014,7 +1204,7 @@ In both versions, sending the mail fails after 0.1 seconds.
 
 ```text
 Unhandled exception. System.InvalidOperationException: The mail server is down
-   at Server.SendMail()
+   at OrderMail.SendMail()
    at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__124_1(Object state)
    ...
 ```
@@ -1032,11 +1222,14 @@ An `async void` method has no task. There is no place for the exception, so it's
 What if the forgotten work uses the database?
 
 ```csharp
-static async Task WriteLogAsync(ShopDb db)
+public static class OrderLog
 {
-    await Task.Delay(500);                  // the request is over by now
-    var count = await db.Orders.CountAsync();
-    Console.WriteLine($"{count} orders");
+    public static async Task WriteLogAsync(ShopDb db)
+    {
+        await Task.Delay(500);                  // the request is over by now
+        var count = await db.Orders.CountAsync();
+        Console.WriteLine($"{count} orders");
+    }
 }
 ```
 
@@ -1055,7 +1248,7 @@ Wait for it:
 ```csharp
 app.MapPost("/order-await", async () =>
 {
-    await SendMailAsync();
+    await OrderMail.SendMailAsync();
     return "Thank you";
 });
 ```
@@ -1150,11 +1343,17 @@ The queue has room for 100 jobs. If it's full, `WriteAsync` waits. That's good: 
 
 ### If the worker needs a DbContext
 
-The worker lives as long as the application, but a `DbContext` should live only for one job. So create a **scope** for each job. You need an `IServiceScopeFactory` in the constructor:
+The worker lives as long as the application, but a `DbContext` should live only for one job. So create a **scope** for each job. The class gets an `IServiceScopeFactory` in its constructor:
 
 ```csharp
-await using var scope = scopes.CreateAsyncScope();
-var db = scope.ServiceProvider.GetRequiredService<ShopDb>();
+class MailJob(IServiceScopeFactory scopes)
+{
+    async Task RunAsync()
+    {
+        await using var scope = scopes.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ShopDb>();
+    }
+}
 ```
 
 More about scopes is in the guide about [dependency injection](dependency-injection.md#6-scopes).
@@ -1206,9 +1405,9 @@ The class is registered as a singleton, so all requests share it.
 **Observe.**
 
 ```text
+Sold. Helmets left: -1
 Sold. Helmets left: 0
-Sold. Helmets left: -1
-Sold. Helmets left: -1
+Sold. Helmets left: -2
 ```
 
 **Explain.** All three customers got a helmet, and we had only one.
@@ -1262,9 +1461,9 @@ public class SafeShelf
 ```
 
 ```text
+Sold out
+Sold out
 Sold. Helmets left: 0
-Sold out
-Sold out
 ```
 
 The `finally` is important. If an exception skips `Release`, the door stays closed, and all later customers wait forever.
@@ -1309,7 +1508,13 @@ This checks and changes in one step. If no row was changed, the helmet is sold o
 At night, the shop prints 200 shipping labels. Each label is a call to the shipping company. We know `Task.WhenAll`, so we start all of them:
 
 ```csharp
-await Task.WhenAll(orders.Select(id => PrintLabelAsync(id)));
+class LabelPrinter
+{
+    async Task PrintAllAsync(List<int> orders)
+    {
+        await Task.WhenAll(orders.Select(id => PrintLabelAsync(id)));
+    }
+}
 ```
 
 ### The problem
@@ -1319,10 +1524,44 @@ Now the shipping company gets 200 calls at the same moment. Perhaps it allows on
 ### The solution
 
 ```csharp
-await Parallel.ForEachAsync(
-    orders,
-    new ParallelOptions { MaxDegreeOfParallelism = 10 },
-    async (id, stop) => await PrintLabelAsync(id, stop));
+class Program
+{
+    static int now, most;                         // calls in progress, and the peak
+    static object gate = new();
+
+    static async Task Main()
+    {
+        var orders = Enumerable.Range(1, 200).ToList();
+        await PrintLabelAsync(0);                 // a first run, to warm up
+
+        most = 0;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        await Task.WhenAll(orders.Select(id => PrintLabelAsync(id)));
+        Report("All at once:  ", clock);
+
+        most = 0;
+        clock.Restart();
+        await Parallel.ForEachAsync(
+            orders,
+            new ParallelOptions { MaxDegreeOfParallelism = 10 },
+            async (id, stop) => await PrintLabelAsync(id, stop));
+        Report("Ten at a time:", clock);
+    }
+
+    static async Task PrintLabelAsync(int id, CancellationToken stop = default)
+    {
+        lock (gate) most = Math.Max(most, ++now);
+        await Task.Delay(100, stop);              // the shipping company
+        lock (gate) now--;
+    }
+
+    static void Report(string name, System.Diagnostics.Stopwatch clock)
+    {
+        var time = clock.Elapsed.TotalSeconds;
+        Console.WriteLine(
+            $"{name} {time:0.0} s, at most {most} calls at the same time");
+    }
+}
 ```
 
 ```text
@@ -1476,7 +1715,7 @@ async IAsyncEnumerable<int> ReadOrdersAsync()
 `yield return` gives one order to the reader, and then the method continues. Each order needs 0.4 seconds here:
 
 ```text
-/list    first order after 2.0 s   last after 2.0 s
+/list    first order after 2.0 s   last after 2.1 s
 /stream  first order after 0.4 s   last after 2.1 s
 ```
 
@@ -1522,7 +1761,20 @@ The compiler cuts the method into pieces at each `await`. It also writes down tw
 This is `GetPriceAsync` from lesson 2, written by hand and made simpler:
 
 ```csharp
-public class PriceMachine
+using System.Runtime.CompilerServices;
+
+class Program
+{
+    static async Task Main()
+    {
+        var machine = new PriceMachine();
+        machine.MoveNext();
+        Console.WriteLine("The caller goes on");
+        Console.WriteLine($"The price is {await machine.Result.Task}");
+    }
+}
+
+class PriceMachine
 {
     private int _state = 0;
     private TaskAwaiter _awaiter;
@@ -1546,13 +1798,6 @@ public class PriceMachine
         Result.SetResult(5);
     }
 }
-```
-
-```csharp
-var machine = new PriceMachine();
-machine.MoveNext();
-Console.WriteLine("The caller goes on");
-Console.WriteLine($"The price is {await machine.Result.Task}");
 ```
 
 ```text
@@ -1604,15 +1849,20 @@ In lesson 5, we said that `.Result` can freeze an application forever, but not i
 In a desktop application, only one thread may change the window. A customer clicks a button:
 
 ```csharp
-static void ButtonClick()
+public class MainWindow
 {
-    Label = GetPriceAsync().Result;        // the window thread stands here
-}
+    static string Label = "";
 
-static async Task<string> GetPriceAsync()
-{
-    await Task.Delay(1000);
-    return "5 euros";                      // must run on the window thread
+    public static void ButtonClick()
+    {
+        Label = GetPriceAsync().Result;        // the window thread stands here
+    }
+
+    static async Task<string> GetPriceAsync()
+    {
+        await Task.Delay(1000);
+        return "5 euros";                      // must run on the window thread
+    }
 }
 ```
 

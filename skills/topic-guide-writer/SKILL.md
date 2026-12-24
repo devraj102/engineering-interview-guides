@@ -204,6 +204,12 @@ The text needs only the answers that a careful reader would ask for here. Work t
 
 Use code that a reader could meet at work: ASP.NET Core APIs, database access, HTTP calls, background work, concurrent requests, faults in production. For another subject, choose its own everyday cases.
 
+**No loose code.** A reader who is new must see where each line lives and where the program starts. Code outside a class makes them guess, and a wrong guess gives a wrong prediction.
+
+- An example that prints output is a complete program: `class Program` with `static Main`, and the methods and fields inside the class. Run exactly that file and print it whole.
+- A shorter snippet stands inside a named class and method.
+- ASP.NET Core lines such as `app.MapGet` are the exception, because they live in `Program.cs`. Say this where the guide first shows one.
+
 For every substantial example:
 
 - Say what problem it solves, then show it.
