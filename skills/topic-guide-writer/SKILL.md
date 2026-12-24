@@ -7,9 +7,11 @@ description: "Writes an in-depth learning guide (Markdown plus printable PDF) fo
 
 Write one complete learning guide about one topic. A reader who has never met the topic can start on page one, and an experienced engineer can use the same document to prepare for a senior, staff, principal or architect interview. The goal is understanding, not notes to memorise.
 
-**The standard to match** is `topics/dotnet/dependency-injection.md` in the repository. Read chapters 5, 6 and 8 of it before writing anything. They show the depth, the tone, the rhythm of an explanation and the structure better than any rule here. If this file and that guide disagree on one of those, follow the guide. There are three exceptions, because the guide is older than these rules: the chapter checkpoints, the label **Experimentally observed**, and sources beside the claim. For those, follow this file.
+**How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
-**It is a model for teaching, not a source of facts.** The same is true of every other guide in the repository. Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
+**A model for depth and layout** is `topics/dotnet/dependency-injection.md` in the repository. Read chapters 5, 6 and 8 before writing anything. They show how deep an explanation goes, and how an experiment is built. The guide is older than the writing standard, the chapter checkpoints, the label **Experimentally observed**, and the rule about sources beside the claim. Where it differs from this file, follow this file.
+
+**That guide is a model for teaching, not a source of facts.** The same is true of every other guide in the repository. Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
 
 The owner rejected two earlier styles, and it helps to know why:
 
@@ -18,7 +20,8 @@ The owner rejected two earlier styles, and it helps to know why:
 
 ## 1. Settle the scope
 
-- One topic, one file. "SQS" is a topic. "AWS" or "generative AI" is an area.
+- One topic, one guide. "SQS" is a topic. "AWS" or "generative AI" is an area.
+- Distinguish a **standalone topic guide** from a **book chapter**. A standalone guide must be understandable on its own. A chapter in an established book should build on concepts already taught, follow that book's learning sequence and avoid re-teaching earlier material unnecessarily. Do not impose standalone-guide structure on a chapter-based book.
 - If the user names an area, suggest a short list of topics in learning order, say which one comes first and why, and write that one. Don't write a survey.
 - If the topic is clear, start without questions. State your reading of it in one sentence.
 - Leave neighbouring topics to their own files. Explain just enough of them to be understood here, and link to the other guide if it exists.
@@ -100,22 +103,71 @@ The simulator is the same with or without NuGet: install `moto[server]` with pip
 
 Never invent a benchmark or say something was run when it wasn't. For measurements, give the machine, the version and the method, and repeat them. If a number looks odd, find out why before using it. A local run shows what happened in that environment. It doesn't prove what happens everywhere, so don't write it as a universal rule.
 
-## 4. The teaching pattern
+## 4. The writing standard
 
-This is the heart of the style, and it repeats at every scale: the whole guide, each chapter, often a single section.
+The reader should understand how the technology works, and not only find correct statements about it. This section describes the voice, the order of an explanation and the care for facts. It asks for judgment: nothing here is a list of headings to fill in.
 
-1. **A concrete problem.** Something real goes wrong, or can't be done, in the running example.
-2. **The consequences.** Why it hurts, in terms of users, data, money or the next change.
-3. **The smallest step that helps.** Shown in code or a picture, before it has a name.
-4. **The name.** Now give the concept its proper term, in bold, with a plain definition.
-5. **The mechanism.** Who does what, when, and what happens next.
-6. **Proof.** An experiment the reader predicts first.
-7. **The limits.** When it fails, what it costs, when not to use it.
-8. **The next problem,** which this solution creates. It leads to the next section.
+### The voice
+
+Write like an experienced engineer who explains something to a colleague: natural, clear and confident. Be simple without being childish, and engaging without drama. If a paragraph could stand in an API reference, a textbook or generated documentation, write it again.
+
+### The problem comes before the solution
+
+This is the most important rule. Don't start with "`Task.WhenAll` is a method that returns a task that completes when all supplied tasks have completed". The reader doesn't know yet why anyone would want that. Start where the need appears:
+
+> Imagine that your API needs information from three independent services. Why should it wait for the first answer before it calls the second service?
+>
+> ```csharp
+> var stock = await StockAsync(id);        // 0.3 s
+> var courier = await CourierAsync(id);    // 0.5 s
+> var reviews = await ReviewsAsync(id);    // 0.4 s
+> ```
+>
+> No thread is blocked here, and still the customer waits 1.2 seconds. Each call starts only when the one before it has finished. What if we start all three first, and wait afterwards?
+>
+> ```csharp
+> var stock = StockAsync(id);
+> var courier = CourierAsync(id);
+> var reviews = ReviewsAsync(id);
+> await Task.WhenAll(stock, courier, reviews);
+> ```
+>
+> Now the waiting times overlap, and the page needs about 0.5 seconds, as long as the slowest answer. Notice what did the work: the three calls started the operations. `Task.WhenAll` started nothing. It returns a task that completes when all the given tasks have completed.
+>
+> That raises the next question. What happens to the other two calls when one of them fails?
+
+The definition is still there, and it's exact. It comes when the reader can use it.
+
+**This passage is the approved reference for the voice.** Compare your own text with it: the problem first, short transitions, a question that makes the reader think, and an exact definition at the end. Take the approach from it, not the wording.
+
+A problem can be one sentence. Don't force a story into a section that is clear without one, such as a list of settings.
+
+### The order of an explanation
+
+Where it fits, go through these steps:
+
+1. **A real problem,** and whom it hurts: users, data, money or the next change.
+2. **A question** that lets the reader think before the answer comes.
+3. **A practical example,** the smallest one that helps.
+4. **What happens when it runs:** who does what, in which order.
+5. **The formal definition,** with the proper term in bold.
+6. **The details that matter,** such as an important part of the implementation.
+7. **What it means in practice:** limits, cost, common mistakes, when not to use it.
+8. **What to remember,** in a sentence or two, only if the section was long enough to need it.
+
+Few sections need all eight. Leave out a step that adds nothing, and never print the steps as headings.
+
+### Each section answers a question that the last one raised
+
+- Introduce a concept when the reader needs it. Don't put several unrelated definitions together.
+- Explain one important idea at a time, and lead from it to the next.
+- Keep each chapter focused on its question. Advanced details can go into a later chapter, such as "How it works inside".
+- Keep the learning guide focused on building understanding. Do not interrupt its teaching flow with dense revision tables, memorised answers or compact interview notes. Put those in a separate companion interview reference.
+- The text can progress from foundations to architect-level understanding without labelling sections "beginner" or "advanced". Level and priority codes belong in the companion interview reference.
 
 ### Build the mental model before the rules
 
-This is the most important part of the method. A correct definition isn't an explanation. "Transient services are created every time they are requested" is true, and it still misleads people, because they think *requested* means *used*. The reader should be able to **see the mechanism run** before you ask them to remember a rule about it. The rule then feels like something they already knew.
+A correct definition isn't an explanation. "Transient services are created every time they are requested" is true, and it still misleads people, because they think *requested* means *used*. The reader should be able to **see the mechanism run** before you ask them to remember a rule about it.
 
 For every major concept, work out the answers to these questions before you write:
 
@@ -130,63 +182,76 @@ For every major concept, work out the answers to these questions before you writ
 9. What if it fails, or stops halfway?
 10. How can the reader see this for themselves?
 
-Go through all of them, although some won't apply to every concept. The text needs only the answers that a careful reader would ask for here. Work them into the explanation, and don't print the list or turn it into headings. If you can't answer one that matters, go back to the research.
+The text needs only the answers that a careful reader would ask for here. Work them into the explanation, and don't print the list. If you can't answer one that matters, go back to the research.
 
 **Choose the form that shows the mechanism best:** a sequence diagram for who calls whom, a timeline for overlap and expiry, numbered objects (`OrderDb #2`) for identity, a small table for state before and after, an experiment for anything the reader might doubt. Use one when it explains more than a sentence would.
 
-**Find one simple picture** that explains many rules, and use it through the whole guide. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Test it against repetition, concurrency and failure before you rely on it. If it suggests something false, change it, or say where it stops being true.
+**A simple picture can help** if it explains several rules. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Test it against repetition, concurrency and failure first. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly.
 
-### Separate words that sound alike
+**Separate words that sound alike.** Much confusion comes from one word used for several moments. Name each moment when the reader first needs the difference, then use the words consistently. For a queue: sent, received, hidden, deleted. For RAG: indexed, retrieved, ranked, generated.
 
-Most confusion comes from one word used for several moments. Name each moment in a small table early on, then use the words consistently. For a queue: sent, received, hidden, deleted. For RAG: indexed, retrieved, ranked, generated.
+### Code examples
 
-### Let one running example grow
+Use code that a reader could meet at work: ASP.NET Core APIs, database access, HTTP calls, background work, concurrent requests, faults in production. For another subject, choose its own everyday cases.
 
-Choose one small, realistic application for the whole guide. Prefer the online shop used in the other guides when it fits, and choose something more natural when it doesn't, such as a help desk that answers from company documents for RAG.
+For every substantial example:
 
-Using the same shop in every snippet isn't enough. **The system itself must change.** Each chapter either adds to what the last one built, or shows where it breaks, and that break is the reason for the next concept. For a queue:
+- Say what problem it solves, then show it.
+- Walk through the steps that matter. For asynchronous code, say what runs before the `await`, what the caller gets back, and what runs after it.
+- Name the misconception that a reader is likely to have.
+- Say what happens when it fails, if that matters here.
 
-1. The shop places an order and sends a message.
-2. A worker receives it, and fails halfway.
-3. The message comes back, so the customer is charged twice.
-4. The worker learns to recognise repeated work.
-5. One broken message comes back forever, so it needs a place of its own.
-6. Nobody notices that place filling up, so it needs an alarm.
+Verification should match the kind of content:
 
-Sketch this chain before you write: one line for each chapter, with what the system can do now and what still goes wrong. If a chapter could move elsewhere without changing its example, the example isn't growing. A side example is fine when the main one can't show the point. Say that it is one, and return.
+- A conceptual explanation must be checked against relevant authoritative documentation or specifications.
+- A runnable code example should be compiled and run when the required toolchain and dependencies are available and doing so is proportionate. If it is not run, do not imply that it was.
+- An experiment that prints or reports output must actually be run. Preserve the real output; never reconstruct or invent it.
 
-### Move forward without announcing levels
+Don't explain obvious lines. Explain the ones that teach something.
 
-The text goes from beginner to architect, but it doesn't say "beginner section". The reader just finds that each chapter is ready for them because of the one before. Level and priority codes appear only in the interview chapter.
+**Keep to one small application** where possible, so that the reader doesn't learn a new situation in every chapter. The online shop of the other guides is the default. A help desk that answers from company documents suits RAG better. Let the application grow: a chapter adds something or shows where the system breaks, and that break is a natural reason for the next concept. For a queue, a worker fails halfway, the message comes back, and the customer is charged twice. So the worker must learn to recognise repeated work. A side example is fine when the main one can't show the point.
+
+### Precision comes before readability
+
+If the simple sentence is wrong, it isn't simpler. Find another simple sentence that is true. Typical traps in .NET:
+
+- A `Task` is not a thread.
+- `async` doesn't create a thread.
+- `await` doesn't always suspend the method. If the operation has already completed, the method continues.
+- Asynchronous doesn't automatically mean parallel.
+- `Task.WhenAll` doesn't cancel the other operations when one fails.
+- `Task.Run` uses the thread pool. It doesn't promise a new or dedicated thread.
+
+Every topic has such traps. Collect them during the research. Check subtle claims about the runtime in the official documentation or the source code. If you're not sure, investigate. If it stays open, say so or leave it out, and never invent an explanation.
 
 ## 5. Structure
 
-Use this order as a starting point, and change it when the topic teaches better another way.
+Use this order as a starting point for the learning guide. Change it when the topic teaches better another way. These are possible teaching components, not mandatory chapters. Include a section only when it contributes to the reader's understanding or practical ability.
 
 1. Why this exists: the problem, before the solution
-2. The first small solution, by hand
+2. The first small solution, by hand, where that helps
 3. The real tool or concept, and what happens when you use it
-4. Words that sound alike
-5. The core behaviour, seen through experiments (often two or three chapters)
-6. The main thing that goes wrong, in depth
-7. How it works inside
-8. Everyday use: the features you meet in real projects, each with purpose, basic use and limits
+4. The distinctions and terms the reader needs at this point
+5. Core behaviour, demonstrated through a small number of useful experiments
+6. Important failure modes and how to reason about them
+7. How it works inside, when implementation details matter
+8. Everyday use: relevant features, each with purpose, basic use and limits
 9. Resources, cost, security or operations, whichever matters for this topic
-10. Problems from production: usually six to ten
-11. Architecture and design: borders, trade-offs, when not to use it, how a team keeps it healthy
-12. Preparing for the interview
-13. Answers to the check questions
-14. Brush up
-15. Sources
+10. Production problems, when the topic has meaningful production failure modes
+11. Architecture and design: boundaries, trade-offs, when not to use it, and how a team keeps it healthy
+12. Answers to the learning guide's check questions
+13. Sources
+
+Do not add a section merely to satisfy this list. Not every topic needs production case studies, an internals chapter, architecture guidance or multiple experiments. Avoid repeating an explanation just to create another section.
 
 At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`.
 
 **How sure is a statement?** There are four labels. Explain the ones you use in the introduction, and mark a statement where the reader could otherwise mistake one kind for another. Don't label every sentence.
 
-- **Documented:** official documentation, a specification or another authoritative source promises it. You can build on it.
+- **Documented:** explicitly stated by official documentation, a specification or another authoritative source. Do not imply that descriptive documentation is a formal guarantee unless it says so.
 - **Implementation detail:** verified in the source code or behaviour of a named version. It may change.
-- **Experimentally observed:** we saw it in the experiment shown here, in the environment that Sources describes. It may differ elsewhere.
-- **Recommendation:** judgment, with its reasons and its price. Good engineers may disagree.
+- **Experimentally observed:** observed in the experiment shown here, in the environment that Sources describes. It may differ elsewhere.
+- **Recommendation:** engineering judgment, with its reasoning, assumptions and trade-offs. Good engineers may disagree.
 
 Printed output under **Observe** is already marked by its place. Use the third label when you rely on a result somewhere else, or when no document confirms it.
 
@@ -204,7 +269,7 @@ The topic decides how many. There is no target, and a few that change how the re
 
 If you can't say what the reader would believe wrongly without it, leave it out. When something can't be run, explain it from the documentation and say so. Don't dress it up as an experiment.
 
-Use these labels, because the PDF builder styles them:
+Use these labels, because the PDF builder styles them. They are for experiments only. An ordinary example is explained in normal prose:
 
 ```markdown
 ### Experiment 4: two consumers, two scopes
@@ -243,41 +308,42 @@ Write each as its own paragraph that starts with `**Check yourself 5.**`, and nu
 
 Write each as someone would meet it: **What you see** (the symptom), **The code** or setup, **What happens**, **How to confirm it**, **The fix**, **The trade-off**. End the chapter with a table from symptom to likely cause. Refer to experiments instead of repeating them.
 
-### The interview chapter
+### Companion interview reference
 
-Many readers have years of practice. They can build the system, and still find it hard to explain. So this chapter trains them to **say** what the guide has taught: why it is so, what it's called, and what happens when it fails.
+The interview reference is a separate, complementary resource, not a compressed copy of the learning guide and not another chapter appended to it. Create it when the user asks for it or when the repository's established workflow expects both resources. Follow the repository's existing naming and folder conventions; if none exist, propose a clear location before creating a new convention.
 
-- One table of topics with chapter, depth (L1 look it up, L2 explain and use, L3 know the inside and find errors) and priority (P1 critical, P2 important, P3 bonus). Explain the codes. Rate each topic by how deeply **this** guide teaches it. If a concept has its home in another guide, it's rarely more than L2 here. Say what to study with only one evening.
-- For four or five key topics: what the interviewer is testing, and what a basic, a senior and a staff or principal answer shows.
-- **Say it in one minute:** for each main concept, usually five to seven, one spoken example of about 100 words. It names the problem, how it works, when it fails and what it costs. Use plain spoken sentences and the exact terms, without the picture from the guide. Give each a `####` heading and write it as a normal paragraph, because a quote is printed in bold. Tell the reader to say their own version first, and not to learn this one by heart.
-- **The follow-up questions:** under each example, a small table with the two or three questions that an interviewer asks next, each deeper than the last, and the points that an answer needs.
-- **Questions and scenarios:** about ten questions, and three or four longer scenarios that test reasoning. Print only the questions here. In the answers chapter, give **what a good answer contains** for each: three to five points, and the chapter to read again. Points, not a finished answer, because a memorised answer breaks at the second follow-up.
-- **From your own work:** about five prompts that connect the topic to a system the reader has built or repaired. Ask for the situation, the decision, the reason and what they would do differently.
-- A short list, "You are ready when you can", with things to do and not things to know.
+Its purpose is fast lookup and interview revision. It should be concise, independently navigable and grounded only in concepts the learning guide actually teaches. Do not repeat long explanations or reproduce the learning guide chapter by chapter.
 
-### Brush up
+Include the elements that suit the topic:
 
-Three or four pages, never more, for a reader who knows the topic and needs it back before an interview. It's a chapter of the guide and not a second file, so each fact is corrected in one place.
+- **Topic map:** topic, learning-guide chapter, depth (L1 look it up, L2 explain and use, L3 know the inside and find errors) and priority (P1 critical, P2 important, P3 bonus). Explain the codes and rate each topic by how deeply the learning guide teaches it. If a concept belongs primarily in another guide, it is rarely more than L2 here.
+- **Key interview topics:** what the interviewer is testing, and what a basic, senior, and staff or principal answer demonstrates.
+- **Spoken explanations:** for the main concepts, provide concise one-minute examples using exact technical terms. Explain the problem, mechanism, failure mode and trade-off. These are examples to practise with, not answers to memorise.
+- **Follow-up questions:** two or three progressively deeper questions for each key topic, with the points a good answer should cover.
+- **Questions and scenarios:** practical questions that test reasoning. Provide answer outlines, not scripts to memorise, and point back to the relevant learning-guide chapter.
+- **From your own work:** prompts that help the reader connect the topic to a system they have built, operated or repaired.
+- **Quick revision:** concise definitions, behaviour tables, comparisons, common mistakes and the exact terms an interviewer expects.
+- **Readiness check:** observable things the reader can explain, diagnose or decide, rather than a list of facts to memorise.
 
-- **The topics,** about 15 to 20 in the order of the guide, under a few headings. Each has its name in bold, its chapter, and a few full sentences: what it is, how it works and how it fails. It ends with **Remember:** and the one point that people forget. No abbreviations or codes, and nothing that the guide hasn't taught.
-- **The main comparison** in one table.
-- **The exact terms:** each term, and its meaning in one sentence that can be said aloud. Every term must already be named and explained where its idea is taught. A picture such as the mail room helps to understand, but an interviewer uses the real word.
-
-A short sentence easily becomes a wrong one. Compare each with its chapter, and keep the conditions that make it true.
-
-### Sources
+Keep this reference short enough to use before an interview. There is no fixed page target. Every entry must be traceable to the learning guide or to a clearly cited authoritative source. Do not introduce new technical claims only in the quick reference.### Sources
 
 Links to the pages you used, then three honest paragraphs: how the experiments were run, what wasn't run, and what is opinion. State that the guide was written with the help of Claude, an AI assistant.
 
 ## 6. Style
 
-- Write clear, natural English for readers whose first language may not be English. Short sentences, common words, active voice.
+These are the rules for sentences and layout. The voice and the order of an explanation are in section 4.
+
+- Write clear, natural English for readers whose first language may not be English. Short and medium-length sentences, common words, active voice.
+- Ask the reader a question where it makes them think. A question before every paragraph becomes a habit, and tires them.
+- Avoid too many headings, and paragraphs of a single sentence one after another. Connected thoughts belong together.
+- No generic openings ("In today's modern software development world") and no generic endings ("This is a very important concept").
+- Be sparing with stock phrases: "Let's dive into", "It is important to note that", "In simple terms", "As we can see", "At its core", "In the world of software development".
 - Explain a term where it first appears. Write the full name first, then the short form in brackets.
 - Prose explains. Lists are for steps and for things to scan. If a section is mostly bullets, it probably isn't teaching.
 - Say what a comparison is for before showing the table.
 - Avoid dogma. Show when the usual rule is wrong. "A singleton that holds a transient service isn't always a bug" taught more than the rule.
-- No em dashes, no filler, no praise of the topic, no repeated summaries.
-- Length follows the topic. A large one may take 50 to 70 printed pages, a small one 20 to 35. Don't cut the context a reader needs, and don't pad.
+- No em dashes, no filler, no praise of the topic. Don't explain the same thing again in other words. A short reminder at the end of a long section is fine.
+- Length follows the learning objective and complexity of the topic. Do not target a page count. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
 - Never copy text from other guides or books. Learn from their structure and credit them.
 
 ## 7. Diagrams
@@ -312,13 +378,13 @@ Add a row to the README under the heading for its area, and create that heading 
 
 Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again.
 
-Filling every heading doesn't make a guide complete. Read it three times.
+Filling every heading doesn't make a guide complete. Read each chapter from three perspectives before you call it finished.
 
-**As a learner who is new to this:** Is every term explained before it's used? Can I predict what the next code will do? Does each section make me want the next one? Did I see the mechanism before I was given its rules? Could I explain the main idea to a colleague, without searching elsewhere?
+**As the learner:** Is it easy to follow? Do I see why the concept exists before I get its definition? Is every term explained before it's used? Did I see the mechanism before I was given its rules? Does each section make me want the next one?
 
-**As an experienced interviewer:** Can this reader explain each main concept aloud in one minute, with the right terms? Would they survive my third follow-up question? Can they diagnose a problem from its symptom? Can they defend a decision and say what it costs? Can they say what happens on repetition, at the same time and after a failure? Is anything stated as fact that is only habit?
+**As the experienced developer:** Is it precise, and is the behaviour at run time correct? Are the examples realistic? Does a simplification mislead? Take every number, version, default and "always": is there a source or a run behind it, and a link close to it? Is a local result presented as a general rule, or a habit as a fact? Does the text still describe the output that is printed? Could an experiment, a question or a paragraph go without loss? Is every label that the introduction defines really used?
 
-**As a sceptic:** Take every number, version, default and "always". Is there a source or a run behind it, and a link close to it? Is a local result presented as a general rule? Could an experiment, a question or a paragraph go without loss? Do the check questions and their answers match? Does the text still describe the output that is printed? Is every label that the introduction defines really used in the text?
+**As the interviewer:** Can this reader explain each main concept in their own words, in one minute, with the right terms? Would they survive my third follow-up question? Can they solve a practical scenario, and diagnose a problem from its symptom? Can they defend a decision and say what it costs? Can they say what happens on repetition, at the same time and after a failure? Are the common misconceptions addressed? Do the check questions and their answers match?
 
 ### Independent review
 
@@ -357,7 +423,7 @@ Then run `npm run preview -- <topic>`, which saves the pages as pictures in `bui
 
 The reviewers couldn't see the pages, so this check is yours. Fixes here should only move or shorten the text. If one changes what the guide teaches, let the technical reviewer read that part again.
 
-Then run `npm run build` for all guides. The others must keep their page counts. Report only builds that you really ran.
+Build the target guide first. Run the full repository build when the build system, shared components, metadata or other cross-guide dependencies have changed, or when the user asks for it. A full build may rewrite other PDFs: inspect the resulting diff and preserve all pre-existing user changes. Do not use unchanged page counts as a substitute for checking build success. Report only builds that you really ran.
 
 ## 11. Deliver
 
