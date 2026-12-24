@@ -1455,7 +1455,7 @@ A worker that expects `OrderId` at the top finds nothing. Turn on **raw message 
 | --- | --- | --- | --- |
 | **SQS** | A rail of tasks. Each is done by one worker. | Until deleted, 14 days at most | Work must be done |
 | **SNS** | A loudspeaker. Everyone who listens gets a copy. | No | Several systems want the same news, fast |
-| **EventBridge** | A mail room with rules. It looks inside and decides who gets it. | Only with an archive | Many kinds of events, other accounts, outside services |
+| **EventBridge** | A mail room with rules. It looks inside and decides who gets it. | With an archive, or on the new event bus of 2026 (1 to 365 days) | Many kinds of events, other accounts, outside services |
 | **Kinesis, Kafka** | A diary. Everyone reads it at their own page. | For days or longer, also after reading | You need the history, a strict order at high volume, or several readers who can go back |
 
 The last row is the one people confuse with a queue. In a queue, a message disappears when it is done. In a **stream**, reading changes nothing. A new system can start reading last week's events. If you need to replay old events, a queue is the wrong tool.
