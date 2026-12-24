@@ -1,41 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-label="One letter comes in, the clerk makes a copy for every card, and the original is shredded">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-label="One letter comes in. The clerk writes one line for each matching card, and ticks each line when its copy has arrived">
 <defs><marker id="a1f4e79" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker><marker id="ab3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="a6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
-<rect width="760" height="330" fill="#ffffff"/>
-<rect x="190" y="20" width="300" height="290" rx="6" fill="#fbfcfe" stroke="#1f4e79" stroke-width="1.5"/>
-<text x="340" y="44" text-anchor="middle" fill="#111827" font-weight="600" font-size="15">Mail room (topic)</text>
-<rect x="20" y="130" width="120" height="56" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
-<text x="80.0" y="154.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Letter</text>
-<text x="80.0" y="171.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">order 1001</text>
-<text x="80" y="208" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="12">from the shop</text>
-<path d="M140 158L206 158" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
-<rect x="208" y="130" width="92" height="56" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
-<text x="254.0" y="154.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Clerk</text>
-<text x="254.0" y="171.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">copies</text>
-<rect x="340" y="62" width="132" height="52" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
-<text x="406.0" y="84.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Card: emails</text>
-<text x="406.0" y="101.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">every order</text>
-<path d="M300 158L338 88" stroke="#6b7280" stroke-width="1.4"/>
-<path d="M472 88L598 88" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
-<text x="545" y="80" text-anchor="middle" fill="#1f4e79" font-weight="600" font-size="12">copy</text>
-<rect x="600" y="62" width="140" height="52" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
-<text x="670.0" y="92.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Email queue</text>
-<rect x="340" y="130" width="132" height="52" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
-<text x="406.0" y="152.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Card: stock</text>
-<text x="406.0" y="169.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">every order</text>
-<path d="M300 158L338 156" stroke="#6b7280" stroke-width="1.4"/>
-<path d="M472 156L598 156" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
-<text x="545" y="148" text-anchor="middle" fill="#1f4e79" font-weight="600" font-size="12">copy</text>
-<rect x="600" y="130" width="140" height="52" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
-<text x="670.0" y="160.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Stock queue</text>
-<rect x="340" y="198" width="132" height="52" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
-<text x="406.0" y="220.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Card: large orders</text>
-<text x="406.0" y="237.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">500 or more</text>
-<path d="M300 158L338 224" stroke="#6b7280" stroke-width="1.4"/>
-<text x="545" y="229" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="12">no copy</text>
-<rect x="600" y="198" width="140" height="52" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="670.0" y="228.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Large orders</text>
-<path d="M254 186L254 254" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)"/>
-<rect x="208" y="256" width="92" height="40" rx="6" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
-<text x="254.0" y="280.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Shredder</text>
-<text x="312" y="281" text-anchor="start" fill="#b3261e" font-weight="400" font-size="12">the original</text>
+<rect width="760" height="350" fill="#ffffff"/>
+<rect x="12" y="118" width="112" height="56" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="68.0" y="142.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Letter</text>
+<text x="68.0" y="159.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">order 1001</text>
+<path d="M124 146L166 146" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<rect x="150" y="16" width="366" height="318" rx="6" fill="#fbfcfe" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="333" y="40" text-anchor="middle" fill="#111827" font-weight="600" font-size="15">Mail room (topic)</text>
+<rect x="168" y="118" width="84" height="56" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="210.0" y="142.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Clerk</text>
+<text x="210.0" y="159.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">writes first</text>
+<path d="M252 146L272 146" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<text x="388" y="66" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Delivery book</text>
+<rect x="274" y="76" width="228" height="150" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="284" y="97" text-anchor="start" fill="#111827" font-weight="600" font-size="13">1001 for emails</text>
+<text x="284" y="115" text-anchor="start" fill="#1f4e79" font-weight="400" font-size="12">done</text>
+<path d="M274 126H502" stroke="#c5cad3" stroke-width="1"/>
+<text x="284" y="147" text-anchor="start" fill="#111827" font-weight="600" font-size="13">1001 for stock</text>
+<text x="284" y="165" text-anchor="start" fill="#b3261e" font-weight="400" font-size="12">open, try again</text>
+<path d="M274 176H502" stroke="#c5cad3" stroke-width="1"/>
+<text x="284" y="197" text-anchor="start" fill="#111827" font-weight="600" font-size="13">1001 for payments</text>
+<text x="284" y="215" text-anchor="start" fill="#1f4e79" font-weight="400" font-size="12">done</text>
+<rect x="274" y="262" width="228" height="52" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="388.0" y="284.0" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Card: large orders</text>
+<text x="388.0" y="301.0" text-anchor="middle" fill="#111827" font-weight="400" font-size="13">500 or more: no line</text>
+<path d="M502 101L598 101" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<text x="556" y="94" text-anchor="middle" fill="#1f4e79" font-weight="600" font-size="12">copy</text>
+<rect x="600" y="81" width="148" height="40" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="674.0" y="105.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Email queue</text>
+<path d="M502 151L598 151" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)" stroke-dasharray="4 3"/>
+<text x="556" y="144" text-anchor="middle" fill="#b3261e" font-weight="600" font-size="12">closed</text>
+<rect x="600" y="131" width="148" height="40" rx="6" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
+<text x="674.0" y="155.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Stock queue</text>
+<path d="M502 201L598 201" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<text x="556" y="194" text-anchor="middle" fill="#1f4e79" font-weight="600" font-size="12">copy</text>
+<rect x="600" y="181" width="148" height="40" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="674.0" y="205.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Payment queue</text>
+<path d="M210 174L210 236" stroke="#6b7280" stroke-width="1.6" fill="none" marker-end="url(#a6b7280)" stroke-dasharray="4 3"/>
+<text x="210" y="254" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="12">"thank you"</text>
+<text x="210" y="270" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="12">after writing</text>
 </svg>

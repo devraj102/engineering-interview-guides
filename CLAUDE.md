@@ -7,7 +7,7 @@ A public repository of learning guides for software engineers. Each guide is one
 Before writing or changing any guide:
 
 1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic.
-2. `topics/dotnet/dependency-injection.md`, chapters 5, 6 and 8: the approved standard for depth, tone and rhythm. If the skill and this guide disagree, follow the guide.
+2. `topics/dotnet/dependency-injection.md`, chapters 5, 6 and 8: the approved standard for depth, tone and rhythm. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree on style, follow the guide, except where the skill names an exception.
 3. `topics/aws/sqs.md`, chapters 3, 5 and 6: the same method on a different kind of topic.
 4. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
 
@@ -21,8 +21,9 @@ Before writing or changing any guide:
 - **Real output only.** Experiments are run, and a script copies code and output into the guide.
 - **Plain English.** Full words before short forms, short sentences, no em dashes, no filler.
 - **One topic per file.** "SQS" is a topic. "AWS" is an area with its own folder.
+- **Complete on its own, inside clear borders.** Every guide can be understood without another one. It goes deep only where its subject is the home of a concept, as `CURRICULUM.md` shows, and doesn't repeat what another guide teaches in full.
 
-Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The files in `guides/` are in those older styles. Never use them as a model.
+Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. Never use them as a model.
 
 ## Rules that always hold
 
@@ -31,8 +32,8 @@ Two styles were tried and rejected. Don't go back to them: compressed revision n
 - Never overwrite edits that someone else made. Check `git status` before you change a guide.
 - Never print a result, number or model answer that you didn't get from a real run or a named source.
 - Never use a real AWS account, a paid service or real credentials without a clear yes, including the expected cost.
+- Never refer to a guide that doesn't exist yet.
 - Ask before you install software on the computer. Packages inside an experiment folder are fine.
-- Leave the old guides in `guides/` in place until their topics are replaced and the owner agrees.
 
 ## Working on a normal computer
 
@@ -52,16 +53,9 @@ Keep experiment code in `private/experiments/<topic>/`, with the output in a `re
 
 ## Steps for a new topic
 
-1. Say in one sentence how you read the topic, then start.
-2. Research: official documentation first, and note what each page supports.
-3. Build and run the experiments. Save the output. Look for surprises.
-4. Write to `topics/<area>/<topic>.md`, with pictures in `topics/<area>/images/`.
-5. Add the guide to `books.json` and to the README table for its area.
-6. Build: `npm install` once, then `npm run build -- <topic>`. The topic is the file name without `.md`.
-7. Look at the pages: `npm run preview -- <topic>`, then open **every** picture in `build/preview/<topic>`. Use `npm run preview -- <topic> 12-15` for large pictures. Fix nearly empty pages, wrapped code, small diagrams and labels cut off from their code.
-8. Review three times: as a learner, as an interviewer and as a sceptic (section 9 of the skill).
-9. Run `npm run build` for all guides. The page counts of the others must not change.
-10. Update the status below, then report briefly: what it teaches, surprises, what wasn't tested, mistakes found in earlier guides, and one suggestion for the next topic.
+Follow the skill from section 1 to section 11, in that order. It's the only place where the workflow is described, so change it there and not here.
+
+The order that matters most: experiments, Markdown, review, and only then the PDF.
 
 ## Lessons from the first two guides
 
@@ -82,20 +76,8 @@ Page counts from December 2026:
 
 | Guide | Pages | Style |
 | --- | --- | --- |
-| `topics/dotnet/dependency-injection.md` | 64 | Approved |
-| `topics/aws/sqs.md` | 53 | Same method |
-| `topics/aws/sns-eventbridge.md` | 54 | Same method |
-| `guides/aws.md` | 46 | Older, broad |
-| `guides/sql-server.md` | 35 | Older, compressed |
-| `guides/csharp-aspnet-core.md` | 33 | Older, compressed |
-| `guides/angular.md` | 33 | Older, compressed |
-| `guides/ef-core.md` | 28 | Older, compressed |
+| `topics/dotnet/dependency-injection.md` | 71 | Approved |
+| `topics/aws/sqs.md` | 53 | Same method, still without the spoken examples, answer points and Brush up |
+| `topics/aws/sns-eventbridge.md` | 68 | Same method |
 
-Suggested next topics, one at a time and in learning order for each area:
-
-- **AWS:** Lambda, IAM, VPC, DynamoDB
-- **.NET:** middleware, async and await, authentication, EF Core tracking and performance
-- **SQL:** indexes, execution plans, locking
-- **Angular:** change detection and signals, RxJS
-- **Architecture:** caching, outbox and saga, designing for failure
-- **AI:** language models, embeddings, RAG, agents
+The next topics are in `CURRICULUM.md`, in learning order for each subject. Write them one at a time.
