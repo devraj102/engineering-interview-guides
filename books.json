@@ -10,6 +10,8 @@
       "online": ["What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
     { "file": "topics/dotnet/csharp-language-features.md", "pdf": "pdf/CSharp-Language-Features.pdf", "contents": ["Experiment"],
       "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
+    { "file": "topics/angular/angular-fundamentals.md", "pdf": "pdf/Angular-Fundamentals.pdf", "contents": ["Experiment"],
+      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
     { "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"],
       "online": ["What separates", "Explain it aloud", "Questions, with", "Scenarios", "Defaults and limits", "Easy to get wrong", "Quick scenarios"], "compact": true }
   ]

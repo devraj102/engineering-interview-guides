@@ -23,6 +23,12 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | --- | --- | --- | --- | --- | --- |
 | AWS Lambda and API Gateway | Environments and reuse, concurrency and throttling, cold starts, timeouts, HTTP and REST APIs, sync and async calls, repeated orders, permissions, releases, monitoring, cost, seven production problems, architecture, interview preparation | [Guide](topics/aws/lambda-api-gateway.md) | [Questions](topics/aws/lambda-api-gateway.md#17-preparing-for-the-interview) | [Brush up](topics/aws/lambda-api-gateway.md#19-brush-up) | [PDF, 65 pages](pdf/AWS-Lambda-API-Gateway.pdf) |
 
+### Angular
+
+| Topic | Covers | Learn | Interview | Quick recap | Print |
+| --- | --- | --- | --- | --- | --- |
+| Angular fundamentals | Small lessons for Angular 22: components, templates, lists, when the page changes, lifecycle, services and injectors, routes, guards, lazy loading, HTTP, late answers, interceptors, forms, tests, older code, five production problems, design decisions, interview preparation | [Guide](topics/angular/angular-fundamentals.md) | [Questions](topics/angular/angular-fundamentals.md#21-preparing-for-the-interview) | [Brush up](topics/angular/angular-fundamentals.md#23-brush-up) | [PDF, 59 pages](pdf/Angular-Fundamentals.pdf) |
+
 More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows everything that is finished and planned, and what comes next.
 
 ## What is in each guide

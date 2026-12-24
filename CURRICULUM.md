@@ -22,8 +22,7 @@ The order mixes the subjects, so that the most important topics of each one come
 8. Amazon SQS
 9. TypeScript, with the JavaScript basics
 10. Memory and garbage collection
-11. Angular fundamentals
-12. Language models and prompting
+11. Language models and prompting
 
 ## All guides
 
@@ -120,7 +119,7 @@ Inside each subject, the guides are in learning order.
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Angular fundamentals | Components, templates, injection, routing, guards, forms, HTTP and interceptors, testing basics | TypeScript | High | ⬜ |
+| [Angular fundamentals](topics/angular/angular-fundamentals.md) | Components, templates, injection, routing, guards, forms, HTTP and interceptors, testing basics | TypeScript | High | ✅ |
 | RxJS in Angular | Observables, subscriptions and clean-up, choosing an operator, errors, sharing a result | Angular fundamentals | High | ⬜ |
 | Change detection and signals | How Angular notices and shows a change, OnPush, signals, zoneless applications, state, performance | Angular fundamentals, RxJS | High | ⬜ |
 
