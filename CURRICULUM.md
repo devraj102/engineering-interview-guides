@@ -49,7 +49,7 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | --- | --- | --- | --- |
 | [Amazon SQS](topics/aws/sqs.md) | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Completed |
 | [Amazon SNS and EventBridge](topics/aws/sns-eventbridge.md) | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Completed |
-| Lambda and API Gateway | Running functions, events, concurrency, HTTP in front of them | SQS, SNS and EventBridge | Planned |
+| [Lambda and API Gateway](topics/aws/lambda-api-gateway.md) | Running functions, events, concurrency, HTTP in front of them | SQS, SNS and EventBridge, Dependency injection | Completed |
 | ECS and containers | Images, tasks and services, scaling, deployments | None yet | Planned |
 | IAM | Identities, policies, roles | None yet | Planned |
 | VPC | Networks, routing, security groups | None yet | Planned |

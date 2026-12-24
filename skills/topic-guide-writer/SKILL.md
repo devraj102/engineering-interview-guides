@@ -222,6 +222,10 @@ If the simple sentence is wrong, it isn't simpler. Find another simple sentence 
 - `Task.WhenAll` doesn't cancel the other operations when one fails.
 - `Task.Run` uses the thread pool. It doesn't promise a new or dedicated thread.
 
+**For every promise, say who enforces it, and when.** Look twice at words such as "can't", "always", "guaranteed", "safe" and "together". Is it the compiler, a check at start, the running program, the database, or only a habit of the team? And does it still hold in the next chapter? "You can't forget a dependency, because the code won't compile" was true for a constructor that the reader calls, and false as soon as a container calls it. "They share one database context, so they are saved together" mixes up sharing an object with one transaction. Both sentences passed several reviews. The test is to break the promise in a small program, and to look at when it fails, and how.
+
+**For a cloud service, name the condition with the claim.** The same sentence can be true for one setup and false for another, so say which kind of API, way of calling, runtime and package it is about. For a number, say whether it's a default, a quota that can be raised or a fixed limit. Describe retries separately for each way of calling: who tries again, how often, and where a failed event ends. Before you describe a failure, check whether the service prevents it by now. "A function that writes into its own bucket runs forever" was true for years, until Lambda began to stop such loops.
+
 Every topic has such traps. Collect them during the research. Check subtle claims about the runtime in the official documentation or the source code. If you're not sure, investigate. If it stays open, say so or leave it out, and never invent an explanation.
 
 ## 5. Structure
@@ -244,7 +248,7 @@ Use this order as a starting point for the learning guide. Change it when the to
 
 Do not add a section merely to satisfy this list. Not every topic needs production case studies, an internals chapter, architecture guidance or multiple experiments. Avoid repeating an explanation just to create another section.
 
-At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`.
+At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that names the versions the guide describes, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`.
 
 **How sure is a statement?** There are four labels. Explain the ones you use in the introduction, and mark a statement where the reader could otherwise mistake one kind for another. Don't label every sentence.
 

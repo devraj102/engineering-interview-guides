@@ -30,7 +30,8 @@ Don't read the rest of the repository. If you can't find something you need, say
 **Facts**
 - Check claims about limits, defaults, guarantees, prices, versions and failure behaviour first. Those do the most harm when they are wrong.
 - Look them up in official documentation, specifications or official source code. Being in an existing guide is no evidence. Neither is your memory.
-- Look for statements that are outdated, ambiguous, or true only under a condition that isn't mentioned.
+- Look for statements that are outdated, ambiguous, or true only under a condition that isn't mentioned. For a cloud service, test each claim against the other API types, ways of calling, runtimes and package types that the guide mentions. Does it still hold there?
+- For each described failure, check whether the service prevents or limits it by default today.
 - Could a reader mistake one kind of statement for another: documented, an implementation detail, experimentally observed, or a recommendation? Is a local result presented as a general rule, or a described behaviour as a guarantee? Not every sentence needs a label.
 
 **Explanations**

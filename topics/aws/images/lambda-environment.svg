@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 760 132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" role="img" aria-label="The life of one environment: Init once, then orders, frozen in between">
+<rect y="46" width="760" height="132" fill="#ffffff"/>
+<rect x="24" y="62" width="130" height="62" rx="4" fill="#fef3c7" stroke="#d97706"/>
+<text x="89.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Init</text>
+<text x="89.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">.NET, constructor</text>
+<rect x="158" y="62" width="110" height="62" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+<text x="213.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Invoke</text>
+<text x="213.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">order 1001</text>
+<rect x="272" y="62" width="110" height="62" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<text x="327.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Frozen</text>
+<text x="327.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">nothing moves</text>
+<rect x="386" y="62" width="110" height="62" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+<text x="441.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Invoke</text>
+<text x="441.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">order 1002</text>
+<rect x="500" y="62" width="110" height="62" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<text x="555.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Frozen</text>
+<text x="555.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">nothing moves</text>
+<rect x="614" y="62" width="122" height="62" rx="4" fill="#ffffff" stroke="#6b7280"/>
+<text x="675.0" y="89" text-anchor="middle" fill="#111827" font-weight="600">Shutdown</text>
+<text x="675.0" y="108" text-anchor="middle" fill="#4b5563" font-size="12">Lambda decides</text>
+<path d="M24 148H154M24 143V153M154 143V153" stroke="#d97706" stroke-width="1.4"/><text x="89" y="170" text-anchor="middle" fill="#4b5563" font-size="12">once</text>
+<path d="M158 148H610M158 143V153M610 143V153" stroke="#2563eb" stroke-width="1.4"/><text x="384" y="170" text-anchor="middle" fill="#4b5563" font-size="12">many times, one order at a time, with the same memory and the same /tmp</text>
+</svg>

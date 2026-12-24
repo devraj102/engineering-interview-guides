@@ -12,7 +12,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 
 | Topic | Covers | Read | Print |
 | --- | --- | --- | --- |
-| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 71 pages](pdf/Dependency-Injection.pdf) |
+| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 83 pages](pdf/Dependency-Injection.pdf) |
 | Async, await and threads | Tasks and the thread pool, several calls at once, exceptions, cancellation and timeouts, deadlocks and starvation, the state machine, shared data, eight production problems, architecture, interview preparation | [Guide](topics/dotnet/async-await.md) | [PDF, 77 pages](pdf/Async-Await.pdf) |
 
 ### AWS
@@ -21,6 +21,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | --- | --- | --- | --- |
 | Amazon SQS | Queues from first principles, visibility timeout, duplicates, dead-letter queues, FIFO, a production worker in .NET, Lambda, nine production problems, architecture, interview preparation | [Guide](topics/aws/sqs.md) | [PDF, 53 pages](pdf/AWS-SQS.pdf) |
 | Amazon SNS and EventBridge | Publish and subscribe from first principles, fan-out, filters and event patterns, failed deliveries, duplicates and order, archive and replay, the new event bus, eight production problems, architecture, interview preparation | [Guide](topics/aws/sns-eventbridge.md) | [PDF, 68 pages](pdf/AWS-SNS-EventBridge.pdf) |
+| AWS Lambda and API Gateway | Environments and reuse, concurrency and throttling, cold starts, timeouts, HTTP and REST APIs, sync and async calls, repeated orders, permissions, releases, monitoring, cost, seven production problems, architecture, interview preparation | [Guide](topics/aws/lambda-api-gateway.md) | [PDF, 60 pages](pdf/AWS-Lambda-API-Gateway.pdf) |
 
 More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows what is planned.
 
