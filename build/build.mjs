@@ -61,9 +61,11 @@ function tocEntries(source, book) {
   return all.filter(h => h.level === 2 || book.contents.some(word => h.title.startsWith(word)));
 }
 
-// Keeps the contents list in the Markdown file in step with its headings
+// Keeps the contents list in the Markdown file in step with its headings.
+// The words under "online" add headings here that the printed list has no room for.
 function refreshToc(file, source, book) {
-  const list = tocEntries(source, book).map(h => `${h.level === 3 ? '  ' : ''}- [${h.title}](#${h.slug})`).join('\n');
+  const words = book.contents && [...book.contents, ...(book.online ?? [])];
+  const list = tocEntries(source, { ...book, contents: words }).map(h => `${h.level === 3 ? '  ' : ''}- [${h.title}](#${h.slug})`).join('\n');
   const next = source.replace(/<!-- toc -->[\s\S]*?<!-- \/toc -->/, `<!-- toc -->\n\n${list}\n\n<!-- /toc -->`);
   if (next !== source) fs.writeFileSync(file, next);
   return next;

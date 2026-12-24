@@ -1,11 +1,21 @@
 ---
 name: "topic-guide-writer"
-description: "Writes an in-depth learning guide (Markdown plus printable PDF) for the engineering-interview-guides repo. Use whenever the user asks to write, create or rewrite a topic, guide or notes on any technology, such as SQS, middleware, async or RAG."
+description: "Writes an in-depth learning guide (Markdown plus printable PDF) for the engineering-interview-guides repo, with interview preparation and a quick revision chapter inside. Use whenever the user asks to write, create or rewrite a topic, guide or notes on any technology, such as SQS, middleware, async or RAG."
 ---
 
 # Topic guide writer
 
 Write one complete learning guide about one topic. A reader who has never met the topic can start on page one, and an experienced engineer can use the same document to prepare for a senior, staff, principal or architect interview. The goal is understanding, not notes to memorise.
+
+**Every guide serves three purposes,** and all three are in the same file:
+
+| Purpose | Where | The reader can afterwards |
+| --- | --- | --- |
+| Deep learning | The teaching chapters, by far the largest part | Understand the topic from the first problem to production and design |
+| Interview preparation | A chapter near the end, with answer guidance | Explain it aloud, survive follow-up questions and defend a decision |
+| Quick revision | "Brush up", the last chapter before Sources | Bring the topic back in about 10 to 20 minutes, without rereading the guide |
+
+The purposes are fixed. Their form isn't: the topic decides which elements each part needs and how long it is. Section 5 describes them. Never shorten the teaching chapters to make room for the other two. Don't create a separate interview or revision document unless the user asks for one.
 
 **How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
@@ -21,7 +31,7 @@ The owner rejected two earlier styles, and it helps to know why:
 ## 1. Settle the scope
 
 - One topic, one guide. "SQS" is a topic. "AWS" or "generative AI" is an area.
-- Distinguish a **standalone topic guide** from a **book chapter**. A standalone guide must be understandable on its own. A chapter in an established book should build on concepts already taught, follow that book's learning sequence and avoid re-teaching earlier material unnecessarily. Do not impose standalone-guide structure on a chapter-based book.
+- Distinguish a **standalone topic guide** from a **book chapter**. A standalone guide must be understandable on its own. A chapter in an established book should build on concepts already taught, follow that book's learning sequence and avoid re-teaching earlier material unnecessarily. Do not impose standalone-guide structure on a chapter-based book: there, interview preparation and revision belong to the book as a whole, and not to every chapter.
 - If the user names an area, suggest a short list of topics in learning order, say which one comes first and why, and write that one. Don't write a survey.
 - If the topic is clear, start without questions. State your reading of it in one sentence.
 - Leave neighbouring topics to their own files. Explain just enough of them to be understood here, and link to the other guide if it exists.
@@ -162,8 +172,8 @@ Few sections need all eight. Leave out a step that adds nothing, and never print
 - Introduce a concept when the reader needs it. Don't put several unrelated definitions together.
 - Explain one important idea at a time, and lead from it to the next.
 - Keep each chapter focused on its question. Advanced details can go into a later chapter, such as "How it works inside".
-- Keep the learning guide focused on building understanding. Do not interrupt its teaching flow with dense revision tables, memorised answers or compact interview notes. Put those in a separate companion interview reference.
-- The text can progress from foundations to architect-level understanding without labelling sections "beginner" or "advanced". Level and priority codes belong in the companion interview reference.
+- Keep the teaching chapters focused on building understanding. Don't interrupt them with dense revision tables, spoken answers or compact interview notes. Those belong in the interview chapter and in Brush up, near the end of the same guide.
+- The text can progress from foundations to architect-level understanding without labelling sections "beginner" or "advanced". Level and priority codes belong in the interview chapter.
 
 ### Build the mental model before the rules
 
@@ -230,7 +240,7 @@ Every topic has such traps. Collect them during the research. Check subtle claim
 
 ## 5. Structure
 
-Use this order as a starting point for the learning guide. Change it when the topic teaches better another way. These are possible teaching components, not mandatory chapters. Include a section only when it contributes to the reader's understanding or practical ability.
+Use this order as a starting point for the learning guide. Change it when the topic teaches better another way. The teaching components, 1 to 11, are possibilities and not mandatory chapters. Include one only when it contributes to the reader's understanding or practical ability. Interview preparation, Brush up and Sources are in every guide, in the form that suits the topic.
 
 1. Why this exists: the problem, before the solution
 2. The first small solution, by hand, where that helps
@@ -243,12 +253,24 @@ Use this order as a starting point for the learning guide. Change it when the to
 9. Resources, cost, security or operations, whichever matters for this topic
 10. Production problems, when the topic has meaningful production failure modes
 11. Architecture and design: boundaries, trade-offs, when not to use it, and how a team keeps it healthy
-12. Answers to the learning guide's check questions
-13. Sources
+12. Preparing for the interview
+13. Answers, to the check questions and, where it helps, to the interview questions
+14. Brush up
+15. Sources
 
 Do not add a section merely to satisfy this list. Not every topic needs production case studies, an internals chapter, architecture guidance or multiple experiments. Avoid repeating an explanation just to create another section.
 
-At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that names the versions the guide describes, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`.
+At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that names the versions the guide describes, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`. The introduction also tells a returning reader where Brush up is.
+
+### Navigation
+
+The table of contents stands directly after the introduction. A reader should reach any part of the guide from it in one click.
+
+- The build fills it from the headings: every chapter, plus the `###` headings that start with a word listed in `books.json` (section 8). Choose words that bring in the useful subsections: experiments, production problems, and the parts of the interview chapter and Brush up. Leave out the ones that repeat, such as "Check your understanding".
+- Two levels are enough, and the printed list must fit on one page. If it doesn't, move some words from `contents` to `online`.
+- Name the chapters so that a reader recognises them at once: "Preparing for the interview", "Answers", "Brush up".
+- Give each heading that you link to a text of its own. If two are the same, GitHub adds `-1` to the second link, and the contents list leads to the first one.
+- Before you deliver, check every `#` link in the file against the real headings, with a small script.
 
 **How sure is a statement?** There are four labels. Explain the ones you use in the introduction, and mark a statement where the reader could otherwise mistake one kind for another. Don't label every sentence.
 
@@ -312,24 +334,64 @@ Write each as its own paragraph that starts with `**Check yourself 5.**`, and nu
 
 Write each as someone would meet it: **What you see** (the symptom), **The code** or setup, **What happens**, **How to confirm it**, **The fix**, **The trade-off**. End the chapter with a table from symptom to likely cause. Refer to experiments instead of repeating them.
 
-### Companion interview reference
+### Interview preparation
 
-The interview reference is a separate, complementary resource, not a compressed copy of the learning guide and not another chapter appended to it. Create it when the user asks for it or when the repository's established workflow expects both resources. Follow the repository's existing naming and folder conventions; if none exist, propose a clear location before creating a new convention.
+One chapter that turns understanding into a conversation. It uses only what the guide has taught, and refers to it instead of explaining it again. Questions test reasoning: predict, diagnose, compare, decide. A question that a memorised definition answers is worth little.
 
-Its purpose is fast lookup and interview revision. It should be concise, independently navigable and grounded only in concepts the learning guide actually teaches. Do not repeat long explanations or reproduce the learning guide chapter by chapter.
+**Aim at the levels that the topic really reaches,** and don't invent a question to fill a level:
 
-Include the elements that suit the topic:
+- **Senior:** implementation, debugging, performance, concurrency, handling failures.
+- **Staff:** borders between services, reliability, operational risk, integrations and their trade-offs.
+- **Principal and architect:** decisions for the whole system, growth, how the architecture changes over years, cost, reliability, and what it means for the organisation.
 
-- **Topic map:** topic, learning-guide chapter, depth (L1 look it up, L2 explain and use, L3 know the inside and find errors) and priority (P1 critical, P2 important, P3 bonus). Explain the codes and rate each topic by how deeply the learning guide teaches it. If a concept belongs primarily in another guide, it is rarely more than L2 here.
-- **Key interview topics:** what the interviewer is testing, and what a basic, senior, and staff or principal answer demonstrates.
-- **Spoken explanations:** for the main concepts, provide concise one-minute examples using exact technical terms. Explain the problem, mechanism, failure mode and trade-off. These are examples to practise with, not answers to memorise.
-- **Follow-up questions:** two or three progressively deeper questions for each key topic, with the points a good answer should cover.
-- **Questions and scenarios:** practical questions that test reasoning. Provide answer outlines, not scripts to memorise, and point back to the relevant learning-guide chapter.
-- **From your own work:** prompts that help the reader connect the topic to a system they have built, operated or repaired.
-- **Quick revision:** concise definitions, behaviour tables, comparisons, common mistakes and the exact terms an interviewer expects.
-- **Readiness check:** observable things the reader can explain, diagnose or decide, rather than a list of facts to memorise.
+The levels differ in the size of the decision, and not in the length of the answer. A topic such as a language feature may stop at senior. Then say so.
 
-Keep this reference short enough to use before an interview. There is no fixed page target. Every entry must be traceable to the learning guide or to a clearly cited authoritative source. Do not introduce new technical claims only in the quick reference.### Sources
+**For each important question, give:**
+
+- what the interviewer is evaluating, in a sentence
+- the points of a strong answer, as an outline and not as a script to learn by heart
+- what matters in production, where that changes the answer
+- one to three follow-up questions that go deeper, with the points they need
+- a link to the chapter that explains it
+
+**Choose from these elements** what suits the topic. Few guides need all of them:
+
+- **Topic map:** topic, chapter, depth (L1 look it up, L2 explain and use, L3 know the inside and find errors) and priority (P1 critical, P2 important, P3 bonus). Explain the codes. Rate a topic no deeper than the guide teaches it. If a concept has its home in another guide, it's rarely more than L2.
+- **What separates the levels:** what a basic, a senior, and a staff or principal answer shows for the same question.
+- **Say it in one minute:** for the main concepts, a spoken example or its points, with the problem, the mechanism, the failure and the price. Use the exact terms, not the picture from the teaching chapters.
+- **Scenarios:** a situation that needs a diagnosis or a decision.
+- **From your own work:** prompts that lead the reader to a system they built, ran or repaired.
+- **Readiness check:** things the reader can explain, diagnose or decide, not facts to know.
+
+### Answers
+
+Answers let readers test themselves, so they stand apart from the check questions. The answers to interview questions can go into the same chapter, or directly below each question with a note to answer first. Use one place for each question, not both.
+
+### Brush up
+
+The last chapter before Sources. A reader who studied the guide months ago opens only this chapter, and has the topic back in about 10 to 20 minutes. That's a guideline and not a limit: a small concept may need one page, a distributed system several.
+
+**It must work on its own.** Each item is complete enough to be understood without scrolling up. **It must not be a second guide.** State the result and the reason in a few sentences, and leave out the story, the experiment and the derivation. Don't copy paragraphs from the chapters.
+
+Cover what matters for this topic:
+
+- the core concepts, each with an exact definition
+- important behaviour: who does what, when, and who cleans up
+- comparisons and distinctions that people mix up
+- common misconceptions, with what is true instead
+- defaults, limits and rules of lifetime or order, if the topic has any
+- production pitfalls, and the trade-offs behind the main decisions
+- a few short scenarios: "What happens if ...?"
+
+Merge or leave out what the topic doesn't need. Short paragraphs, tables, a small example or a decision tree are all fine. Choose what is quickest to revise.
+
+Three rules keep it correct:
+
+- **Every item links to its detailed explanation,** as close to it as possible: the subsection or the experiment, and not only the chapter. Name the chapter number in the link text, because paper has no links.
+- **A shortened statement keeps its condition.** "Validation finds captive dependencies" is wrong without "on by default only in Development" and what it misses. If the condition doesn't fit, leave the statement out.
+- **Nothing new appears here.** Every claim and number is already in the guide. When a chapter changes, change its item too.
+
+### Sources
 
 Links to the pages you used, then three honest paragraphs: how the experiments were run, what wasn't run, and what is opinion. State that the guide was written with the help of Claude, an AI assistant.
 
@@ -374,7 +436,7 @@ Add the guide to `books.json`:
 { "file": "topics/aws/sqs.md", "pdf": "pdf/AWS-SQS.pdf", "contents": ["Experiment", "Problem"], "compact": true }
 ```
 
-`contents` keeps the contents list to chapters plus headings that start with those words. `compact` tightens the code blocks. File names must be unique across areas, because the build selects a guide by its file name.
+`contents` limits the contents list to the chapters plus the `###` headings that start with one of these words. An optional second list, `online`, adds headings only in the Markdown file, where there is room for the parts of the interview chapter and Brush up (section 5, Navigation). `compact` tightens the code blocks. File names must be unique across areas, because the build selects a guide by its file name.
 
 Add a row to the README under the heading for its area, and create that heading if it's new. When an area has several topics, list them in learning order.
 
@@ -382,7 +444,7 @@ Add a row to the README under the heading for its area, and create that heading 
 
 Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again.
 
-Filling every heading doesn't make a guide complete. Read each chapter from three perspectives before you call it finished.
+Filling every heading doesn't make a guide complete. Read the guide from four perspectives before you call it finished.
 
 **As the learner:** Is it easy to follow? Do I see why the concept exists before I get its definition? Is every term explained before it's used? Did I see the mechanism before I was given its rules? Does each section make me want the next one?
 
@@ -390,12 +452,14 @@ Filling every heading doesn't make a guide complete. Read each chapter from thre
 
 **As the interviewer:** Can this reader explain each main concept in their own words, in one minute, with the right terms? Would they survive my third follow-up question? Can they solve a practical scenario, and diagnose a problem from its symptom? Can they defend a decision and say what it costs? Can they say what happens on repetition, at the same time and after a failure? Are the common misconceptions addressed? Do the check questions and their answers match?
 
+**As the returning reader:** Read only Brush up, as if the rest didn't exist. Does it bring the whole topic back in 10 to 20 minutes? Can I understand each item without the chapter? Does each statement still say the same as the chapter, with its condition? Does every link lead to the right place?
+
 ### Independent review
 
-After your own three readings, two agents in `.claude/agents` look at the guide with fresh eyes. They can read, but they can't change files:
+After your own readings, two agents in `.claude/agents` look at the guide with fresh eyes. They can read, but they can't change files:
 
 - `technical-document-reviewer`: is it true, complete within its scope and clear?
-- `interview-readiness-reviewer`: would it prepare the reader for a senior, staff or principal interview?
+- `interview-readiness-reviewer`: would it prepare the reader for the interview levels it aims at, and does Brush up work for revision?
 
 Use them for a new guide and for a change in what a guide teaches. A typing mistake or a new page count doesn't need them.
 

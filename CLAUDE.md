@@ -6,7 +6,7 @@ A public repository of learning guides for software engineers. Each guide is one
 
 Before writing or changing any guide:
 
-1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic.
+1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic. Read this file even if a skill with the same name is installed: the installed copy may be older, and the one in this repository counts.
 2. `topics/dotnet/dependency-injection.md`, chapters 5, 6 and 8: the approved standard for depth, tone and rhythm. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree on style, follow the guide, except where the skill names an exception.
 3. `topics/aws/sqs.md`, chapters 3, 5 and 6: the same method on a different kind of topic.
 4. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
@@ -20,6 +20,7 @@ Before writing or changing any guide:
 - **One running example** that grows. The online shop is the default.
 - **Real output only.** Experiments are run, and a script copies code and output into the guide.
 - **Plain English.** Full words before short forms, short sentences, no em dashes, no filler.
+- **Three purposes in one guide.** Every new or substantially revised guide supports deep learning, interview preparation and quick revision, as the skill defines them.
 - **One topic per file.** "SQS" is a topic. "AWS" is an area with its own folder.
 - **Complete on its own, inside clear borders.** Every guide can be understood without another one. It goes deep only where its subject is the home of a concept, as `CURRICULUM.md` shows, and doesn't repeat what another guide teaches in full.
 
@@ -76,10 +77,10 @@ Page counts from December 2026:
 
 | Guide | Pages | Style |
 | --- | --- | --- |
-| `topics/dotnet/dependency-injection.md` | 83 | Approved |
+| `topics/dotnet/dependency-injection.md` | 84 | Approved |
 | `topics/dotnet/async-await.md` | 77 | Same method |
 | `topics/aws/sqs.md` | 53 | Same method, still without the spoken examples, answer points and Brush up |
 | `topics/aws/sns-eventbridge.md` | 68 | Same method |
-| `topics/aws/lambda-api-gateway.md` | 60 | Same method, interview preparation inside the guide |
+| `topics/aws/lambda-api-gateway.md` | 65 | Same method |
 
 The next topics are in `CURRICULUM.md`, in learning order for each subject. Write them one at a time.

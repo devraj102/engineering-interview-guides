@@ -6,7 +6,7 @@ Last updated: 24 December 2026
 
 This guide teaches AWS Lambda, which runs your code when something happens, and Amazon API Gateway, which gives that code a web address. It follows one online shop. In each chapter the shop gains something, and then something new goes wrong. By the end you can explain what happens to a request at every step, what happens when a step fails, and which decisions an architect has to defend.
 
-You don't need to know AWS. You should be able to read C#. The guide is complete on its own. Where another guide goes deeper, there is a link.
+You don't need to know AWS. You should be able to read C#. The guide is complete on its own. Where another guide goes deeper, there is a link. For revision, use the [Brush up](#19-brush-up).
 
 AWS changed a lot in this area in 2026. The original kind of Lambda function is now called an [Event Function](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html), because two new kinds stand beside it. This guide is about Event Functions, and simply calls them functions. It uses .NET 10, uploaded as a zip file, behind an HTTP API with payload format 2.0. Where a REST API or another setup behaves differently, the text says so. Limits and prices are from December 2026.
 
@@ -53,8 +53,16 @@ The output under **Observe** comes from real runs on our own computer, not from 
   - [Problem 7: a function that calls itself](#problem-7-a-function-that-calls-itself)
 - [16. Architecture and design](#16-architecture-and-design)
 - [17. Preparing for the interview](#17-preparing-for-the-interview)
+  - [What separates the levels](#what-separates-the-levels)
+  - [Explain it aloud](#explain-it-aloud)
+  - [Questions, with the points of a good answer](#questions-with-the-points-of-a-good-answer)
+  - [Scenarios](#scenarios)
 - [18. Answers to the check questions](#18-answers-to-the-check-questions)
-- [19. Sources](#19-sources)
+- [19. Brush up](#19-brush-up)
+  - [Defaults and limits](#defaults-and-limits)
+  - [Easy to get wrong](#easy-to-get-wrong)
+  - [Quick scenarios](#quick-scenarios)
+- [20. Sources](#20-sources)
 
 <!-- /toc -->
 
@@ -1735,33 +1743,33 @@ The difference isn't a longer answer. It's the size of the decision. Take one pr
 
 Take one topic, set a timer for one minute, and speak. Then compare with the points.
 
-**1. What happens from the click to the answer?** (chapters 3, 7)
+**1. What happens from the click to the answer?** (chapters [3](#3-the-place-where-your-code-runs), [7](#7-a-front-door-api-gateway))
 
 - API Gateway finds the route, checks the token and the limits, and calls Lambda directly
 - A free environment, or a new one with Init
 - The handler, the answer in the right format, then freezing
 - One failure: no free place, or the 30 seconds
 
-**2. What is a cold start, and what do you do about it?** (chapter 5)
+**2. What is a cold start, and what do you do about it?** (chapter [5](#5-the-slow-first-order))
 
 - It happens when no **free** environment exists, so also during growth
 - What it consists of, and which part is yours
 - First ask whether it matters. Then less code, more memory, compiling at build time, SnapStart, provisioned concurrency
 - The price of each step
 
-**3. Reserved or provisioned concurrency?** (chapters 4, 5)
+**3. Reserved or provisioned concurrency?** (chapters [4](#4-many-orders-at-once), [5](#5-the-slow-first-order))
 
 - A wall on both sides, against environments that are ready
 - An example for each, and a different tool when the source is SQS
 - They cost differently, and can be used together
 
-**4. What happens when a function fails?** (chapters 6, 9)
+**4. What happens when a function fails?** (chapters [6](#6-when-the-function-stops-halfway), [9](#9-dont-wait-three-ways-to-call-a-function))
 
 - "It depends on who called it", then the three ways
 - Who tries again, how often, and where the event ends
 - Why the code must be safe to repeat
 
-**5. How do you stop a customer from paying twice?** (chapters 8, 10)
+**5. How do you stop a customer from paying twice?** (chapters [8](#8-the-door-doesnt-wait-forever), [10](#10-the-same-order-twice))
 
 - "No answer" isn't "not done"
 - A key from the customer's side, looking and writing in one step
@@ -1771,21 +1779,27 @@ Take one topic, set a timer for one minute, and speak. Then compare with the poi
 
 Answer first. Then look.
 
-**1. "Is Lambda stateless?"** (chapter 3)
+**1. "Is Lambda stateless?"** (chapter [3](#3-the-place-where-your-code-runs))
+
+*What they evaluate:* Whether you know what survives between two requests, or only repeat the word.
 
 - The environment does keep memory and `/tmp`, but nothing is promised
 - Use: clients and caches. Danger: data of one customer
 - Durable data goes outside
 - *Follow-up: how would you find such a bug? Two calls on the same object in a test, and the log stream in production.*
 
-**2. "Your function takes 40 seconds behind an API. What do you do?"** (chapter 8)
+**2. "Your function takes 40 seconds behind an API. What do you do?"** (chapter [8](#8-the-door-doesnt-wait-forever))
+
+*What they evaluate:* Whether you see that the caller and the function have separate limits, and redesign the flow instead of raising a number.
 
 - Name the two clocks, and say that the function goes on after the error
 - First ask why it takes 40 seconds
 - 202 with an address to ask, and a queue or an asynchronous call
 - *Follow-up: the customer closes the browser. What now? The work goes on. The state is saved under the ID, so they can come back.*
 
-**3. "HTTP API or REST API?"** (chapter 7)
+**3. "HTTP API or REST API?"** (chapter [7](#7-a-front-door-api-gateway))
+
+*What they evaluate:* Whether you choose from requirements, and know what a change breaks.
 
 - Begin with needs, not with price
 - Name two or three features that decide it
@@ -1793,33 +1807,43 @@ Answer first. Then look.
 - *Follow-up: do API keys protect your API? No. They count and share, but they aren't a login, and the limits aren't exact.*
 - *Follow-up: you need limits for each customer, but also the lower price? Then you build a shared counter. It costs one more call, it can fail, and a refused request has already started your function.*
 
-**4. "How do you protect a relational database behind Lambda?"** (chapter 4)
+**4. "How do you protect a relational database behind Lambda?"** (chapter [4](#4-many-orders-at-once))
+
+*What they evaluate:* Whether you look at what stands behind the function, and can decide who has to wait.
 
 - One environment, one set of connections, so a pool doesn't help
 - Limit, proxy, queue, and what each one costs
 - *Follow-up: the limit is reached. What does the customer see? An error, and the developer guide doesn't give the exact status for an HTTP API, so test it. The real decision: refuse, queue, or offer less, such as the shop without recommendations.*
 - *Follow-up: the same function reads from SQS. Is your limit still right? No, limit the event source mapping (chapter 9).*
 
-**5. "How do you release a function safely?"** (chapter 12)
+**5. "How do you release a function safely?"** (chapter [12](#12-releasing-without-fear))
+
+*What they evaluate:* Whether you plan the way back before the release, for the code and for the data.
 
 - Code as configuration, versions, an alias, a canary with an alarm
 - Two versions run together, so the data must fit both
 - *Follow-up: the new version has already written data in a new format, and you go back. What happens? The old version must be able to read it. If it can't, you can only go forward, and you should know that before the release.*
 - *Follow-up: how many requests does your canary see? Chapter 13 has the calculation.*
 
-**6. "The bill has tripled. How do you find out why?"** (chapters 14, 15)
+**6. "The bill has tripled. How do you find out why?"** (chapters [14](#14-what-does-it-cost), [15](#15-seven-problems-from-production))
+
+*What they evaluate:* Whether you divide a problem and measure, or guess.
 
 - Split it: calls, duration, memory, and the services around Lambda
 - More calls (retries, a loop), longer calls (a slow partner), or more logs
 - *Follow-up: which alarm would have told you on the first day? One on the number of calls and one on the daily cost.*
 
-**7. "When would you not use Lambda?"** (chapter 16)
+**7. "When would you not use Lambda?"** (chapter [16](#16-architecture-and-design))
+
+*What they evaluate:* Whether you can argue against a tool you like, with numbers.
 
 - Shape, limits, people
 - A number: requests per second multiplied by the duration, compared with containers
 - *Follow-up: the team loves Lambda. How do you convince them, or do you? Agree on the criteria first, then test one function with real traffic. Be ready to lose.*
 
-**8. "Who may read order 1001?"** (chapter 11)
+**8. "Who may read order 1001?"** (chapter [11](#11-who-may-do-what))
+
+*What they evaluate:* Whether you separate knowing the customer from checking what belongs to them.
 
 - Three locks: customer, call, role
 - The authorizer doesn't know who owns the order
@@ -1937,7 +1961,104 @@ You are, if you can do these without the guide:
 30. **Nearly every call is a cold start.** Each function has its own environments, and they're removed between two calls. In one function, all routes together would keep it warm.
 31. **The first one to grow gets them.** That's a race, and not a decision. Divide the 400, keep some for the operators, set reserved concurrency for each function so that the sum fits, and put a proxy in front.
 
-## 19. Sources
+## 19. Brush up
+
+Read this chapter when you know the guide and need it back in about 15 minutes. Cover the text after each bold name, say what you know, and then compare. If an item doesn't come back to you quickly, follow its link. As in the whole guide, "function" means an Event Function, and the numbers are from December 2026.
+
+### The function and its environment
+
+**What Lambda is** ([chapter 1](#1-why-lambda-exists)). You give AWS your code, and AWS runs it when an event arrives. You pay for the calls, and for the time multiplied by the memory. In return, you don't control where the code runs or how long that place exists. **Remember:** the servers are no longer your job. The limits of the database behind them still are.
+
+**The names** ([chapter 2](#2-your-first-function)). The **handler** is the method that Lambda calls. The **event** is its input, always JSON. The **context** knows the ID of this run and the time that is left. One run is an **invocation**.
+
+**The execution environment** ([chapter 3](#the-life-of-one-environment)). **Init** runs once: your code is loaded, .NET starts, and the constructor runs. Then the environment works on one request at a time, and it's frozen in between. Lambda alone decides when it disappears. **Remember:** clients and settings belong in fields. Data of one customer never does, because the next customer may meet the same object.
+
+**Work after the answer** ([chapter 3](#experiment-3-the-email-that-waits)). When the handler returns, everything that isn't finished stops in the middle. It goes on during a later request, or never. **Remember:** `await` everything, or give the work to something that lasts, such as a queue.
+
+### Many requests at once
+
+**Concurrency** ([chapter 4](#concurrency)). It's the number of requests in progress at the same time. On average, that's requests per second × seconds per request. **Remember:** if a database becomes slow, concurrency rises without one extra customer.
+
+**Throttling** ([chapter 4](#where-it-ends)). If no environment is free and none may be created, Lambda refuses the request. A direct call gets status 429 at once. **Remember:** throttles count neither as invocations nor as errors, so the function's error rate can be zero while the shop is closed.
+
+**Reserved or provisioned** ([chapter 5](#what-to-do-about-it-in-this-order)). **Reserved concurrency** is a wall on both sides: nobody else can take these places, and the function can't use more. It has no extra price. **Provisioned concurrency** keeps environments ready, and you pay for them all day. **Remember:** only provisioned prevents cold starts, and only up to its number.
+
+**Cold starts** ([chapter 5](#when-does-it-happen)). They happen whenever no **free** environment exists: after a quiet time, while traffic grows, and after a release or a crash. First ask whether it matters. Then load less, give more memory (the processor grows with it), compile at build time, use SnapStart, or pay for provisioned concurrency. **Remember:** a timer that calls the function keeps only one environment warm.
+
+**The database behind it** ([chapter 4](#your-database-cant-grow-like-that)). Each environment has its own connections, so a normal connection pool doesn't limit the total. Limit the function, put a proxy in between, or let the work wait in a queue. **Remember:** a limit refuses some customers. Without one, the database may fail for all of them.
+
+### When something fails
+
+**A timeout** ([chapter 6](#experiment-6-the-printer-hangs)). Lambda stops the process. `finally` and `Dispose` don't run, and fields are gone. Files in `/tmp` stay, and so does everything that was already saved. **Remember:** a timeout isn't an undo. Give the calls inside a shorter limit than the function, so that your code can still react.
+
+**An error in the code** ([chapter 6](#an-ordinary-error)). If you call Lambda directly with the SDK, the HTTP status is still 200. The error is in `FunctionError`, and the caller must check it.
+
+**Two clocks** ([chapter 8](#two-clocks)). API Gateway stops waiting after about half a minute. The function doesn't know that. It keeps running, finishes its work, and you pay for it. **Remember:** the outer clock must be the longest, and "no answer" means "I don't know", not "not done". For long work, answer 202 with an address to ask.
+
+**Who tries again** ([chapter 9](#who-tries-again)). It depends on who called:
+
+| Way of calling | Who tries again | Where a failure ends |
+| --- | --- | --- |
+| Direct, such as API Gateway | Only the caller. API Gateway doesn't. | At the caller |
+| Asynchronous, such as SNS or S3 | Lambda, two more times | In the failure destination. Without one, the event is thrown away. |
+| Event source mapping, such as SQS | The source gives the whole group again | For SQS, in the queue's dead-letter queue. For a stream, in a destination, if you set one. |
+
+**The same order twice** ([chapter 10](#10-the-same-order-twice)). An operation is **idempotent** if repeating it does the work only once. The sender creates a key and sends it with every try. The function saves it with **one** conditional write, because "look first, then write" lets two tries through. **Remember:** the function can die halfway. Save the order and "done" in one transaction, send the same key to the payment provider, and let the note "working" expire later than the function's timeout.
+
+### The API and its locks
+
+**HTTP API or REST API** ([chapter 7](#which-one-should-you-choose)). The HTTP API is simpler and cheaper. Take a REST API if you can name the feature you need, such as limits for each customer, checking the body, caching, the web firewall in front or a private API. **Remember:** they read answers differently. Without a status, an HTTP API with format 2.0 assumes 200, and a REST API answers 502. So always return the full format.
+
+**Two limits** ([chapter 7](#two-places-that-can-say-no)). API Gateway counts requests **per second**. Lambda counts requests **in progress**. **Remember:** if each request becomes slower, only Lambda notices.
+
+**Three locks** ([chapter 11](#11-who-may-do-what)). The **authorizer** checks who the customer is. The **resource-based policy** says who may call the function. The **execution role** says what the function may do. **Remember:** no authorizer knows whether order 1001 belongs to Anna. Your code must check that.
+
+### Running and deciding
+
+**Releases** ([chapter 12](#versions-and-aliases)). A **version** never changes, and an **alias** points to one. Going back means moving the alias. A canary sends a small share to the new version first, and it's only as good as its alarm. **Remember:** both versions run at the same time, so the data must fit both.
+
+**Finding the cause** ([chapter 13](#where-do-you-start)). Go from the outside to the inside: the status in the API's access log, then whether the function wrote a log, then its `REPORT` line. **Remember:** no log at all often means that the function never ran, because of a missing permission or throttling.
+
+**Cost** ([chapter 14](#what-makes-it-grow)). You pay for time, and waiting is time, too. **Remember:** twice the memory costs the same if the function then needs half the time. Measure it.
+
+**Lambda or containers** ([chapter 16](#lambda-or-something-else)). Lambda fits work that comes in bursts or is started by events. For constant high traffic, long connections or data that must stay in memory, compare it with containers. **Remember:** calculate the people, too, and not only the bill.
+
+### Defaults and limits
+
+| What | Value | Chapter |
+| --- | --- | --- |
+| Timeout of a function | 3 seconds by default, at most 30 minutes | [6](#the-time-limit) |
+| Memory | 128 MB by default. At 1,769 MB, one full virtual processor | [5](#what-to-do-about-it-in-this-order) |
+| Concurrency | 1,000 for each account and Region by default, shared by all functions. AWS can raise it. | [4](#where-it-ends) |
+| Growth of one function | 1,000 more environments every 10 seconds, fixed | [4](#where-it-ends) |
+| How long the API waits | HTTP API: at most 30 seconds, fixed. REST API: 29 by default, and AWS can raise it for a regional or private one | [8](#two-clocks) |
+| Size of a request | API Gateway 10 MB, direct call 6 MB, asynchronous call 1 MB | [8](#how-large-may-it-be) |
+| Asynchronous errors | Two more tries, after one and then two minutes | [9](#experiment-9-got-it-and-three-emails) |
+| Asynchronous event without a free environment | Waits up to 6 hours by default | [9](#what-happens-after-the-last-try) |
+
+### Easy to get wrong
+
+| People say | What is true | Chapter |
+| --- | --- | --- |
+| "Lambda is stateless." | It may keep your state, but it never promises to. | [3](#so-is-lambda-stateless) |
+| "202 means that it worked." | Lambda has the event. The function may not even have started. | [9](#experiment-9-got-it-and-three-emails) |
+| "The caller got an error, so nothing happened." | The function may still finish, and a retry may do the work again. | [8](#experiment-8-the-impatient-caller) |
+| "An API key protects the API." | It tells you who is calling. It isn't a login, and its limits aren't exact. | [7](#which-one-should-you-choose) |
+| "Lambda stops endless loops." | Only on some paths, and after about 16 rounds. A loop through DynamoDB isn't detected. | [15](#problem-7-a-function-that-calls-itself) |
+
+### Quick scenarios
+
+Cover the middle column, and answer first.
+
+| What happens if ... | Result | Chapter |
+| --- | --- | --- |
+| 50 requests arrive per second, and each needs 4 seconds instead of 0.2? | Concurrency rises from 10 to 200, and so do the database connections. | [4](#concurrency) |
+| the timeout strikes after the card is charged, but before "paid" is saved? | The customer has paid, and your database doesn't know. Without a key, the next try may charge again. | [10](#the-case-that-is-left) |
+| you connect a function to a private network, and its calls to the internet hang? | The network has no way out. Add a NAT gateway, or split the function. | [15](#problem-5-everything-hangs-after-a-small-network-change) |
+| a canary release renames a database column? | The old version still gets most of the orders and fails. Add first, remove much later. | [12](#ten-percent-first) |
+| a function that reads from SQS has a small reserved concurrency? | Healthy messages can end in the dead-letter queue. Limit the event source mapping instead. | [9](#who-tries-again) |
+
+## 20. Sources
 
 Read in December 2026.
 
