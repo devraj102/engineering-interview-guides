@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-label="The bus keeps all events, and every subscriber has its own bookmark">
+<defs><marker id="a1f4e79" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker><marker id="ab3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="a6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="24" y="28" text-anchor="start" fill="#111827" font-weight="600" font-size="15">The bus keeps the events of the last days</text>
+<rect x="60" y="54" width="70" height="44" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="95.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1001</text>
+<rect x="142" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="177.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1002</text>
+<rect x="224" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="259.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1003</text>
+<rect x="306" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="341.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1004</text>
+<rect x="388" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="423.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1005</text>
+<rect x="470" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="505.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1006</text>
+<rect x="552" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="587.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1007</text>
+<rect x="634" y="54" width="70" height="44" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="669.0" y="80.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">1008</text>
+<text x="95" y="46" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="11">expires next</text>
+<text x="669" y="46" text-anchor="middle" fill="#4b5563" font-weight="400" font-size="11">newest</text>
+<path d="M669 150L669 102" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<circle cx="669" cy="150" r="6" fill="#1f4e79"/>
+<text x="653" y="151" text-anchor="end" fill="#111827" font-weight="600" font-size="13">Emails</text>
+<text x="653" y="168" text-anchor="end" fill="#4b5563" font-weight="400" font-size="12">up to date</text>
+<path d="M423 210L423 102" stroke="#6b7280" stroke-width="1.6" fill="none" marker-end="url(#a6b7280)" stroke-dasharray="4 3"/>
+<circle cx="423" cy="210" r="6" fill="#6b7280"/>
+<text x="439" y="211" text-anchor="start" fill="#111827" font-weight="600" font-size="13">Stock</text>
+<text x="439" y="228" text-anchor="start" fill="#4b5563" font-weight="400" font-size="12">paused for an hour, will continue at 1005</text>
+<path d="M177 270L177 102" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)"/>
+<circle cx="177" cy="270" r="6" fill="#b3261e"/>
+<text x="193" y="271" text-anchor="start" fill="#111827" font-weight="600" font-size="13">Loyalty</text>
+<text x="193" y="288" text-anchor="start" fill="#4b5563" font-weight="400" font-size="12">new today, started three days in the past</text>
+</svg>

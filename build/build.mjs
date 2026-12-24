@@ -10,6 +10,7 @@ import anchor from 'markdown-it-anchor';
 import hljs from 'highlight.js';
 import puppeteer from 'puppeteer-core';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { findBrowser } from './browser.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -19,21 +20,6 @@ const config = JSON.parse(fs.readFileSync(path.join(root, 'books.json'), 'utf8')
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Same rule GitHub uses for heading links
 const slugify = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
-
-function findBrowser() {
-  const w = [process.env['PROGRAMFILES(X86)'], process.env.PROGRAMFILES, process.env.LOCALAPPDATA].filter(Boolean);
-  const candidates = [
-    process.env.BROWSER_PATH,
-    ...w.map(p => path.join(p, 'Microsoft/Edge/Application/msedge.exe')),
-    ...w.map(p => path.join(p, 'Google/Chrome/Application/chrome.exe')),
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/microsoft-edge',
-  ];
-  const found = candidates.find(p => p && fs.existsSync(p));
-  if (!found) throw new Error('No Edge or Chrome found. Set BROWSER_PATH to the browser program and run again.');
-  return found;
-}
 
 function fontCss() {
   const faces = [
@@ -51,8 +37,11 @@ function fontCss() {
 
 const md = new MarkdownIt({
   html: true,
-  highlight: (code, lang) => (hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : escape(code)),
+  highlight: (code, lang) => (lang === 'mermaid' ? `<pre class="mermaid">${escape(code)}</pre>` : hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : escape(code)),
 }).use(anchor, { slugify, level: [2, 3], tabIndex: false });
+
+// A long heading breaks over two lines in print, so titles are compared without spaces
+const key = title => title.replace(/\s+/g, '');
 
 function headings(source) {
   const list = [];
@@ -65,9 +54,16 @@ function headings(source) {
   return list;
 }
 
+// A long guide can list only its chapters, plus the headings that start with the given words
+function tocEntries(source, book) {
+  const all = headings(source);
+  if (!book.contents) return all;
+  return all.filter(h => h.level === 2 || book.contents.some(word => h.title.startsWith(word)));
+}
+
 // Keeps the contents list in the Markdown file in step with its headings
-function refreshToc(file, source) {
-  const list = headings(source).map(h => `${h.level === 3 ? '  ' : ''}- [${h.title}](#${h.slug})`).join('\n');
+function refreshToc(file, source, book) {
+  const list = tocEntries(source, book).map(h => `${h.level === 3 ? '  ' : ''}- [${h.title}](#${h.slug})`).join('\n');
   const next = source.replace(/<!-- toc -->[\s\S]*?<!-- \/toc -->/, `<!-- toc -->\n\n${list}\n\n<!-- /toc -->`);
   if (next !== source) fs.writeFileSync(file, next);
   return next;
@@ -96,8 +92,10 @@ function toHtml(book, source, pages) {
   const title = source.match(/^# (.+)$/m)[1];
   const subtitle = source.match(/^\*(.+)\*$/m)?.[1] ?? '';
   const updated = source.match(/^Last updated: (.+)$/m)?.[1] ?? '';
-  const intro = source.slice(0, source.indexOf('\n## ')).replace(/^# .+$|^\*.+\*$|^Last updated: .+$/gm, '').trim();
+  const intro = source.slice(0, source.indexOf('\n## ')).replace(/<!-- toc -->[\s\S]*?<!-- \/toc -->/, '').replace(/^# .+$|^\*.+\*$|^Last updated: .+$/gm, '').trim();
   let text = source.slice(source.indexOf('\n## ')).replace(/<!-- toc -->[\s\S]*?<!-- \/toc -->/, '');
+  // A result that follows its question stays on the same page in print
+  text = text.replace(/<details>\s*<summary>See what happened<\/summary>([\s\S]*?)<\/details>/g, '<p class="label">What happened</p>\n$1');
   text = splitAnswers(text);
 
   let html = md.render(text)
@@ -109,8 +107,16 @@ function toHtml(book, source, pages) {
       if (!fs.existsSync(file)) throw new Error(`Missing picture: ${src} in ${book.file}`);
       return fs.readFileSync(file, 'utf8').replace(/<\?xml[\s\S]*?\?>/, '').replace(/\n/g, '').trim();
     })
-    .replace(/<p><strong>(Depth L\d[\s\S]*?)<\/strong><\/p>/g, '<p class="level">$1</p>')
-    .replace(/<p><strong>Say this:<\/strong>/g, '<p class="say"><strong>Say this:</strong>')
+    .replace(/<p><strong>((?:Depth L\d|Level:)[\s\S]*?)<\/strong><\/p>/g, '<p class="level">$1</p>')
+    .replace(/<p><strong>(&quot;[\s\S]*?&quot;)<\/strong><\/p>/g, '<p class="ask">$1</p>')
+    .replace(/<p><strong>(Say this|Remember):<\/strong>/g, '<p class="say"><strong>$1:</strong>')
+    .replace(/<p><strong>(Predict\.)<\/strong>/g, '<p class="guess"><strong>$1</strong>')
+    .replace(/<p><strong>Observe\.<\/strong>/g, '<p class="lead-in"><strong>Observe.</strong>')
+    // A short label stays with the code or table that follows it
+    .replace(/<p>(<strong>[^<]*<\/strong>(?:(?!<\/p>)[\s\S]){0,160})<\/p>(?=\s*<(?:pre|table))/g, '<p class="lead-in">$1</p>')
+    .replace(/<p><strong>(Check yourself \d+\.)<\/strong>/g, '<p class="say"><strong>$1</strong>')
+    .replace(/(<pre class="mermaid">[\s\S]*?<\/pre>)\s*<p><em>([\s\S]*?)<\/em><\/p>/g, '<figure>$1<figcaption>$2</figcaption></figure>')
+    .replace(/<p><strong>Your guess:<\/strong>/g, '<p class="guess"><strong>Your guess:</strong>')
     .replace(/<p>((?:(?!<\/p>)[\s\S])*:(?:<\/strong>)?)<\/p>(?=\s*<(?:pre|ul|ol|table))/g, '<p class="lead-in">$1</p>')
     .replace(/<p>(<img [^>]+>|<svg[\s\S]*?<\/svg>)<\/p>\s*<p><em>([\s\S]*?)<\/em><\/p>/g, '<figure>$1<figcaption>$2</figcaption></figure>')
     .replace(/<table>([\s\S]*?)<\/table>/g, (all, inner) => {
@@ -124,30 +130,46 @@ function toHtml(book, source, pages) {
   // Wrap each section so the first and last ones can have their own style
   const parts = html.split(/(?=<h2 )/).map(part => {
     const id = part.match(/^<h2 id="([^"]+)"/)?.[1] ?? '';
-    if (id === 'sources') part = part.replace(/<a href="(https?:\/\/)([^"]+)"/g, '<a href="$1$2" data-url="$2"');
-    return `<section class="${id === 'cheat-sheet' ? 'cheat' : id === 'sources' ? 'sources' : ''}">${part}</section>`;
+    if (/(^|-)sources$/.test(id)) part = part.replace(/<a href="(https?:\/\/)([^"]+)"/g, '<a href="$1$2" data-url="$2"');
+    return `<section class="${id === 'cheat-sheet' ? 'cheat' : id === 'words-and-short-forms' ? 'words' : /(^|-)sources$/.test(id) ? 'sources' : ''}">${part}</section>`;
   });
 
-  const entries = headings(text).map(h =>
-    `<li class="l${h.level}"><a href="#${h.slug}" data-title="${escape(h.title)}"><span class="dots"></span><span class="num">${pages[h.title] ?? ''}</span></a></li>`).join('\n');
-  const contents = `<section><h2 id="contents">Contents</h2>${md.render(intro)}<ul class="toc${headings(text).length > 46 ? ' two' : ''}">${entries}</ul></section>`;
-  const at = parts.findIndex(p => p.includes('id="cheat-sheet"')) + 1;
+  const entries = tocEntries(text, book).map(h =>
+    `<li class="l${h.level}"><a href="#${h.slug}" data-title="${escape(h.title)}"><span class="dots"></span><span class="num">${pages[key(h.title)] ?? ''}</span></a></li>`).join('\n');
+  const contents = `<section><h2 id="contents">Contents</h2>${md.render(intro)}<ul class="toc${tocEntries(text, book).length > 46 || book.contents || /^\|/m.test(intro) ? ' two' : ''}">${entries}</ul></section>`;
+  // The contents page follows the cheat sheet when that comes first. Otherwise it opens the book.
+  const first = parts.findIndex(p => p.startsWith('<section') && p.includes('<h2'));
+  const at = parts[first].includes('id="cheat-sheet"') ? first + 1 : first;
   parts.splice(at, 0, contents);
 
   const css = fontCss() + fs.readFileSync(path.join(here, 'book.css'), 'utf8')
     .replace('var(--running-title)', JSON.stringify(title));
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escape(title)}: ${escape(subtitle)}</title>
 <meta name="author" content="${escape(config.author)}">
-<base href="${pathToFileURL(path.join(root, path.dirname(book.file))).href}/"><style>${css}</style></head><body>
+<base href="${pathToFileURL(path.join(root, path.dirname(book.file))).href}/"><style>${css}</style></head><body class="${book.compact ? 'compact' : ''}">
 <div class="cover"><p class="series">${escape(config.series)}</p><h1>${escape(title)}</h1><p class="subtitle">${escape(subtitle)}</p>
 <p class="foot"><strong>${escape(config.author)}</strong><br>${escape(updated)}</p></div>
-${parts.join('\n')}</body></html>`;
+${parts.join('\n')}${html.includes('class="mermaid"') ? diagramScript() : ''}</body></html>`;
+}
+
+// Mermaid diagrams are drawn in the page before it is printed. GitHub draws them by itself.
+function diagramScript() {
+  const file = path.join(root, 'node_modules/mermaid/dist/mermaid.min.js');
+  return `<script src="${pathToFileURL(file).href}"></script><script>
+mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'Inter, sans-serif', securityLevel: 'loose',
+  themeVariables: { fontSize: '15px', primaryColor: '#e3edf8', primaryBorderColor: '#1f4e79', primaryTextColor: '#111827',
+    lineColor: '#6b7280', textColor: '#111827', noteBkgColor: '#f8fafc', noteBorderColor: '#9aa1a9', clusterBkg: '#f8fafc',
+    clusterBorder: '#9aa1a9', edgeLabelBackground: '#ffffff', activationBkgColor: '#ffffff' },
+  sequence: { useMaxWidth: true, mirrorActors: false }, flowchart: { useMaxWidth: true, htmlLabels: true, wrappingWidth: 330, nodeSpacing: 28, rankSpacing: 34 } });
+window.diagrams = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+</script>`;
 }
 
 async function print(page, html, work) {
   fs.writeFileSync(work, html);
   await page.goto(pathToFileURL(work).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.diagrams);
   return page.pdf({ preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
 }
 
@@ -157,7 +179,7 @@ async function headingPages(pdf) {
   const walk = async items => {
     for (const item of items ?? []) {
       const dest = typeof item.dest === 'string' ? await doc.getDestination(item.dest) : item.dest;
-      if (dest) pages[item.title.trim()] ??= (await doc.getPageIndex(dest[0])) + 1;
+      if (dest) pages[key(item.title)] ??= (await doc.getPageIndex(dest[0])) + 1;
       await walk(item.items);
     }
   };
@@ -176,7 +198,7 @@ try {
   fs.mkdirSync(path.join(root, 'pdf'), { recursive: true });
   for (const book of books) {
     const file = path.join(root, book.file);
-    const source = refreshToc(file, fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
+    const source = refreshToc(file, fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), book);
     // First pass finds the page numbers, second pass prints them in the contents
     const { pages } = await headingPages(await print(page, toHtml(book, source, {}), work));
     const pdf = await print(page, toHtml(book, source, pages), work);

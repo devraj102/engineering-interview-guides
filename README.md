@@ -1,6 +1,6 @@
 # Engineering interview guides
 
-Compact guides for senior, staff and principal engineering interviews, written for experienced .NET and Angular developers. They explain how things work inside, what they cost in production, and how to talk about decisions.
+Interview guides for .NET and Angular developers. They explain how things work, what goes wrong in production, and how to talk about decisions in an interview.
 
 Each guide is one Markdown file with a matching A4 book in PDF, ready to print.
 
@@ -12,13 +12,33 @@ Each guide is one Markdown file with a matching A4 book in PDF, ready to print.
 | EF Core | Change tracking, loading, performance, concurrency, migrations | [Guide](guides/ef-core.md) | [One page](guides/ef-core.md#cheat-sheet) | [PDF, 28 pages](pdf/EF-Core.pdf) |
 | SQL Server | Queries, indexes, execution plans, parameter sniffing, deadlocks | [Guide](guides/sql-server.md) | [One page](guides/sql-server.md#cheat-sheet) | [PDF, 35 pages](pdf/SQL-Server.pdf) |
 | Angular | Signals, change detection, RxJS, architecture, performance, upgrades | [Guide](guides/angular.md) | [One page](guides/angular.md#cheat-sheet) | [PDF, 33 pages](pdf/Angular.pdf) |
+| AWS | One online shop from its first server to a full system: servers, networks, access, storage, databases, Lambda, queues, releases, recovery and cost | [Guide](guides/aws.md) | [One page](guides/aws.md#cheat-sheet) | [PDF, 46 pages](pdf/AWS.pdf) |
 
-Planned: AWS and system design.
+The AWS guide starts from the basics and needs no earlier AWS knowledge. The other four are shorter revision guides for people who already use the technology.
+
+## One topic in depth
+
+These teach a single topic completely, from the first idea to architecture decisions, with experiments you can run. Each area has its own folder in `topics`.
+
+### .NET
+
+| Topic | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 64 pages](pdf/Dependency-Injection.pdf) |
+
+### AWS
+
+| Topic | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Amazon SQS | Queues from first principles, visibility timeout, duplicates, dead-letter queues, FIFO, a production worker in .NET, Lambda, nine production problems, architecture, interview preparation | [Guide](topics/aws/sqs.md) | [PDF, 53 pages](pdf/AWS-SQS.pdf) |
+| Amazon SNS and EventBridge | Publish and subscribe from first principles, fan-out, filters and event patterns, failed deliveries, duplicates and order, archive and replay, the new event bus, eight production problems, architecture, interview preparation | [Guide](topics/aws/sns-eventbridge.md) | [PDF, 54 pages](pdf/AWS-SNS-EventBridge.pdf) |
+
+Planned: system design.
 
 ## What is in each guide
 
 - **Cheat sheet:** one page for the last day.
-- **Topic map:** every topic marked by depth (L1 to L3) and interview priority (P1 to P3).
+- **Topic map** (all except AWS): every topic marked by depth (L1 to L3) and interview priority (P1 to P3).
 - **Concepts:** internals, production problems, trade-offs and common mistakes.
 - **What interviewers listen for:** an average answer next to a strong one, and how the answer grows from senior to principal.
 - **Self-test:** questions with follow-ups and hidden answers, plus mock scenarios.
@@ -26,7 +46,7 @@ Planned: AWS and system design.
 
 ## How to study
 
-1. Read the topic map, then the P1 sections.
+1. Read AWS from start to finish. In the other guides, read the topic map, then the P1 sections.
 2. Answer the self-test out loud before you open an answer.
 3. Reread only the sections where you got stuck.
 4. Add your own project story to each topic. Real examples matter more than definitions.
@@ -37,9 +57,12 @@ Planned: AWS and system design.
 ```text
 guides/          Markdown guides: edit these
 guides/images/   Diagrams (SVG)
+topics/<area>/   One topic in depth, such as topics/dotnet or topics/aws
 pdf/             Printable books, built from the guides
 build/           Build script and page styles
 books.json       List of guides, series title and author
+skills/          Writing instructions for Claude
+CLAUDE.md        Project rules and status for Claude Code
 build-pdf.cmd    One-click build for Windows
 ```
 
@@ -54,20 +77,30 @@ npm install
 npm run build
 ```
 
-To build one guide, add its file name: `npm run build -- ef-core`. The build also updates the contents list inside the Markdown file.
+To build one guide, add its file name: `npm run build -- ef-core`. To check its pages as pictures, run `npm run preview -- ef-core`. The build also updates the contents list inside the Markdown file.
 
 ## Print
 
 - Use A4 paper at 100% scale ("Actual size").
 - Every section starts on a new page, so you can replace one section in a ring binder without reprinting the rest.
-- The cheat sheet is always page 2.
+- The cheat sheet is page 2, or near the back in the AWS guide.
 
 ## Add or change a guide
 
-1. Edit a file in `guides`, or copy the layout of an existing one.
-2. Put pictures in `guides/images`, as SVG where possible.
+1. Edit an existing file, or copy the layout of `topics/dotnet/dependency-injection.md` for a new topic.
+2. Put pictures in the `images` folder beside the file, or draw them in the Markdown with Mermaid.
 3. For a new guide, add it to `books.json` and to the table above.
 4. Build, check the PDF, then commit the Markdown and the PDF together.
+
+### Write a topic with Claude
+
+The in-depth topics all follow the same teaching pattern, which is written down in [`skills/topic-guide-writer/SKILL.md`](skills/topic-guide-writer/SKILL.md). [`CLAUDE.md`](CLAUDE.md) points Claude Code to it, so open this repository there and ask for one topic, for example:
+
+```text
+Create the RAG guide.
+```
+
+You can also read the file as a style guide and write a topic yourself. Check every fact and run every example before you publish.
 
 ## Accuracy
 
