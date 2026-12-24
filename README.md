@@ -22,6 +22,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | Topic | Covers | Learn | Interview | Quick recap | Print |
 | --- | --- | --- | --- | --- | --- |
 | System design fundamentals | Small lessons: requirements, estimates, percentiles, waiting and Little's law, many calls, availability and recovery, scaling up and out, stateless servers, the building blocks, leading a design conversation, four production problems, interview preparation | [Guide](topics/system-design/system-design-fundamentals.md) | [Questions](topics/system-design/system-design-fundamentals.md#14-preparing-for-the-interview) | [Brush up](topics/system-design/system-design-fundamentals.md#16-brush-up) | [PDF, 32 pages](pdf/System-Design-Fundamentals.pdf) |
+| Load balancers, reverse proxies and API gateways | Small lessons: reverse proxies, layer 4 and layer 7, balancing rules, health checks and their traps, draining, client addresses and trusted headers, time limits, DNS, CDN, what belongs in a gateway, five production problems, interview preparation | [Guide](topics/system-design/load-balancers-and-gateways.md) | [Questions](topics/system-design/load-balancers-and-gateways.md#16-preparing-for-the-interview) | [Brush up](topics/system-design/load-balancers-and-gateways.md#18-brush-up) | [PDF, 30 pages](pdf/Load-Balancers-API-Gateways.pdf) |
 
 ### AWS
 
