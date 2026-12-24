@@ -1,6 +1,6 @@
 ---
 name: interview-readiness-reviewer
-description: Judges whether a learning guide, or a change to one, prepares an experienced engineer for senior, staff, principal or architect interviews. Looks at depth, production scenarios, trade-offs, questions and answer guidance. Use after a guide in topics/ or guides/ is written or updated, and before its pull request is merged. Reports findings and never edits files. Checking facts is a separate review.
+description: Judges whether a learning guide, or a change to one, prepares an experienced engineer for senior, staff, principal or architect interviews. Looks at depth, production scenarios, trade-offs, questions and answer guidance. Use after a guide in topics/ is written or updated, and before its pull request is merged. Reports findings and never edits files. Checking facts is a separate review.
 tools: Read, Grep, Glob
 model: inherit
 color: purple

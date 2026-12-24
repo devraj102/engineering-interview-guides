@@ -23,7 +23,7 @@ Before writing or changing any guide:
 - **One topic per file.** "SQS" is a topic. "AWS" is an area with its own folder.
 - **Complete on its own, inside clear borders.** Every guide can be understood without another one. It goes deep only where its subject is the home of a concept, as `CURRICULUM.md` shows, and doesn't repeat what another guide teaches in full.
 
-Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The files in `guides/` are in those older styles. Never use them as a model.
+Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. Never use them as a model.
 
 ## Rules that always hold
 
@@ -34,7 +34,6 @@ Two styles were tried and rejected. Don't go back to them: compressed revision n
 - Never use a real AWS account, a paid service or real credentials without a clear yes, including the expected cost.
 - Never refer to a guide that doesn't exist yet.
 - Ask before you install software on the computer. Packages inside an experiment folder are fine.
-- Leave the old guides in `guides/` in place until their topics are replaced and the owner agrees.
 
 ## Working on a normal computer
 
@@ -78,12 +77,7 @@ Page counts from December 2026:
 | Guide | Pages | Style |
 | --- | --- | --- |
 | `topics/dotnet/dependency-injection.md` | 71 | Approved |
-| `topics/aws/sqs.md` | 53 | Same method |
+| `topics/aws/sqs.md` | 53 | Same method, still without the spoken examples, answer points and Brush up |
 | `topics/aws/sns-eventbridge.md` | 68 | Same method |
-| `guides/aws.md` | 46 | Older, broad |
-| `guides/sql-server.md` | 35 | Older, compressed |
-| `guides/csharp-aspnet-core.md` | 33 | Older, compressed |
-| `guides/angular.md` | 33 | Older, compressed |
-| `guides/ef-core.md` | 28 | Older, compressed |
 
 The next topics are in `CURRICULUM.md`, in learning order for each subject. Write them one at a time.

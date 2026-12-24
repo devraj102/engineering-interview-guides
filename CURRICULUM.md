@@ -32,14 +32,12 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 
 ## Guides
 
-"Older" means a broad or short guide that covers a whole area. These stay until their topics have guides of their own.
-
 ### System Design
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
 | Caching | Where to cache, expiry, stale data, stampedes | None yet | Planned |
-| Outbox and saga | Dual writes, outbox, inbox, undoing steps | SQS, SNS and EventBridge, EF Core | Planned |
+| Outbox and saga | Dual writes, outbox, inbox, undoing steps | SQS, SNS and EventBridge | Planned |
 | Designing for failure | Timeouts, retries, idempotency, delivery guarantees, overload | SQS, SNS and EventBridge | Planned |
 
 ### AWS
@@ -49,39 +47,34 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | [Amazon SQS](topics/aws/sqs.md) | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Completed |
 | [Amazon SNS and EventBridge](topics/aws/sns-eventbridge.md) | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Completed |
 | Lambda | Running functions, events, concurrency | SQS, SNS and EventBridge | Planned |
-| IAM | Identities, policies, roles | AWS | Planned |
-| VPC | Networks, routing, security groups | AWS | Planned |
-| DynamoDB | Keys, access patterns, capacity | AWS | Planned |
-| [AWS](guides/aws.md) | One shop, from its first server to a full system | SQS, SNS and EventBridge | Completed, older |
+| IAM | Identities, policies, roles | None yet | Planned |
+| VPC | Networks, routing, security groups | None yet | Planned |
+| DynamoDB | Keys, access patterns, capacity | None yet | Planned |
 
 ### .NET
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | C# and ASP.NET Core | Completed |
+| [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | SNS and EventBridge | Completed |
 | Middleware | The request pipeline and its order | Dependency injection | Planned |
-| Async and await | Tasks, threads, cancellation, deadlocks | C# and ASP.NET Core | Planned |
-| Authentication | Sign-in, tokens, cookies, policies | C# and ASP.NET Core | Planned |
-| EF Core tracking and performance | Change tracking, loading, query cost | EF Core, SQL Server | Planned |
-| [C# and ASP.NET Core](guides/csharp-aspnet-core.md) | Memory, async, APIs, security, diagnostics | Dependency injection, EF Core | Completed, older |
-| [EF Core](guides/ef-core.md) | Tracking, loading, concurrency, migrations | SQL Server | Completed, older |
+| Async and await | Tasks, threads, cancellation, deadlocks | Dependency injection | Planned |
+| Authentication | Sign-in, tokens, cookies, policies | None yet | Planned |
+| EF Core tracking and performance | Change tracking, loading, query cost | Dependency injection | Planned |
 
 ### SQL and Databases
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| Indexes | How indexes are built, chosen and paid for | SQL Server | Planned |
-| Execution plans | Reading plans, estimates, statistics | SQL Server | Planned |
-| Locking | Transactions, isolation levels, blocking, deadlocks | SQL Server, EF Core | Planned |
-| [SQL Server](guides/sql-server.md) | Queries, indexes, plans, transactions, troubleshooting | EF Core | Completed, older |
+| Indexes | How indexes are built, chosen and paid for | None yet | Planned |
+| Execution plans | Reading plans, estimates, statistics | None yet | Planned |
+| Locking | Transactions, isolation levels, blocking, deadlocks | None yet | Planned |
 
 ### Frontend Engineering
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| Change detection and signals | How Angular notices and shows a change | Angular | Planned |
-| RxJS | Streams, subscriptions, choosing operators | Angular | Planned |
-| [Angular](guides/angular.md) | Components, signals, RxJS, architecture, performance | None | Completed, older |
+| Change detection and signals | How Angular notices and shows a change | None yet | Planned |
+| RxJS | Streams, subscriptions, choosing operators | None yet | Planned |
 
 ### AI
 

@@ -1,6 +1,6 @@
 ---
 name: technical-document-reviewer
-description: Reviews a learning guide, or a change to one, for technical correctness, completeness, clarity and scope. Use after a guide in topics/ or guides/ is written or updated, and before its pull request is merged. Reports findings and never edits files. Interview readiness is a separate review.
+description: Reviews a learning guide, or a change to one, for technical correctness, completeness, clarity and scope. Use after a guide in topics/ is written or updated, and before its pull request is merged. Reports findings and never edits files. Interview readiness is a separate review.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: inherit
 color: blue
