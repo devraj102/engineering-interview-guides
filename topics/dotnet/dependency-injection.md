@@ -14,7 +14,7 @@ Two promises shape the guide. First, a new word is explained where it appears, b
 - **Implementation detail:** true in the .NET 10 source code. Good for understanding, but don't depend on it.
 - **Recommendation:** engineering judgment. Good developers may disagree.
 
-Read it from start to finish once. Later, use the revision pages near the end, or go straight to the production problems.
+Read it from start to finish once. Later, use the Brush up in chapter 16, or go straight to the production problems.
 
 <!-- toc -->
 
@@ -53,8 +53,8 @@ Read it from start to finish once. Later, use the revision pages near the end, o
   - [Problem 10: every server has its own truth](#problem-10-every-server-has-its-own-truth)
 - [13. Architecture and design](#13-architecture-and-design)
 - [14. Preparing for the interview](#14-preparing-for-the-interview)
-- [15. Answers to the check questions](#15-answers-to-the-check-questions)
-- [16. Quick revision](#16-quick-revision)
+- [15. Answers](#15-answers)
+- [16. Brush up](#16-brush-up)
 - [17. Sources](#17-sources)
 
 <!-- /toc -->
@@ -645,7 +645,7 @@ You will often read that a scoped service lives "once per request". For normal w
 | --- | --- | --- |
 | A normal web request | ASP.NET Core, for each request | Until the request is finished |
 | A SignalR hub | SignalR, for each call to a hub method | For that one call |
-| Blazor on the server | Blazor, for each connected user | As long as the user stays connected, perhaps hours |
+| Blazor on the server | Blazor, for each open browser tab | As long as the tab stays connected, perhaps hours |
 | A background service | Nobody, unless you do it | As long as you decide |
 | A console program or a test | Nobody, unless you do it | As long as you decide |
 
@@ -824,7 +824,7 @@ Run 3, Add:       660,231
 Run 4, AddSafely: 1,000,000
 ```
 
-**Explain.** `_count++` looks like one step, but it is three: read the value, add one, write it back. Two threads can both read 500, both add one, and both write 501. Two orders came in, and the count grew by one. `Interlocked.Increment` does all three as one step that nobody can interrupt.
+**Explain.** `_count++` looks like one step, but it is three: read the value, add one, write it back. Two threads can both read 500, both add one, and both write 501. Two orders came in, and the count grew by one. This is a **race condition**: the result depends on which thread is faster. `Interlocked.Increment` does all three as one step that nobody can interrupt, an **atomic operation**.
 
 These numbers changed on every run. In one of our earlier runs, two of the three results were **exactly 1,000,000**, as if nothing were wrong. That is the dangerous part. A bug like this can hide on the day you test and appear on the day of the sale.
 
@@ -983,6 +983,8 @@ services.BuildServiceProvider(new ServiceProviderOptions
 InvalidOperationException:
 Cannot consume scoped service 'OrderDb' from singleton 'PriceCache'.
 ```
+
+(This is the message inside. With `ValidateOnBuild`, .NET puts all the mistakes that it finds into one `AggregateException`.)
 
 - `ValidateScopes` looks for scoped services that are held by singletons or resolved from the root.
 - `ValidateOnBuild` goes through all registrations when the container is built and checks that each one *could* be created. It creates nothing. Without it, a missing registration is discovered when somebody first asks for it.
@@ -1169,7 +1171,7 @@ services.AddScoped<IOrderReader>(sp => sp.GetRequiredService<OrderStore>());
 services.AddScoped<IOrderWriter>(sp => sp.GetRequiredService<OrderStore>());
 ```
 
-**A detail for experts.** When we ran this on .NET 10 with a disposable `OrderStore`, its `Dispose` method was called **three times** at the end of the scope, once for each registration. The .NET 11 source code removes such duplicates. The general lesson holds for every version: `Dispose` must be safe to call more than once.
+**A detail for experts.** When we ran this on .NET 10 with a disposable `OrderStore`, its `Dispose` method was called **three times** at the end of the scope, once for each registration. Since .NET 11, the container removes such duplicates. The general lesson holds for every version: `Dispose` must be safe to call more than once.
 
 ### Keyed services
 
@@ -1315,7 +1317,7 @@ public class EmailWorker(IServiceScopeFactory scopes, ILogger<EmailWorker> log)
                 var emails = scope.ServiceProvider.GetRequiredService<PendingEmails>();
                 await emails.SendNextAsync(stop);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (Exception ex) when (!stop.IsCancellationRequested)
             {
                 log.LogError(ex, "Sending failed. Trying again in the next round");
             }
@@ -1344,6 +1346,8 @@ sequenceDiagram
 *The worker lives as long as the application. Each round gets fresh scoped services.*
 
 Three details in this code matter. The scope is created **inside** the loop. One scope for the whole life of the worker would keep a single database context open for weeks. `CreateAsyncScope` is used so that services with asynchronous clean-up work correctly. And errors are caught **inside** the loop, because by default an unhandled error in a background service stops the whole application.
+
+Look at the condition after `catch`, too. It lets an exception through only when the application is stopping. Many examples say `ex is not OperationCanceledException` instead. But a timeout of `HttpClient` is such an exception as well. We tried both: with that condition, a single timeout stopped the whole application, and with ours, the worker went on.
 
 ### Creating an object that isn't registered
 
@@ -1904,7 +1908,7 @@ flowchart TD
 
 There is a limit you should know. The built-in container has **one common list**. If a developer in orders makes an internal class public and injects it elsewhere, the container won't object. The borders are kept by the compiler, by project references and by automated tests, not by the container.
 
-If billing ever becomes a separate service, you know exactly what must be replaced: whatever stands behind `IInvoices`. But don't assume that this makes the move easy. A call inside one process is fast and either works or fails. A call over a network can be slow, or fail halfway.
+If billing ever becomes a separate service, you know exactly what must be replaced: whatever stands behind `IInvoices`. But don't assume that this makes the move easy. A call inside one process is fast and either works or fails. A call over a network can be slow, or fail halfway. And two services can no longer simply save their data together in one transaction, so decide which one owns it.
 
 ### When is an interface worth it?
 
@@ -1950,6 +1954,19 @@ A common design has three parts. An early middleware finds out which tenant the 
 
 A captive dependency in such a system doesn't only give wrong results. It shows one company the data of another. So here I would require validation in every environment, a test that runs two tenants in parallel, and a review of each new singleton.
 
+### Bringing it into an old application
+
+A static class, `PriceList`, opens its own database connection, and 300 places call it. You can't change them all in one release, so go step by step:
+
+1. **Write a normal class** with a constructor that takes what it needs, and test it.
+2. **Keep the static method as a thin layer** that only calls the new class. The callers don't notice.
+3. **Move the callers one by one** to the constructor, when a team works on that code anyway.
+4. **Delete the static method** when the last caller has moved.
+
+The time in between has a price: there are two ways to do the same thing, and the thin layer usually asks the provider, as a service locator. So agree on an end date and an owner. And if the static class has changing fields, a singleton has the same threading problems.
+
+**Turning validation on** in services that already run needs a plan, too, because a service with a hidden mistake will no longer start. Run the check in the build first, repair what it finds, and then switch it on service by service.
+
 ### Rules that survive a busy week
 
 A rule in a document is forgotten in the first stressful week. Put it where it works by itself:
@@ -1986,7 +2003,7 @@ This table sorts the topics in two ways. **Depth** says how well you should unde
 | Open generics, `ActivatorUtilities` | 10 | L1 | P3 |
 | Other containers | 13 | L1 | P3 |
 
-If you have one evening, read chapters 5, 6 and 8, and do their experiments. Those three make the biggest difference.
+If you have one evening, read chapters 5, 6 and 8, and do their experiments. Those three make the biggest difference. On the day itself, read chapter 16.
 
 ### What interviewers are really testing
 
@@ -2024,9 +2041,84 @@ The same question is asked at every level. The difference is in what they hope t
 | Senior | Separates dependency injection from dependency inversion and says where interfaces help and where they don't |
 | Staff or principal | Talks about module borders, who owns them, what it costs to keep them, and how to improve an old system step by step |
 
+### Say it in one minute
+
+You may use all of this every day, and still find it hard to explain. So practise it. Read only the heading, say your own version aloud, and then compare. Cover the right side of each table, too. Don't learn these by heart. They show how much fits into a minute, and which words an interviewer listens for.
+
+#### Dependency injection, and why we use it
+
+A class shouldn't create the things it needs. If it does, it also decides which implementation to use and how long it lives, and a test can't replace it. With dependency injection, the class asks for what it needs in its constructor, and someone else provides it. This form is called constructor injection. In .NET, the one who provides it is usually the container. I register the services once at start, and the container builds the objects. The gain is that I can change and test each part separately. The price is that I can't see in one place what is behind an interface, and a mistake in a registration shows up at run time and not in the compiler.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| Can you do it without a container? | Yes. Calling `new` in one central place and passing objects to constructors is dependency injection, too. |
+| Is it the same as inversion of control? | No. That's the general idea that something outside decides. Dependency injection is one way to do it. |
+| Does every class need an interface? | No. At a border, for several implementations, or if the real one is too slow or unpredictable for a test |
+
+#### The three lifetimes
+
+A lifetime answers one question: when somebody asks the container, do they get a new object or an existing one? Transient means a new object for every resolution. Scoped means one object for each scope, and in a web request that's usually the request. Singleton means one object for each container, so normally one for each process. The decision is made when the service is resolved, and not when I call a method. I choose by asking who the state belongs to. If it belongs to one piece of work, such as a database context, it's scoped. If everybody shares it, it's a singleton, and it must be safe for many threads. If there is no state, transient is a safe choice. The mistake to avoid is a singleton that holds something scoped, because then all requests share it.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| Two classes in one request inject the same transient. How many objects? | Two, because each constructor parameter is its own resolution |
+| Why not make everything a singleton? | It must be thread-safe, and it can't safely hold a scoped service, such as a database context. |
+| You have three servers. How many singletons? | Three. Shared data belongs in a database or a shared cache. |
+
+#### What a scope is
+
+A scope is a boundary around one piece of work. It does two things. It remembers the scoped objects it has created, so everybody inside gets the same one. And it remembers what it must dispose at the end. ASP.NET Core opens a scope for each request and closes it afterwards. But the container knows nothing about HTTP. In a background service, nobody creates a scope for me, so I create one for each round of work. If I resolve a scoped service from the root provider, it lives until the application stops. In Development, scope validation reports that mistake by default.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| An endpoint answers, and sends the email in `Task.Run`. What can go wrong? | The scope is closed and its services are disposed. Nobody sees the error, and a restart loses the work. A stored message survives, but may be handled twice. |
+| Can an inner scope see the scoped objects of the outer one? | No. Scopes don't nest. They share only the singletons. |
+| Why create the scope inside the worker's loop? | One scope outside it would keep one database context open for as long as the worker runs. |
+| When is "scoped" not "per request"? | In SignalR, for each call to a hub method. In Blazor on the server, for each open browser tab, perhaps for hours |
+
+#### Captive dependencies
+
+A captive dependency is a short-lived service that is held by a longer-lived one. The typical case is a singleton with a database context in its constructor. The singleton is built once, so its context is resolved once, from the root provider. From then on, all requests share one context that isn't thread-safe. Under load, that gives errors or wrong data, and with a user object, one customer could see another's data. .NET finds many of these cases if I turn on scope validation and validation on build. They're on by default only in Development, so I turn them on everywhere. The fix is to make the holder scoped, or to open a scope for each operation. The price of the second is that the constructor no longer shows the dependency.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| Is a transient in a singleton always wrong? | No. It becomes a singleton in practice. It's fine if it would be safe as one. |
+| Validation is on. What does it still miss? | The inside of a factory at start, open generics, and a transient inside a singleton |
+| How do you prevent it in fifteen teams? | Validation in a shared package, a test that calls each endpoint, and one review question for each new singleton: what does it hold, and who shares it? |
+
+#### Who disposes what
+
+The rule is that whoever creates an object disposes it. The container disposes what it has created: transient and scoped objects at the end of their scope, and singletons when the application stops. It works backwards, so the object created last goes first. If I create an object myself and register that instance, the container doesn't dispose it. And I never dispose a service that was injected, because others may still use it. The trap is a disposable transient that is resolved from the root. The container keeps it until the application stops, so memory grows for days. The garbage collector can't help, because the container still refers to those objects.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| How do you find that leak? | Compare two memory snapshots, and ask what holds the type that has grown. |
+| You need a database context for a shorter time. | Inject `IDbContextFactory`, create one, and dispose it yourself. |
+| Why `CreateAsyncScope`? | A service with only `DisposeAsync` causes an error when a normal scope closes. |
+
+#### Singletons and threads
+
+The container makes sure that a singleton is created only once, even if two threads ask at the same moment. It doesn't protect what happens inside my class. Many requests run its code at once. Even adding one to a counter is three steps, so updates can get lost. My first choice is a singleton without changing data. If it needs some, I use an atomic operation such as `Interlocked`, a concurrent collection, or I build a new list and replace the old one in one step. A test that passes doesn't prove that the class is safe. And with several servers, each has its own copy, so a lock in memory doesn't protect anything that they share.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| Would scoped fix a wrong counter? | No. Each request would count for itself, and the total would be gone. |
+| Are scoped services always safe? | No. Parallel tasks in one request share them, and a `DbContext` doesn't allow that. |
+| What is the price of a lock? | Requests wait for each other, and a `lock` can't be held across an `await`. |
+
+#### Dependency injection and dependency inversion
+
+They sound alike, but they answer different questions. Dependency injection is a technique: an object receives what it needs from outside. Dependency inversion is a design rule: business code shouldn't depend on technical details, and both should depend on an abstraction. I can inject everything and still break the rule. For example, if the repository interface is in the database project, my business project must reference the database project. If the interface belongs to the business code that uses it, the arrow between the projects turns around. So the question that I ask in a design review is who owns the interface. The place that connects everything is the composition root, in ASP.NET Core `Program.cs`.
+
+| They ask next | Your answer needs |
+| --- | --- |
+| When is the extra interface not worth it? | When a class only calculates something. An interface costs a file, a step for the reader and one more thing to change. |
+| How do you stop the arrow from turning back next year? | A test in the build that fails when the business project references the database project |
+| Does the container keep module borders? | No. It has one common list. The compiler, project references and tests keep them. |
+
 ### Questions to practise
 
-These have no answers here on purpose. Say yours aloud, then compare it with the chapter.
+Say your answer aloud, with the reason. Then look at [what a good answer contains](#15-answers).
 
 1. A transient service is injected into a controller that has five actions. How many instances are created during one request?
 2. What exactly is a scope? Who creates it in a web request, in a background service and in a unit test?
@@ -2048,15 +2140,28 @@ Take five to ten minutes for each, and ask questions first.
 3. **The platform question.** You are responsible for the standards of fifteen teams. One wants a different container, another wants to forbid interfaces, and a third has had two incidents with singletons. What do you standardise, and what do you leave open?
 4. **The split.** Billing must become a separate service within six months. Today it is a module, and other modules inject its classes. Describe your steps and the risks.
 
+### From your own work
+
+Your own stories are worth more than any answer in this book. Write down a few words for each, and then tell it in two minutes: the situation, your decision, the reason, the result with a number if you have one, and what you would do differently today. Then name the term from this guide that it shows.
+
+- A service lived longer than somebody expected. How did you notice it?
+- Memory grew, or connections ran out. What was holding them?
+- Something worked on one server and failed on several.
+- You removed an interface or a layer, or decided against one. What did it make simpler?
+- You untangled an old class that created everything itself. Where did you start?
+
 ### You are ready when you can
 
+- Explain each of the seven topics above in one minute.
 - Predict the number of objects for any mix of lifetimes by counting resolutions.
 - Draw two requests with their scopes, and show where a singleton gets its dependencies.
 - Name a captive dependency that is harmless, one that isn't, and one that validation misses.
 - Say who disposes a transient, a scoped, a singleton and an object you created.
 - Tell one true story about a lifetime bug. If you have none, run experiment 9 yourself first.
 
-## 15. Answers to the check questions
+## 15. Answers
+
+The points for the interview questions are at the end.
 
 1. **One.** The loop calls a method on the object in the field. Nothing is resolved.
 2. **Two.** One for `OrderService` and one for `ReminderService`. Each constructor parameter is its own resolution.
@@ -2070,19 +2175,83 @@ Take five to ten minutes for each, and ask questions first.
 10. Because objects are disposed in the reverse order of creation. The database context was created first, so it is disposed after the order service.
 11. **No.** The container keeps only disposable transients. A simple object is freed as soon as nobody uses it.
 
-## 16. Quick revision
+### Questions to practise
 
-### The ideas that explain the rest
+These are points, not finished answers. If you've said most of them with a reason, your answer was good.
 
-1. **Lifetime is decided at resolution**, not when you call a method.
-2. **A scope is a notebook**: what was created here, and what must be cleaned up here.
-3. **Scoped means per scope.** A web request is only the most common scope.
-4. **A singleton gets its dependencies from the root**, not from the current request.
-5. **The holder decides how long an object really lives.** Registered and effective lifetime can differ.
-6. **Whoever creates an object disposes it.**
-7. **The container is thread-safe. Your class may not be.**
-8. **A singleton is one per process**, not one per system.
-9. **The side that uses an interface should own it.**
+| Question | A good answer contains | Read again |
+| --- | --- | --- |
+| 1. Five actions | One, if only the controller asks for it. The constructor runs once for each request, and one request calls one action. Every other consumer gets its own. | 5, 7 |
+| 2. A scope | A boundary that remembers scoped objects and what to dispose. ASP.NET Core creates it for a request. In a worker, or in a test that uses the container, you do. | 6 |
+| 3. Scoped, but shared | A singleton holds it, or it was resolved from the root. Validation reports both, but it's off by default outside Development. | 6, 8 |
+| 4. A transient in a singleton | Fine if it would be safe as a singleton: no changing data, and nothing that expires. Ask what it holds. | 8 |
+| 5. Validation missed it | A transient with changing data in a singleton is never reported: log an instance number, and review what each singleton holds. Factories and open generics aren't checked at start: test each endpoint. Also check that validation was really on in production. | 8, 12, 13 |
+| 6. Two registrations | You created the first object, so you dispose it. The container creates the second one and disposes it. | 11 |
+| 7. "Thread-safe" | Many threads may ask at once, and a singleton is still created only once. It doesn't protect the data inside your class. | 7, 9 |
+| 8. Injection and inversion | A technique against a design rule. The side that uses an interface should own it. Give an example with two projects. | 13 |
+| 9. `IServiceProvider` | To create scopes, in factories and in frameworks. `IServiceScopeFactory` says it more clearly. Never to hide what business code needs. | 10 |
+| 10. An old application | Start at one border that hurts, such as the database or the clock. Write a normal class, keep the static method as a thin layer that calls it, and move the callers one by one. Set an end date. Look for changing data before a static class becomes a singleton. | 2, 7, 13 |
+
+### Scenarios
+
+| Scenario | A good answer contains | Read again |
+| --- | --- | --- |
+| 1. The Monday incident | Stop the damage first: turn off or roll back the cache, and report the data leak. Compare with Friday's release. Suspect a user object held by a singleton, or a cache key without the customer. Confirm it with validation and with instance numbers in the log. It needs several customers at once, which explains the quiet weekend. Prevent it with validation, and with a test that runs two customers in parallel. | 8, 12, 13 |
+| 2. The slow worker | Suspect one scope for the whole life of the worker. Its context remembers every row it has loaded, so each round has more to look through. Or disposable objects are kept in the root. Compare two memory snapshots. Create one scope for each message. | 10, 11, 12 |
+| 3. The platform question | Standardise what prevents incidents: validation everywhere, a start-up test, and one review question for each singleton. Switch validation on in the build first, then service by service. Leave interfaces to the teams. Ask which feature the other container is needed for, and what its absence costs. | 13 |
+| 4. The split | First let the others use only a public interface, and make the classes internal. Then separate the data and decide who owns it. Only then replace what stands behind the interface, with a way back. A network call can be slow or fail halfway, and the two sides can't simply share one transaction any more. Advise against it if the module's borders aren't clear yet. | 12, 13 |
+
+## 16. Brush up
+
+You know this already, and need it back quickly. If a topic doesn't come back to you, read its chapter again.
+
+### The idea
+
+**Dependency injection** (chapters 1 and 2). A class asks for what it needs in its constructor, and doesn't create it. So somebody else decides which implementation it gets and how long it lives. **Remember:** it works without a container, too. The container only does the building for you.
+
+**The container** (chapter 3). You register at start what exists and how it's made. When a service is needed, the container reads the constructor and builds everything that is missing. **Remember:** in ASP.NET Core, you rarely ask it yourself. The framework asks, and your constructors say what they need.
+
+**Resolution and construction** (chapters 4 and 5). Resolving means asking. Constructing means that a new object is made. The lifetime decides whether the first leads to the second. **Remember:** each constructor parameter is one resolution. Calling a method on an injected object resolves nothing.
+
+### Lifetimes
+
+**Choosing a lifetime** (chapter 7). Ask who the state belongs to. To one piece of work: scoped. To everybody: singleton. To nobody: transient. **Remember:** if you're unsure in a web application, start with scoped.
+
+**Scopes** (chapter 6). A scope keeps the scoped objects of one piece of work, and disposes them at the end. A web request gets one automatically. A background service doesn't. **Remember:** "scoped" means per scope, not per request. In Blazor on the server, that can be hours.
+
+**The root provider** (chapter 6). It's closed only when the application stops. A scoped service that is resolved from it behaves like a singleton. **Remember:** `app.Services` is the root provider. Create a scope for work at start-up.
+
+**Captive dependencies** (chapter 8). An object lives at least as long as its holder. If a singleton takes a database context, all requests share that one context. **Remember:** a transient in a singleton is fine only if it would be safe as a singleton. No check ever reports it.
+
+**Validation** (chapter 8). `ValidateScopes` finds scoped services in singletons or from the root. `ValidateOnBuild` finds missing registrations at start. In ASP.NET Core, both are on by default only in Development, so turn them on everywhere. **Remember:** at start, they can't look inside a factory, and they skip open generics.
+
+**Threads and processes** (chapters 7 and 12). The container creates a singleton once. It doesn't protect the data inside. Avoid changing data, or use `Interlocked` or a concurrent collection. **Remember:** three servers have three singletons.
+
+### Everyday use
+
+**Several implementations** (chapter 10). Ask for `IEnumerable<T>` to get them all, in the order of registration. Ask for one, and you get the last. Keyed services give a fixed choice a name. **Remember:** if one class is registered for two interfaces, one scope holds two objects, unless both registrations point to the same one.
+
+**Settings** (chapter 10). `IOptions<T>` for settings that don't change, `IOptionsSnapshot<T>` for each request, and `IOptionsMonitor<T>` for a singleton that needs current values. **Remember:** `ValidateOnStart` stops a wrong setting before the first customer meets it.
+
+**HTTP clients** (chapter 10). `IHttpClientFactory` shares the connections and renews them. A typed client is transient. **Remember:** if a singleton holds a typed client, the renewal never reaches it.
+
+**Middleware and background work** (chapters 10 and 12). Middleware is normally built once, so take scoped services in `InvokeAsync`. A background service creates one scope for each round. **Remember:** work that outlives its request can't use that request's scoped services. The scope has already disposed them.
+
+### Cleaning up
+
+**Who disposes** (chapter 11). Whoever created the object. The container disposes what it built, in reverse order. **Remember:** never dispose an injected service. And an instance that you created and registered yourself stays yours.
+
+**The quiet leak** (chapters 11 and 12). A disposable transient from the root is kept until the application stops. A singleton that asks its `IServiceProvider` for one does exactly that. **Remember:** use one scope for each piece of work, or a factory such as `IDbContextFactory<T>` and `using`.
+
+### Start-up and design
+
+**Mistakes at start** (chapter 12). Two classes that need each other can't be built: look for the third class that's missing. `BuildServiceProvider` in your own start-up code creates a second container with its own singletons. **Remember:** a constructor only stores what it receives. Slow work belongs in a hosted service.
+
+**Dependency inversion** (chapter 13). Business code shouldn't depend on technical details. The side that uses an interface should own it, and then the arrow between the projects turns around. **Remember:** you can inject everything and still break this rule.
+
+**The composition root** (chapter 13). One place connects everything: `Program.cs` and the registration methods it calls. Each module brings its own method. **Remember:** the container doesn't keep the borders between modules. The compiler, project references and tests do.
+
+**When not to** (chapters 10 and 13). An interface is worth it at a border, for several implementations, or for something slow in a test. Not for a class that only calculates. **Remember:** `IServiceProvider` in business code hides what the class needs.
 
 ### Lifetimes on one page
 
@@ -2096,20 +2265,24 @@ Take five to ten minutes for each, and ask questions first.
 | May it hold a singleton? | Yes | Yes | Yes |
 | Good for | Helpers without data | Database context, current user | Caches, settings |
 
-### If you want to
+### The exact terms for the interview
 
-| Goal | Use |
+| Term | Say it like this |
 | --- | --- |
-| Find lifetime mistakes at start | `ValidateScopes` and `ValidateOnBuild`, in every environment |
-| Use a scoped service in a singleton or worker | `IServiceScopeFactory`, one scope for each piece of work |
-| Create database contexts yourself | `IDbContextFactory<T>`, and dispose them |
-| Get all implementations | `IEnumerable<T>` |
-| Choose one fixed implementation | A keyed service |
-| Offer a default in a library | `TryAdd`, or `TryAddEnumerable` for collections |
-| Share one object between two interfaces | Register the class, and point both interfaces to it |
-| Check the settings at start | `ValidateOnStart` |
-| Do slow work at start | A hosted service, not a constructor |
-| Mix your own values with services | `ActivatorUtilities`, inside a factory |
+| Dependency injection | An object receives what it needs from outside, and doesn't create it. |
+| Constructor injection | The constructor lists what the class needs. |
+| Inversion of control | Something outside your code decides, for example the framework or the container. |
+| Dependency inversion | Business code and technical details both depend on an abstraction. |
+| Resolution | Somebody asks the container for a service. |
+| Lifetime | The rule that decides between a new object and an existing one. |
+| Scope | A boundary around one piece of work, with its own scoped objects and its own clean-up. |
+| Root provider | The container's own provider. It's closed only when the application stops. |
+| Captive dependency | A short-lived service that a longer-lived one holds on to. |
+| Composition root | The one place where all parts are connected. |
+| Race condition | The result depends on which thread is faster. |
+| Atomic operation | A change that no other thread can interrupt. |
+| Service locator | A class asks the provider for services, and doesn't name them in its constructor. |
+| Open generic | One registration for a whole family of types, such as `Repository<>`. |
 
 ## 17. Sources
 
@@ -2132,8 +2305,8 @@ Take five to ten minutes for each, and ask questions first.
 
 - [The container in .NET 10](https://github.com/dotnet/runtime/tree/v10.0.0/src/libraries/Microsoft.Extensions.DependencyInjection/src)
 
-**How the experiments were run.** .NET 10.0.16 on Linux with two processor cores. Every example with printed output was compiled and run, and the output was copied by a script. Namespaces in type names were removed. Some start-up code was left out to keep the examples short. Your numbers will differ in experiments 7 and 11 and in the timings.
+**How the experiments were run.** .NET 10.0.16 on Linux with two processor cores. Every example with printed output was compiled and run, and the output was copied by a script. Namespaces in type names were removed, and of nested exceptions, only the innermost message is shown. Some start-up code was left out to keep the examples short. Your numbers will differ in experiments 7 and 11 and in the timings.
 
-**What was not run.** Entity Framework Core wasn't available in the test environment, so small stand-in classes play the part of a real database context, and statements about `DbContext` come from its documentation. Statements about .NET 11 come from its documentation and source code. SignalR and Blazor weren't tested. Problem 2 and the exact code behind problems 6 and 10 are descriptions. The behaviour behind them was tested in experiments 8 and 11 and in chapter 7.
+**What was not run.** Entity Framework Core wasn't available in the test environment, so small stand-in classes play the part of a real database context, and statements about `DbContext` come from its documentation. .NET 11 came out in November 2026, and the text says where it differs. Those statements come from its documentation and source code. SignalR and Blazor weren't tested. Problem 2 and the exact code behind problems 6 and 10 are descriptions. The behaviour behind them was tested in experiments 8 and 11 and in chapter 7. The condition in the background worker was tested on Windows.
 
-**What is opinion.** Chapter 13 and everything marked "Recommendation" are engineering judgment. The interview advice is a suggestion, not a quote from any company. This guide was written with the help of Claude, an AI assistant.
+**What is opinion.** Chapter 13, the interview answers, and everything marked "Recommendation" are engineering judgment. The interview advice is a suggestion, not a quote from any company. This guide was written with the help of Claude, an AI assistant.

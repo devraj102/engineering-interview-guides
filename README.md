@@ -24,7 +24,7 @@ These teach a single topic completely, from the first idea to architecture decis
 
 | Topic | Covers | Read | Print |
 | --- | --- | --- | --- |
-| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 64 pages](pdf/Dependency-Injection.pdf) |
+| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 71 pages](pdf/Dependency-Injection.pdf) |
 
 ### AWS
 

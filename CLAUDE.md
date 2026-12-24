@@ -77,7 +77,7 @@ Page counts from December 2026:
 
 | Guide | Pages | Style |
 | --- | --- | --- |
-| `topics/dotnet/dependency-injection.md` | 64 | Approved |
+| `topics/dotnet/dependency-injection.md` | 71 | Approved |
 | `topics/aws/sqs.md` | 53 | Same method |
 | `topics/aws/sns-eventbridge.md` | 68 | Same method |
 | `guides/aws.md` | 46 | Older, broad |
