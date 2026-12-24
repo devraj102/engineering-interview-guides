@@ -10,20 +10,20 @@ Each guide teaches a single topic completely, from the first idea to architectur
 
 ### .NET
 
-| Topic | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 84 pages](pdf/Dependency-Injection.pdf) |
-| Async and await in ASP.NET Core | Small lessons: what runs first, tasks, blocked threads, several calls, errors, cancellation, time limits, background work, shared data, limits, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/async-await.md) | [PDF, 71 pages](pdf/Async-Await.pdf) |
-| Object-oriented programming in C# | Small lessons: classes, structs and records, encapsulation, constructors, equality and dictionary keys, immutability, inheritance, polymorphism, interfaces and abstract classes, composition, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/oop.md) | [PDF, 83 pages](pdf/Object-Oriented-Programming.pdf) |
-| Advanced C# language features | Small lessons: delegates, lambdas and closures, events and memory leaks, expression trees, generics and variance, extension methods, nullability, pattern matching, exceptions, reflection, iterators, disposal, spans, six production problems, design decisions, interview preparation | [Guide](topics/dotnet/csharp-language-features.md) | [PDF, 99 pages](pdf/CSharp-Language-Features.pdf) |
+| Topic | Covers | Learn | Interview | Quick recap | Print |
+| --- | --- | --- | --- | --- | --- |
+| Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [Questions](topics/dotnet/dependency-injection.md#14-preparing-for-the-interview) | [Brush up](topics/dotnet/dependency-injection.md#16-brush-up) | [PDF, 84 pages](pdf/Dependency-Injection.pdf) |
+| Async and await in ASP.NET Core | Small lessons: what runs first, tasks, blocked threads, several calls, errors, cancellation, time limits, background work, shared data, limits, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/async-await.md) | [Questions](topics/dotnet/async-await.md#21-preparing-for-the-interview) | [Brush up](topics/dotnet/async-await.md#23-brush-up) | [PDF, 71 pages](pdf/Async-Await.pdf) |
+| Object-oriented programming in C# | Small lessons: classes, structs and records, encapsulation, constructors, equality and dictionary keys, immutability, inheritance, polymorphism, interfaces and abstract classes, composition, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/oop.md) | [Questions](topics/dotnet/oop.md#23-preparing-for-the-interview) | [Brush up](topics/dotnet/oop.md#25-brush-up) | [PDF, 83 pages](pdf/Object-Oriented-Programming.pdf) |
+| Advanced C# language features | Small lessons: delegates, lambdas and closures, events and memory leaks, expression trees, generics and variance, extension methods, nullability, pattern matching, exceptions, reflection, iterators, disposal, spans, six production problems, design decisions, interview preparation | [Guide](topics/dotnet/csharp-language-features.md) | [Questions](topics/dotnet/csharp-language-features.md#26-preparing-for-the-interview) | [Brush up](topics/dotnet/csharp-language-features.md#28-brush-up) | [PDF, 99 pages](pdf/CSharp-Language-Features.pdf) |
 
 ### AWS
 
-| Topic | Covers | Read | Print |
-| --- | --- | --- | --- |
-| AWS Lambda and API Gateway | Environments and reuse, concurrency and throttling, cold starts, timeouts, HTTP and REST APIs, sync and async calls, repeated orders, permissions, releases, monitoring, cost, seven production problems, architecture, interview preparation | [Guide](topics/aws/lambda-api-gateway.md) | [PDF, 65 pages](pdf/AWS-Lambda-API-Gateway.pdf) |
+| Topic | Covers | Learn | Interview | Quick recap | Print |
+| --- | --- | --- | --- | --- | --- |
+| AWS Lambda and API Gateway | Environments and reuse, concurrency and throttling, cold starts, timeouts, HTTP and REST APIs, sync and async calls, repeated orders, permissions, releases, monitoring, cost, seven production problems, architecture, interview preparation | [Guide](topics/aws/lambda-api-gateway.md) | [Questions](topics/aws/lambda-api-gateway.md#17-preparing-for-the-interview) | [Brush up](topics/aws/lambda-api-gateway.md#19-brush-up) | [PDF, 65 pages](pdf/AWS-Lambda-API-Gateway.pdf) |
 
-More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows what is planned.
+More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows everything that is finished and planned, and what comes next.
 
 ## What is in each guide
 
@@ -35,6 +35,16 @@ More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows what i
 - **Sources:** links to official documentation, and what wasn't tested.
 
 ## How to study
+
+**Choose your way in:**
+
+| You want to | Start with |
+| --- | --- |
+| Learn or relearn a topic | The guide, from page one |
+| Practise for an interview | The questions, then the chapters where you got stuck |
+| Refresh a topic you know | The Brush up, in 10 to 20 minutes |
+
+**To learn a topic well:**
 
 1. Read the guide from start to finish once, and predict each result before you look.
 2. Say the interview answers aloud before you compare them.
@@ -52,6 +62,7 @@ books.json       List of guides, series title and author
 skills/          Writing instructions for Claude
 .claude/agents/  Two reviewers that Claude Code can start
 CURRICULUM.md    Which guide teaches what, and what is planned
+CONTRIBUTING.md  How to suggest or send a change
 CLAUDE.md        Project rules and status for Claude Code
 build-pdf.cmd    One-click build for Windows
 ```
@@ -75,6 +86,8 @@ To build one guide, add its file name: `npm run build -- lambda-api-gateway`. To
 - Every chapter starts on a new page, so you can print only the revision chapter, or replace one chapter in a ring binder.
 
 ## Add or change a guide
+
+You don't own this repository, but want to help? Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. These are the steps for the owner:
 
 1. Edit an existing file, or copy the layout of `topics/dotnet/dependency-injection.md` for a new topic.
 2. Put pictures in the `images` folder beside the file, or draw them in the Markdown with Mermaid.
