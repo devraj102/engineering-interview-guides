@@ -17,6 +17,12 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | Object-oriented programming in C# | Small lessons: classes, structs and records, encapsulation, constructors, equality and dictionary keys, immutability, inheritance, polymorphism, interfaces and abstract classes, composition, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/oop.md) | [Questions](topics/dotnet/oop.md#23-preparing-for-the-interview) | [Brush up](topics/dotnet/oop.md#25-brush-up) | [PDF, 83 pages](pdf/Object-Oriented-Programming.pdf) |
 | Advanced C# language features | Small lessons: delegates, lambdas and closures, events and memory leaks, expression trees, generics and variance, extension methods, nullability, pattern matching, exceptions, reflection, iterators, disposal, spans, six production problems, design decisions, interview preparation | [Guide](topics/dotnet/csharp-language-features.md) | [Questions](topics/dotnet/csharp-language-features.md#26-preparing-for-the-interview) | [Brush up](topics/dotnet/csharp-language-features.md#28-brush-up) | [PDF, 99 pages](pdf/CSharp-Language-Features.pdf) |
 
+### System Design
+
+| Topic | Covers | Learn | Interview | Quick recap | Print |
+| --- | --- | --- | --- | --- | --- |
+| System design fundamentals | Small lessons: requirements, estimates, percentiles, waiting and Little's law, many calls, availability and recovery, scaling up and out, stateless servers, the building blocks, leading a design conversation, four production problems, interview preparation | [Guide](topics/system-design/system-design-fundamentals.md) | [Questions](topics/system-design/system-design-fundamentals.md#14-preparing-for-the-interview) | [Brush up](topics/system-design/system-design-fundamentals.md#16-brush-up) | [PDF, 32 pages](pdf/System-Design-Fundamentals.pdf) |
+
 ### AWS
 
 | Topic | Covers | Learn | Interview | Quick recap | Print |

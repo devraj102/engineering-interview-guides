@@ -13,15 +13,14 @@ One guide covers one topic, and each guide can be read alone. The list isn't clo
 The order mixes the subjects, so that the most important topics of each one come early.
 
 1. Collections, IEnumerable and LINQ
-2. System design fundamentals
-3. Indexes and query performance
-4. IAM
-5. Load balancers, reverse proxies and API gateways
-6. Middleware
-7. Caching
-8. Amazon SQS
-9. Memory and garbage collection
-10. Language models and prompting
+2. Indexes and query performance
+3. IAM
+4. Load balancers, reverse proxies and API gateways
+5. Middleware
+6. Caching
+7. Amazon SQS
+8. Memory and garbage collection
+9. Language models and prompting
 
 ## All guides
 
@@ -57,7 +56,7 @@ Inside each subject, the guides are in learning order.
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| System design fundamentals | Requirements, latency, throughput, availability, estimates, scaling up and out, stateless services, how to lead a design conversation | None | High | ⬜ |
+| [System design fundamentals](topics/system-design/system-design-fundamentals.md) | Requirements, latency, throughput, availability, estimates, scaling up and out, stateless services, how to lead a design conversation | None | High | ✅ |
 | Load balancers, reverse proxies and API gateways | What each one does, layer 4 and layer 7, health checks, DNS, CDN, what belongs in a gateway | Amazon API Gateway | High | ⬜ |
 | Rate limiting | Token bucket, windows, where to limit, one limit for many servers | Load balancers and gateways, Caching | High | ⬜ |
 | Caching | Where to cache, expiry, eviction, stale data, stampedes, Redis | Scaling the database | High | ⬜ |
