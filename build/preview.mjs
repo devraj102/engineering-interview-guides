@@ -1,6 +1,6 @@
 // Saves pictures of the printed pages, so that every page can be checked by eye.
-// Usage: npm run preview -- sqs          (all pages, six to a picture)
-//        npm run preview -- sqs 12-15    (these pages only, one large picture each)
+// Usage: npm run preview -- lambda-api-gateway          (all pages, six to a picture)
+//        npm run preview -- lambda-api-gateway 12-15    (these pages only, one large picture each)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

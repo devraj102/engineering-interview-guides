@@ -59,7 +59,7 @@ Each guide is a book of its own inside a larger library, and each belongs to one
 
 Be complete inside your scope, and not across all of engineering.
 
-**When a concept has its home in another subject,** explain the problem and the main idea in your own running example, then cover fully what is special about it in this subject. Don't repeat the other guide's whole treatment. The SNS and EventBridge guide does it like this: chapter 11 shows why saving and announcing can come apart, gives the outbox a diagram and one paragraph, and goes on with publishing.
+**When a concept has its home in another subject,** explain the problem and the main idea in your own running example, then cover fully what is special about it in this subject. Don't repeat the other guide's whole treatment. For example, a guide about SNS and EventBridge shows why saving and announcing can come apart, gives the outbox a diagram and one paragraph, and goes on with publishing.
 
 **Every guide must be understandable on its own.** This rule wins over avoiding repetition. A link offers more depth, and is never needed to follow the text. If a reader really must know something first, say so in the introduction.
 
@@ -102,7 +102,7 @@ Check what is installed, and prefer the real tool with its normal packages. Ask 
 
 **With any simulator,** read its source for the behaviour you are about to teach. Say beside the experiment, and again in Sources, what it can't show. For AWS, that is often retries, permissions, duplicate deliveries, timing and scale.
 
-**Fallback only: AWS with .NET when NuGet is blocked.** Skip this if `dotnet restore` works, or if the topic doesn't need SDK calls. It worked for the SQS guide in December 2026. Before you use it, compare the target framework, the constants and the package versions below with the current SDK project files, because they change.
+**Fallback only: AWS with .NET when NuGet is blocked.** Skip this if `dotnet restore` works, or if the topic doesn't need SDK calls. It worked in December 2026. Before you use it, compare the target framework, the constants and the package versions below with the current SDK project files, because they change.
 
 1. Clone `aws/aws-sdk-net` from GitHub with a sparse checkout of `sdk/src/Core`, `sdk/src/Services/<Service>` and `extensions/src/AWSSDK.Extensions.Numerics`.
 2. The core also needs `System.IO.Hashing`. Take its source from `dotnet/runtime`, in the same major version that the SDK project file names.
@@ -425,15 +425,15 @@ Use one wherever order, time, ownership or borders matter. Give every diagram an
 ## 8. Files
 
 ```text
-topics/<area>/<topic>.md        for example topics/aws/sqs.md, topics/ai/rag.md
+topics/<area>/<topic>.md        for example topics/aws/lambda-api-gateway.md, topics/ai/rag.md
 topics/<area>/images/           SVG pictures for that area
-pdf/<Name>.pdf                  one flat folder, for example pdf/AWS-SQS.pdf
+pdf/<Name>.pdf                  one flat folder, for example pdf/AWS-Lambda-API-Gateway.pdf
 ```
 
 Add the guide to `books.json`:
 
 ```json
-{ "file": "topics/aws/sqs.md", "pdf": "pdf/AWS-SQS.pdf", "contents": ["Experiment", "Problem"], "compact": true }
+{ "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"], "compact": true }
 ```
 
 `contents` limits the contents list to the chapters plus the `###` headings that start with one of these words. An optional second list, `online`, adds headings only in the Markdown file, where there is room for the parts of the interview chapter and Brush up (section 5, Navigation). `compact` tightens the code blocks. File names must be unique across areas, because the build selects a guide by its file name.

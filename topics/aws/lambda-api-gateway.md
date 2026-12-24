@@ -1069,7 +1069,7 @@ You can also choose fewer retries and a shorter maximum age. If no environment i
 
 Some sources never call anybody. A queue such as Amazon SQS only holds messages until someone fetches them. Here, Lambda runs a reader for you, called an **event source mapping**. It asks the queue, takes a group of messages, and calls your function with them.
 
-If the function succeeds, the reader deletes the messages. If it fails, the **whole group** comes back after a while, also the messages that were already done. Your function can avoid that by [reporting which ones failed](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html). So the **queue** decides about retries, and not Lambda. The guide to [Amazon SQS](sqs.md) explains this in depth, with groups that fail in part.
+If the function succeeds, the reader deletes the messages. If it fails, the **whole group** comes back after a while, also the messages that were already done. Your function can avoid that by [reporting which ones failed](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html). So the **queue** decides about retries, and not Lambda.
 
 ### Who tries again?
 
@@ -1085,12 +1085,16 @@ For any function, first ask **who calls it**.
 
 API Gateway never repeats a call to Lambda. It [passes the error on](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html). Only the customer's side can try again.
 
-SNS and EventBridge only repeat the handover to Lambda. If your code fails afterwards, Lambda's two retries count. The guide to [SNS and EventBridge](sns-eventbridge.md) shows their side.
+SNS and EventBridge only repeat the handover to Lambda. If your code fails afterwards, Lambda's two retries count.
 
 Two traps hide in the last column:
 
 - **A limit on a function that reads from SQS.** With a small reserved concurrency, the reader still takes messages out of the queue and is then refused. It [tries again](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) until the message's visibility timeout is over. Then the message is back in the queue, and one of its deliveries is used up. So a healthy message can end in the dead-letter queue. Set the [maximum concurrency of the event source mapping](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html) instead, not above the reserved concurrency.
 - **One bad record in a stream.** A stream keeps its order. So a group that fails is repeated, and everything behind it in the same part of the stream waits. By default, this goes on [until the record expires](https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-parameters.html). Limit the number of tries and set a failure destination.
+
+<!-- pending cross-reference: queues and groups that fail in part, Amazon SQS -->
+
+<!-- pending cross-reference: failed deliveries, Amazon SNS and EventBridge -->
 
 ### Direct to Lambda, or through a queue?
 

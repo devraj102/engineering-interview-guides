@@ -47,8 +47,8 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
-| [Amazon SQS](topics/aws/sqs.md) | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Completed |
-| [Amazon SNS and EventBridge](topics/aws/sns-eventbridge.md) | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Completed |
+| Amazon SQS | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Planned |
+| Amazon SNS and EventBridge | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Planned |
 | [Lambda and API Gateway](topics/aws/lambda-api-gateway.md) | Running functions, events, concurrency, HTTP in front of them | SQS, SNS and EventBridge, Dependency injection | Completed |
 | ECS and containers | Images, tasks and services, scaling, deployments | None yet | Planned |
 | IAM | Identities, policies, roles | None yet | Planned |
@@ -60,7 +60,7 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | Guide | Primary concepts | Related guides | Status |
 | --- | --- | --- | --- |
 | [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | SNS and EventBridge | Completed |
-| [Async, await and threads](topics/dotnet/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Completed |
+| Async, await and threads | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Planned |
 | OOP and SOLID | Interfaces, abstract classes, inheritance and composition, the five principles | Dependency injection | Planned |
 | Memory and garbage collection | Stack and heap, generations, leaks, disposal | Dependency injection, Async and await | Planned |
 | Collections and LINQ | Choosing a collection, deferred execution, hidden costs | None yet | Planned |

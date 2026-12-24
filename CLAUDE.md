@@ -8,7 +8,7 @@ Before writing or changing any guide:
 
 1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic. Read this file even if a skill with the same name is installed: the installed copy may be older, and the one in this repository counts.
 2. `topics/dotnet/dependency-injection.md`, chapters 5, 6 and 8: the approved standard for depth, tone and rhythm. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree on style, follow the guide, except where the skill names an exception.
-3. `topics/aws/sqs.md`, chapters 3, 5 and 6: the same method on a different kind of topic.
+3. `topics/aws/lambda-api-gateway.md`, chapters 3, 6 and 8: the same method on a different kind of topic.
 4. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
 
 ## The quality we agreed on
@@ -16,7 +16,7 @@ Before writing or changing any guide:
 - **Understanding, not notes.** Every section goes: a real problem, why it hurts, the smallest step that helps, the name, how it works inside, an experiment, the limits, the next problem.
 - **From beginner to architect in one flow.** Don't announce levels. Each chapter prepares the next one.
 - **Enough context.** For every rule, say who starts it, when, what happens step by step, what happens twice or halfway, and who cleans up.
-- **One clear picture** that explains many rules, used through the whole guide. For SQS, it's the order rail in a restaurant kitchen.
+- **One clear picture** that explains many rules, used through the whole guide. For Lambda, it's a workbench that is set up for one job.
 - **One running example** that grows. The online shop is the default.
 - **Real output only.** Experiments are run, and a script copies code and output into the guide.
 - **Plain English.** Full words before short forms, short sentences, no em dashes, no filler.
@@ -78,9 +78,6 @@ Page counts from December 2026:
 | Guide | Pages | Style |
 | --- | --- | --- |
 | `topics/dotnet/dependency-injection.md` | 84 | Approved |
-| `topics/dotnet/async-await.md` | 77 | Same method |
-| `topics/aws/sqs.md` | 53 | Same method, still without the spoken examples, answer points and Brush up |
-| `topics/aws/sns-eventbridge.md` | 68 | Same method |
 | `topics/aws/lambda-api-gateway.md` | 65 | Same method |
 
 The next topics are in `CURRICULUM.md`, in learning order for each subject. Write them one at a time.
