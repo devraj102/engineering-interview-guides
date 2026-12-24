@@ -1,0 +1,93 @@
+# Curriculum map
+
+This map shows which guide teaches what, so that guides fit together and don't repeat each other. It helps when planning, writing and reviewing. No guide depends on it: a topic that isn't listed can still be written, and is added here afterwards.
+
+**Status:** planned, in progress or completed. Only completed guides have a link. The plan can change.
+
+## Subjects and their borders
+
+| Subject | A guide here answers | It leaves to others |
+| --- | --- | --- |
+| System Design | What is the problem, which patterns solve it, how do they fail, and what do they cost? | Code for one framework, settings of one cloud service |
+| AWS | How does this service behave, and how do I use, secure, run and pay for it? | The complete theory of a pattern, details of a framework |
+| .NET | How do I build it correctly with C#, ASP.NET Core and EF Core? | The choice between architectures, the inside of the database |
+| SQL and Databases | How does the database store, find, lock and protect data? | How an application or a framework calls it |
+| Frontend Engineering | How does the user interface work, stay fast and stay correct? | How the server is built |
+| AI | How do language models and the systems around them work, and how do I measure them? | General cloud and database knowledge |
+
+Distributed Systems, Software Architecture and Design Patterns have no guides yet. Until they do, System Design is the home of their concepts.
+
+## Where a concept has its home
+
+The home gives a concept its full treatment. Other guides explain as much of it as their readers need, from their own point of view.
+
+| Concept | Home | What other guides cover |
+| --- | --- | --- |
+| Transactional outbox and inbox | System Design | AWS: publishing from an outbox to SQS, SNS and EventBridge. .NET: building it with EF Core and a background worker. SQL: the transaction, locks and indexes behind it. |
+| Idempotency and delivery guarantees | System Design | AWS: what each service promises. .NET: recognising repeated work in code. |
+| Retries, timeouts and overload | System Design | AWS: the retry rules of each service. .NET: the libraries. |
+| Event filtering and routing | AWS | System Design: when to route by content. |
+| Dependency injection | .NET | Frontend: the injector of Angular. |
+| Transactions, isolation and locking | SQL and Databases | .NET: how EF Core uses them. |
+
+## Guides
+
+"Older" means a broad or short guide that covers a whole area. These stay until their topics have guides of their own.
+
+### System Design
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| Caching | Where to cache, expiry, stale data, stampedes | None yet | Planned |
+| Outbox and saga | Dual writes, outbox, inbox, undoing steps | SQS, SNS and EventBridge, EF Core | Planned |
+| Designing for failure | Timeouts, retries, idempotency, delivery guarantees, overload | SQS, SNS and EventBridge | Planned |
+
+### AWS
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| [Amazon SQS](topics/aws/sqs.md) | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS and EventBridge | Completed |
+| [Amazon SNS and EventBridge](topics/aws/sns-eventbridge.md) | Fan-out, filters and patterns, failed deliveries, archive and replay | SQS, Dependency injection | Completed |
+| Lambda | Running functions, events, concurrency | SQS, SNS and EventBridge | Planned |
+| IAM | Identities, policies, roles | AWS | Planned |
+| VPC | Networks, routing, security groups | AWS | Planned |
+| DynamoDB | Keys, access patterns, capacity | AWS | Planned |
+| [AWS](guides/aws.md) | One shop, from its first server to a full system | SQS, SNS and EventBridge | Completed, older |
+
+### .NET
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | C# and ASP.NET Core | Completed |
+| Middleware | The request pipeline and its order | Dependency injection | Planned |
+| Async and await | Tasks, threads, cancellation, deadlocks | C# and ASP.NET Core | Planned |
+| Authentication | Sign-in, tokens, cookies, policies | C# and ASP.NET Core | Planned |
+| EF Core tracking and performance | Change tracking, loading, query cost | EF Core, SQL Server | Planned |
+| [C# and ASP.NET Core](guides/csharp-aspnet-core.md) | Memory, async, APIs, security, diagnostics | Dependency injection, EF Core | Completed, older |
+| [EF Core](guides/ef-core.md) | Tracking, loading, concurrency, migrations | SQL Server | Completed, older |
+
+### SQL and Databases
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| Indexes | How indexes are built, chosen and paid for | SQL Server | Planned |
+| Execution plans | Reading plans, estimates, statistics | SQL Server | Planned |
+| Locking | Transactions, isolation levels, blocking, deadlocks | SQL Server, EF Core | Planned |
+| [SQL Server](guides/sql-server.md) | Queries, indexes, plans, transactions, troubleshooting | EF Core | Completed, older |
+
+### Frontend Engineering
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| Change detection and signals | How Angular notices and shows a change | Angular | Planned |
+| RxJS | Streams, subscriptions, choosing operators | Angular | Planned |
+| [Angular](guides/angular.md) | Components, signals, RxJS, architecture, performance | None | Completed, older |
+
+### AI
+
+| Guide | Primary concepts | Related guides | Status |
+| --- | --- | --- | --- |
+| Language models | Tokens, context, sampling, limits | None yet | Planned |
+| Embeddings | Meaning as numbers, similarity search | None yet | Planned |
+| RAG | Chunking, retrieval, ranking, evaluation | None yet | Planned |
+| Agents | Tools, loops, memory, safety | None yet | Planned |

@@ -31,7 +31,7 @@ These teach a single topic completely, from the first idea to architecture decis
 | Topic | Covers | Read | Print |
 | --- | --- | --- | --- |
 | Amazon SQS | Queues from first principles, visibility timeout, duplicates, dead-letter queues, FIFO, a production worker in .NET, Lambda, nine production problems, architecture, interview preparation | [Guide](topics/aws/sqs.md) | [PDF, 53 pages](pdf/AWS-SQS.pdf) |
-| Amazon SNS and EventBridge | Publish and subscribe from first principles, fan-out, filters and event patterns, failed deliveries, duplicates and order, archive and replay, the new event bus, eight production problems, architecture, interview preparation | [Guide](topics/aws/sns-eventbridge.md) | [PDF, 54 pages](pdf/AWS-SNS-EventBridge.pdf) |
+| Amazon SNS and EventBridge | Publish and subscribe from first principles, fan-out, filters and event patterns, failed deliveries, duplicates and order, archive and replay, the new event bus, eight production problems, architecture, interview preparation | [Guide](topics/aws/sns-eventbridge.md) | [PDF, 68 pages](pdf/AWS-SNS-EventBridge.pdf) |
 
 Planned: system design.
 
@@ -62,6 +62,8 @@ pdf/             Printable books, built from the guides
 build/           Build script and page styles
 books.json       List of guides, series title and author
 skills/          Writing instructions for Claude
+.claude/agents/  Two reviewers that Claude Code can start
+CURRICULUM.md    Which guide teaches what, and what is planned
 CLAUDE.md        Project rules and status for Claude Code
 build-pdf.cmd    One-click build for Windows
 ```
@@ -101,6 +103,17 @@ Create the RAG guide.
 ```
 
 You can also read the file as a style guide and write a topic yourself. Check every fact and run every example before you publish.
+
+### Review a guide before merging
+
+Two Claude Code agents check a new or changed guide. They only report, and never edit files. Nothing starts them automatically, so open this repository in Claude Code and ask:
+
+```text
+Review the guide changes on this branch with both review agents.
+Give me one list of findings, and don't change anything.
+```
+
+For a pull request, name its number instead of the branch. One agent checks the [technical content](.claude/agents/technical-document-reviewer.md), the other checks [interview readiness](.claude/agents/interview-readiness-reviewer.md). Fix confirmed mistakes, decide about the recommendations, look at the final changes, then merge yourself. [`CURRICULUM.md`](CURRICULUM.md) shows what belongs in which guide.
 
 ## Accuracy
 
