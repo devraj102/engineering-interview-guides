@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Interview guides in Markdown, printed as A4 books",
   "scripts": {
-    "build": "node build/build.mjs"
+    "build": "node build/build.mjs",
+    "preview": "node build/preview.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -17,6 +18,7 @@
     "highlight.js": "^11.13.0",
     "markdown-it": "^15.2.1",
     "markdown-it-anchor": "^10.1.0",
+    "mermaid": "^13.0.0",
     "pdfjs-dist": "^6.5.438",
     "puppeteer-core": "^26.3.0"
   }

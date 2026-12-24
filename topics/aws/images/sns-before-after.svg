@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Before, the shop sends three messages. After, it announces one event">
+<defs><marker id="a1f4e79" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker><marker id="ab3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="a6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect width="760" height="232" fill="#ffffff"/>
+<rect x="10" y="8" width="360" height="216" rx="6" fill="#fbfcfe" stroke="#c5cad3" stroke-width="1.5"/>
+<text x="190" y="32" text-anchor="middle" fill="#111827" font-weight="600" font-size="14">Before: the shop knows everybody</text>
+<rect x="135" y="46" width="110" height="36" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="190.0" y="68.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Shop</text>
+<rect x="26" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="78.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Emails</text>
+<rect x="138" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="190.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Stock</text>
+<rect x="250" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="302.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Payments</text>
+<path d="M190 82L78 174" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)"/>
+<path d="M190 82L190 174" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)"/>
+<path d="M190 82L302 174" stroke="#b3261e" stroke-width="1.6" fill="none" marker-end="url(#ab3261e)"/>
+<rect x="390" y="8" width="360" height="216" rx="6" fill="#fbfcfe" stroke="#c5cad3" stroke-width="1.5"/>
+<text x="570" y="32" text-anchor="middle" fill="#111827" font-weight="600" font-size="14">After: the shop says it once</text>
+<rect x="515" y="46" width="110" height="36" rx="6" fill="#e3edf8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="570.0" y="68.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Shop</text>
+<rect x="406" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="458.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Emails</text>
+<rect x="518" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="570.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Stock</text>
+<rect x="630" y="176" width="104" height="36" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="682.0" y="198.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Payments</text>
+<path d="M570 82L570 106" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<rect x="470" y="108" width="200" height="36" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="570.0" y="130.5" text-anchor="middle" fill="#111827" font-weight="600" font-size="13">Order 1001 was placed</text>
+<path d="M570 144L458 174" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<path d="M570 144L570 174" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+<path d="M570 144L682 174" stroke="#1f4e79" stroke-width="1.6" fill="none" marker-end="url(#a1f4e79)"/>
+</svg>

@@ -5,6 +5,10 @@
     { "file": "guides/ef-core.md", "pdf": "pdf/EF-Core.pdf" },
     { "file": "guides/sql-server.md", "pdf": "pdf/SQL-Server.pdf" },
     { "file": "guides/csharp-aspnet-core.md", "pdf": "pdf/CSharp-ASPNET-Core.pdf" },
-    { "file": "guides/angular.md", "pdf": "pdf/Angular.pdf" }
+    { "file": "guides/angular.md", "pdf": "pdf/Angular.pdf" },
+    { "file": "guides/aws.md", "pdf": "pdf/AWS.pdf" },
+    { "file": "topics/dotnet/dependency-injection.md", "pdf": "pdf/Dependency-Injection.pdf", "contents": ["Experiment", "Problem"], "compact": true },
+    { "file": "topics/aws/sqs.md", "pdf": "pdf/AWS-SQS.pdf", "contents": ["Experiment", "Problem"], "compact": true },
+    { "file": "topics/aws/sns-eventbridge.md", "pdf": "pdf/AWS-SNS-EventBridge.pdf", "contents": ["Experiment", "Problem"], "compact": true }
   ]
 }

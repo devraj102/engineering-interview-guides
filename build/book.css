@@ -86,7 +86,29 @@ strong { font-weight: 600; }
   margin: 4mm 0;
   break-inside: avoid;
 }
+blockquote {
+  margin: 3mm 0 4mm;
+  padding: 2.5mm 4mm;
+  border: 0.7pt solid var(--accent);
+  border-radius: 3pt;
+  font: 600 10pt/1.4 Inter, sans-serif;
+  break-inside: avoid;
+}
+blockquote p { margin: 0; }
+.guess { border: 1.2pt dashed var(--accent); border-radius: 3pt; padding: 3mm 4mm; margin: 4mm 0; break-inside: avoid; }
+.label { font: 600 12pt/1.25 Inter, sans-serif; margin: 5mm 0 2.5mm; break-after: avoid; }
 .lead-in { break-after: avoid; }
+
+/* Questions at the end of a chapter */
+h4 {
+  font: 600 13pt/1.25 Inter, sans-serif;
+  color: var(--accent);
+  margin: 8mm 0 3mm;
+  padding-top: 4mm;
+  border-top: 0.7pt solid var(--rule);
+  break-after: avoid;
+}
+.ask { font: 600 10.2pt/1.4 Inter, sans-serif; margin: 4.5mm 0 1.5mm; break-after: avoid; }
 
 /* Code: never cut off at the edge, never split over two pages */
 code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.84em; font-variant-ligatures: none; background: #f2f4f6; padding: 0.3mm 1mm; border-radius: 2pt; }
@@ -102,6 +124,8 @@ pre {
   line-height: 1.45;
 }
 pre code { background: none; padding: 0; font-size: 8.4pt; }
+/* What a program printed */
+pre:has(> code.language-text) { background: #ffffff; border-left: 3pt solid #6b7280; border-radius: 0; }
 .hljs-comment { color: #5b6570; font-style: italic; }
 .hljs-keyword, .hljs-built_in, .hljs-literal { color: #1f4e79; font-weight: 600; }
 .hljs-string { color: #8a3b12; }
@@ -125,6 +149,11 @@ table.worksheet td + td { border-left: 0.5pt solid var(--rule); }
 .cheat table { font-size: 9.3pt; }
 .cheat table th, .cheat table td { padding: 2.2mm 2.5mm; }
 .cheat td:first-child { font-weight: 600; width: 31%; }
+
+.words table { font-size: 8.8pt; }
+.words th, .words td { padding: 1.35mm 2.5mm; }
+.words td:first-child { font-weight: 600; width: 16%; }
+.words td:nth-child(2) { width: 40%; }
 
 figure { margin: 0 0 5mm; break-inside: avoid; }
 figure img, figure svg { width: 100%; height: auto; display: block; }
@@ -154,4 +183,15 @@ ol.questions li { margin-bottom: 3mm; }
 
 /* On paper a link is useless without its address */
 .sources a::after { content: " " attr(data-url); font: 7.4pt Inter, sans-serif; color: var(--quiet); }
-.sources li { margin-bottom: 2.4mm; }
+.sources li { margin-bottom: 1.5mm; line-height: 1.3; }
+
+/* For guides that should fit one idea on one page: "compact": true in books.json */
+.compact pre { line-height: 1.33; padding: 2.6mm 4mm; margin-bottom: 3.4mm; }
+.compact pre code { font-size: 8.2pt; }
+.compact .guess, .compact .say { padding: 2.4mm 4mm; margin: 3mm 0; }
+.compact .label { margin: 4mm 0 2mm; }
+.compact .ask { margin-top: 3.5mm; }
+
+/* Diagrams drawn by Mermaid */
+pre.mermaid { background: #ffffff; border: 0; padding: 0; margin: 4mm 0 2mm; text-align: center; white-space: normal; }
+pre.mermaid svg { max-height: 175mm; }

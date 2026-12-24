@@ -4,6 +4,7 @@ private/
 # Packages and temporary build files
 node_modules/
 build/.book.html
+build/preview/
 *.log
 
 # Secrets
