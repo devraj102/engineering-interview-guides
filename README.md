@@ -14,6 +14,8 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | --- | --- | --- | --- |
 | Dependency injection in ASP.NET Core | Lifetimes, scopes, captive dependencies, disposal, how the container works, ten production problems, architecture, interview preparation | [Guide](topics/dotnet/dependency-injection.md) | [PDF, 84 pages](pdf/Dependency-Injection.pdf) |
 | Async and await in ASP.NET Core | Small lessons: what runs first, tasks, blocked threads, several calls, errors, cancellation, time limits, background work, shared data, limits, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/async-await.md) | [PDF, 71 pages](pdf/Async-Await.pdf) |
+| Object-oriented programming in C# | Small lessons: classes, structs and records, encapsulation, constructors, equality and dictionary keys, immutability, inheritance, polymorphism, interfaces and abstract classes, composition, five production problems, design decisions, interview preparation | [Guide](topics/dotnet/oop.md) | [PDF, 83 pages](pdf/Object-Oriented-Programming.pdf) |
+| Advanced C# language features | Small lessons: delegates, lambdas and closures, events and memory leaks, expression trees, generics and variance, extension methods, nullability, pattern matching, exceptions, reflection, iterators, disposal, spans, six production problems, design decisions, interview preparation | [Guide](topics/dotnet/csharp-language-features.md) | [PDF, 99 pages](pdf/CSharp-Language-Features.pdf) |
 
 ### AWS
 

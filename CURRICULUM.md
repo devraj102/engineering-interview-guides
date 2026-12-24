@@ -28,6 +28,7 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | Retries, timeouts and overload | System Design | AWS: the retry rules of each service. .NET: the libraries. |
 | Event filtering and routing | AWS | System Design: when to route by content. |
 | Dependency injection | .NET | Frontend: the injector of Angular. |
+| Delegates, closures, generics and nullability | .NET | Other guides use them, and explain only what they need. |
 | Threads, tasks and cancellation | .NET | System Design: how many requests are in progress, and timeouts between services. |
 | Transactions, isolation and locking | SQL and Databases | .NET: how EF Core uses them. |
 
@@ -61,7 +62,9 @@ The home gives a concept its full treatment. Other guides explain as much of it 
 | --- | --- | --- | --- |
 | [Dependency injection](topics/dotnet/dependency-injection.md) | Lifetimes, scopes, captive dependencies, disposal | SNS and EventBridge | Completed |
 | [Async and await in ASP.NET Core](topics/dotnet/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | Completed |
-| OOP and SOLID | Interfaces, abstract classes, inheritance and composition, the five principles | Dependency injection | Planned |
+| [Object-oriented programming in C#](topics/dotnet/oop.md) | Classes, structs and records, encapsulation, equality and hashing, immutability, inheritance and composition, interfaces, polymorphism | Dependency injection | Completed |
+| [Advanced C# language features](topics/dotnet/csharp-language-features.md) | Delegates, events, closures, expression trees, generics and variance, extension methods, nullability, patterns, exceptions | Object-oriented programming, Dependency injection, Async and await | Completed |
+| SOLID | The five principles, what they cost, and when not to follow them | Object-oriented programming, Dependency injection | Planned |
 | Memory and garbage collection | Stack and heap, generations, leaks, disposal | Dependency injection, Async and await | Planned |
 | Collections and LINQ | Choosing a collection, deferred execution, hidden costs | None yet | Planned |
 | Middleware | The request pipeline and its order | Dependency injection | Planned |
