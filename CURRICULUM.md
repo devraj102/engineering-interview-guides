@@ -20,9 +20,8 @@ The order mixes the subjects, so that the most important topics of each one come
 6. Middleware
 7. Caching
 8. Amazon SQS
-9. TypeScript, with the JavaScript basics
-10. Memory and garbage collection
-11. Language models and prompting
+9. Memory and garbage collection
+10. Language models and prompting
 
 ## All guides
 
@@ -112,7 +111,7 @@ Inside each subject, the guides are in learning order.
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| TypeScript, with the JavaScript basics | Only the JavaScript that interviews ask for: closures, `this`, promises, the event loop. Then narrowing, generics, unions, utility types, strictness, typing an API | Angular fundamentals | High | ⬜ |
+| [TypeScript, with the JavaScript basics](topics/typescript/typescript-fundamentals.md) | Only the JavaScript that interviews ask for: closures, `this`, promises, the event loop. Then narrowing, generics, unions, utility types, strictness, typing an API | Angular fundamentals | High | ✅ |
 | React working knowledge | Hooks, effects, rendering, state, forms. A shorter guide. | TypeScript | Medium | ⬜ |
 
 ### Angular

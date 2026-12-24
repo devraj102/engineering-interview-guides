@@ -23,6 +23,12 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | --- | --- | --- | --- | --- | --- |
 | AWS Lambda and API Gateway | Environments and reuse, concurrency and throttling, cold starts, timeouts, HTTP and REST APIs, sync and async calls, repeated orders, permissions, releases, monitoring, cost, seven production problems, architecture, interview preparation | [Guide](topics/aws/lambda-api-gateway.md) | [Questions](topics/aws/lambda-api-gateway.md#17-preparing-for-the-interview) | [Brush up](topics/aws/lambda-api-gateway.md#19-brush-up) | [PDF, 65 pages](pdf/AWS-Lambda-API-Gateway.pdf) |
 
+### TypeScript
+
+| Topic | Covers | Learn | Interview | Quick recap | Print |
+| --- | --- | --- | --- | --- | --- |
+| TypeScript and the JavaScript basics | Small lessons: values, equality, closures, `this`, prototypes, the event loop, promises, modules, then types: structural typing, inference, narrowing, unions, generics, utility types, strictness, data from outside, five production problems, interview preparation | [Guide](topics/typescript/typescript-fundamentals.md) | [Questions](topics/typescript/typescript-fundamentals.md#23-preparing-for-the-interview) | [Brush up](topics/typescript/typescript-fundamentals.md#25-brush-up) | [PDF, 59 pages](pdf/TypeScript-Fundamentals.pdf) |
+
 ### Angular
 
 | Topic | Covers | Learn | Interview | Quick recap | Print |
