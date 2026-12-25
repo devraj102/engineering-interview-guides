@@ -137,6 +137,22 @@ Many readers use English as a second language. A sentence must be clear the firs
 
 **The test for depth:** could the reader now draw the concept, explain it aloud, and answer "why not the simpler way?" from this text alone?
 
+### Remove what sounds machine-written
+
+Short, simple sentences can still sound like a machine when they all have the same shape. After the reviews and before the PDF, read the whole text once more, aloud if possible, and look only for these habits. The list is adapted from [humanizer](https://github.com/blader/humanizer), which has more examples:
+
+| Habit | What to do |
+| --- | --- |
+| Three or more very short sentences in a row, often with "So" or "But" at the start | Join those that belong together with "because", "and", "when" or "although". This also shows the reason, which helps a reader with less English |
+| "X, and not Y", when nobody would think Y | Say only X. Keep the contrast when readers really mix up the two |
+| A sentence that only announces the next one: "Now an important change", "But be careful", "This question decides everything" | Start with the point |
+| A last sentence that repeats the paragraph: "That's the whole calculation" | Remove it |
+| A question that the text answers at once: "Why? Because ..." | Give the reason directly. Keep a question that the reader should think about |
+| Three items because three sounds complete | Keep only the items that say something different |
+| Drama: "the shop stands still", "please don't buy a third machine" | Say what happens |
+
+A single case is fine. A habit is the problem. Don't replace simple words with elegant ones, don't add jokes or personal stories, and don't make a sentence so long that the reader must read it twice. Never change a number, a condition, a quotation or a printed result in this step: compare the numbers and links before and after with a script. Fixed parts such as "Remember", the status box and "Is it solved?" stay, because readers use them to find their way.
+
 ### The problem comes before the solution
 
 This is the most important rule. Don't start with "`Task.WhenAll` is a method that returns a task that completes when all supplied tasks have completed". The reader doesn't know yet why anyone would want that. Start where the need appears:

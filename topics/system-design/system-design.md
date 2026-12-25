@@ -4,15 +4,15 @@
 
 Last updated: 25 December 2026
 
-This guide tells one story. An online shop starts on a cheap server. More people come, and the shop gets slow. We find out what is full, change one thing, and look again. At the end, the shop has ten million visitors a day.
+This guide follows one online shop. It starts on a cheap server, and when more people come, it gets slow. We find out what is full, change one thing, and look again. By the end, the shop has ten million visitors a day.
 
-You don't need to remember a list of parts. You need one way of thinking, and you use it again at every step: **What is full? What is the smallest change? Did it help?**
+At every step we ask the same three questions, and these are what you should take into an interview: **What is full? What is the smallest change? Did it help?**
 
 The first five chapters explain the basics in one place. After that, the shop starts to grow. You should know what a web server and a database are.
 
 **What is real here?** The shop is invented, and so are its numbers, such as 25 ms of work for a page. Every result in a box comes from a real program that you can [open and run](examples/story.cs). A link beside a sentence leads to its source. **Recommendation** means our judgment, and good engineers may disagree.
 
-Before a result, you are asked to predict it. Take a moment to do it. Coming back before an interview? Go to [Brush up](#40-brush-up). It takes about 15 minutes.
+Before many results, the guide asks you to predict them. Take a moment to do it, because a wrong guess is easy to remember. If you come back before an interview, [Brush up](#40-brush-up) takes about 15 minutes.
 
 <!-- toc -->
 
@@ -84,9 +84,9 @@ Before a result, you are asked to predict it. Take a moment to do it. Coming bac
 
 ## 1. System design: add only what you need
 
-Many people learn system design as a list: load balancer, cache, queue, shards. Then, in an interview, they draw all of them at once. The interviewer asks "Why do you need the cache?", and there is no good answer.
+Many people learn system design as a list: load balancer, cache, queue, shards. Then, in an interview, they draw all of them at once. When the interviewer asks "Why do you need the cache?", they have no good answer.
 
-In real life, nobody starts with ten machines. You start with one. You add a second one when the first one can't do the work any more.
+Real systems don't begin with ten machines. They begin with one, and the second one comes when the first can't do the work any more.
 
 ### The loop
 
@@ -108,12 +108,12 @@ flowchart LR
 
 1. **Traffic grows, or customers complain.** We write down the numbers: how many requests, and how long they take.
 2. **We look for the part that is full.** Is it the processor, the memory, the disk, the network or the database? If **nothing** is full and the shop is still slow, it isn't a scaling problem. Then a bigger server won't help, and we must find out what the pages are waiting for.
-3. **We change one thing.** Only one. If we change three things together, we never learn which one helped.
-4. **We measure again.** Is it solved? If yes, we stop. If not, we looked at the wrong part, and we go back to step 2.
+3. **We change one thing.** If we change three things together, we never learn which one helped.
+4. **We measure again.** If it's solved, we stop. If not, we looked at the wrong part, and we go back to step 2.
 
 ### Why not build everything at once?
 
-Every part that you add costs money. It also needs updates, and it can fail. A shop with ten machines has more ways to break than a shop with one. So each part needs a reason.
+Every part that you add costs money, needs updates and can fail. A shop with ten machines has more ways to break than a shop with one, so each part needs a reason.
 
 ### Remember
 
@@ -123,7 +123,7 @@ Every part that you add costs money. It also needs updates, and it can fail. A s
 
 ## 2. Capacity: what can one server do?
 
-The most important question in this guide is: "How many requests can this machine handle?" You can calculate it. We do it once here, slowly, and use it in every later chapter.
+How many requests can this machine handle? You can calculate it. We do it slowly here, and every later chapter uses the result.
 
 ### What is in a server
 
@@ -138,11 +138,11 @@ The most important question in this guide is: "How many requests can this machin
 
 Our shop must calculate for 25 ms to make one page. While a core makes this page, it can't make another one.
 
-A second has 1,000 ms. So one core can make 1,000 ÷ 25 = **40 pages per second**.
+A second has 1,000 ms, so one core can make 1,000 ÷ 25 = **40 pages per second**.
 
-Four cores work side by side. So together they make 4 × 40 = **160 pages per second**.
+Four cores work side by side. Together they make 4 × 40 = **160 pages per second**.
 
-That's the whole calculation. It has a name: the number of requests that a system can finish per second is its **capacity**, and the number that it really finishes is its **throughput**.
+The number of requests that a system can finish per second is its **capacity**. The number that it really finishes is its **throughput**.
 
 (Cloud companies sell **vCPUs**. Two vCPUs are [often only one real core](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html). So 8 vCPUs may do the work of about 4 cores.)
 
@@ -159,12 +159,12 @@ We started a [real web server](examples/capacity.cs) that needs 25 ms of calcula
 ```
 
 - **One core made 41 pages per second.** We expected 40.
-- **Two and four cores made 72 and 123**, and not 80 and 160. The program that plays the customers runs on the same computer, and real cores share memory and power. So more cores help, but a little less than the calculation says.
-- **One customer waits about 25 ms in every row.** More cores don't make a single page faster. They let more pages be made at the same time.
+- **Two and four cores made 72 and 123**, where the calculation says 80 and 160. The program that plays the customers runs on the same computer, and real cores share memory and power. That's why we get a little less.
+- **One customer waits about 25 ms in every row.** More cores make more pages at the same time, but each page takes as long as before.
 
 ### Working and waiting are different
 
-Now an important change. The page still needs 25 ms of calculation. Then it also waits 200 ms for an answer from another system.
+Now we change the page. It still needs 25 ms of calculation, and then it also waits 200 ms for an answer from another system.
 
 **Predict.** The page now takes about nine times as long. How many pages per second does one core make: 40, 20 or 4?
 
@@ -173,9 +173,9 @@ Now an important change. The page still needs 25 ms of calculation. Then it also
   1 core(s)    237 ms a page     42 pages/s
 ```
 
-Still about 40. The page takes 237 ms, but the core works for only 25 ms of them. During the waiting, the core is free and makes pages for other customers.
+Still about 40. The page takes 237 ms, but the core works for only 25 ms of them. While the page waits, the core is free and makes pages for other customers.
 
-So keep these two numbers apart:
+That's why we need two different numbers:
 
 - **Latency** is the time that one customer waits: 237 ms, when nobody else is there.
 - **Throughput** is the number of finished pages per second: 42, with 64 customers at the same time.
@@ -194,7 +194,7 @@ Cores aren't the only thing that a request needs. It may also need a connection 
 | Database connections | 10 | 0.4 s | 25 per second |
 | Seats in a café | 20 | 1,800 s (half an hour) | 40 guests per hour |
 
-So there are always **two ways** to get more capacity: more places, or less time for each request. Keep this in mind. People often buy more places when they could make each request shorter.
+This gives you **two ways** to get more capacity: more places, or less time for each request. People often buy more places when they could make each request shorter.
 
 ### Remember
 
@@ -208,15 +208,15 @@ So there are always **two ways** to get more capacity: more places, or less time
 
 ## 3. Traffic: from visitors to requests
 
-The boss of the shop says: "We have 100,000 visitors a day." Is that a lot? For a server, this number says nothing yet. A server works in requests per second. So we translate.
+The boss of the shop says: "We have 100,000 visitors a day." Is that a lot? We can't say yet, because the capacity of a server is counted in requests per second. We have to convert the number first.
 
 ### Step by step
 
 1. **Pages per day.** Each visitor opens about 20 pages. 100,000 × 20 = 2,000,000 pages a day.
 2. **Pages per second.** A day has 86,400 seconds. 2,000,000 ÷ 86,400 = about 23 pages per second.
-3. **At the busy time.** People don't come evenly. At 4 in the morning, almost nobody is there. In the evening, everybody is. The busiest time is called the **peak**. We assume that it has 5 times the average: 23.15 × 5 = about **116 pages per second**.
+3. **At the busy time.** Almost nobody visits the shop at 4 in the morning, and most people come in the evening. The busiest time is called the **peak**. We assume that it has 5 times the average: 23.15 × 5 = about **116 pages per second**.
 
-We always plan for the peak. Our server with 4 cores can make 160 pages per second. So 116 is possible, and we aren't in danger yet.
+We always plan for the peak. Our server with 4 cores can make 160 pages per second, so it can handle 116.
 
 ### The table for our story
 
@@ -231,7 +231,7 @@ visitors/day  pages/s  at peak  busy cores: app    db
   10,000,000  2,314.8   11,574            231.5  57.9
 ```
 
-The last two columns say how many cores are busy at the peak. Read the last row. Ten million visitors need 231 cores for the program and 58 for the database. No normal server has that. The rest of this guide is the way from the first row to the last one.
+The last two columns say how many cores are busy at the peak. In the last row, ten million visitors need 231 cores for the program and 58 for the database, which is far more than a normal server has. The rest of this guide goes from the first row to the last one.
 
 ### In an interview
 
@@ -243,23 +243,21 @@ Round the numbers. A day has **about 100,000 seconds**. Then 2,000,000 pages are
 
 ## 4. Latency: why a busy server is slow
 
-Our server can make 160 pages per second. So everything is fine up to 160, and then it breaks?
-
-No. The shop gets slow **before** that. This surprises many people.
+Our server can make 160 pages per second. You might expect that everything is fine up to 160. In fact, the shop gets slow **before** that.
 
 ### The problem
 
 Think of a supermarket with four cash desks. If only a few people come, you go straight to a free desk. If the desks are busy almost all the time, you stand in a line, although the staff can handle everybody.
 
-Why? People don't come evenly. Sometimes ten come together. When the desks are often free, this line disappears quickly. When the desks are nearly always busy, it doesn't disappear before the next ten come.
+The reason is that people don't come evenly. Sometimes ten come together. When the desks are often free, this line disappears quickly. When the desks are nearly always busy, it doesn't disappear before the next ten come.
 
-It's the same with cores. If all four are busy, the next request waits.
+Cores work the same way. If all four are busy, the next request waits.
 
 ### How much slower?
 
 This [program](examples/waiting.cs) lets visitors arrive at random moments. The server has 4 cores, and a page needs 25 ms of work on average.
 
-**Predict.** At 135,000 visitors, the server is 98% busy. It isn't overloaded. How long does a page take on average: 25 ms, 50 ms or 250 ms?
+**Predict.** At 135,000 visitors, the server is 98% busy, but not overloaded. How long does a page take on average: 25 ms, 50 ms or 250 ms?
 
 ```text
 visitors/day   busy   average     p50     p99
@@ -272,27 +270,27 @@ visitors/day   busy   average     p50     p99
 
 The work is the same in every row: 25 ms on average. Most pages need less, and about 2 of 100 need more than 100 ms.
 
-The column **p50** shows the page in the middle: half of all pages were faster. But look at the column "average". At 72% busy, a page takes 36 ms. At 98%, it takes **258 ms**, ten times the work. The other 233 ms are waiting.
+The column **p50** shows the page in the middle: half of all pages were faster. Now compare the numbers in the column "average". At 72% busy, a page takes 36 ms. At 98%, it takes **258 ms**, and 233 of them are waiting.
 
-So latency doesn't grow slowly and evenly. It stays flat for a long time, and then it jumps.
+Latency stays almost flat for a long time, and then it jumps.
 
-**Recommendation:** plan for about **70%** at the peak, and not for 100%. The free 30% aren't wasted. They keep the line short.
+**Recommendation:** plan for about **70%** at the peak. The free 30% keep the line short.
 
 ### Why we look at p99
 
-In the row with 100,000 visitors, the average is 36 ms. That sounds good. But some customers still complain. Are they wrong?
+In the row with 100,000 visitors, the average is 36 ms. That sounds good, but some customers still complain.
 
-Look at the last column, **p99**. It says 142 ms. It means that 99 of 100 pages took 142 ms or less, and one of 100 took longer.
+The last column, **p99**, shows why. It says 142 ms. This means that 99 of 100 pages took 142 ms or less, and one of 100 took longer.
 
-One of 100 sounds rare. But a visitor opens 20 pages. The chance that at least one of them is such a slow page is about 18%. So almost every fifth visitor meets one.
+One of 100 sounds rare. But a visitor opens 20 pages, and the chance that at least one of them is such a slow page is about 18%. Almost every fifth visitor meets one.
 
-An average hides these people. That's why teams write their goal with p99, for example: "99% of all pages in less than 300 ms." Such a goal is called a **service level objective**, or [SLO](https://sre.google/sre-book/service-level-objectives/). Now we can say exactly when the shop is too slow. With this goal, 120,000 visitors are fine, and 135,000 aren't.
+The average hides these people, so teams write their goal with p99, for example: "99% of all pages in less than 300 ms." Such a goal is called a **service level objective**, or [SLO](https://sre.google/sre-book/service-level-objectives/). With this goal, we can say exactly when the shop is too slow: 120,000 visitors are fine, and 135,000 aren't.
 
 ### Remember
 
 - A server gets slow before it's full, because requests wait in a line.
 - Plan for about 70% at the peak.
-- Look at p99, and not only at the average.
+- Look at p99 too, because the average hides slow pages.
 
 ### Check your understanding
 
@@ -300,9 +298,9 @@ An average hides these people. That's why teams write their goal with p99, for e
 
 ## 5. Diagnosis: is it a scaling problem?
 
-The shop is slow. The first idea is often: "We need a bigger server." Sometimes that's right. Sometimes you pay twice as much, and nothing changes.
+When a shop is slow, the first idea is often: "We need a bigger server." Sometimes that's right. Sometimes you pay twice as much, and nothing changes.
 
-**So before you add anything, find out if something is full.**
+**Before you add anything, find out if something is full.**
 
 ### Two slow pages
 
@@ -323,23 +321,23 @@ page B: slow query, 2 cores           24    1637 ms   4 %
 page B: slow query, 4 cores           24    1634 ms   2 %
 ```
 
-Look at the last column first, the CPU.
+Start with the last column, the CPU.
 
-**Page A is a scaling problem.** With 2 cores, the CPU is 95% busy. It's full. With 4 cores, the shop makes almost twice as many pages, and each takes about half the time. The bigger server helped.
+**Page A is a scaling problem.** With 2 cores, the CPU is 95% busy, so it's full. With 4 cores, the shop makes almost twice as many pages, and each takes about half the time.
 
-**Page B isn't.** The CPU is 4% busy. It does almost nothing. With 4 cores, we get the same 24 pages per second and the same 1.6 seconds. We paid for a bigger server, and **nothing changed**.
+**Page B isn't.** The CPU is only 4% busy. With 4 cores, we get the same 24 pages per second and the same 1.6 seconds. We would pay for a bigger server, and **nothing would change**.
 
 ### What was wrong with page B?
 
-Use the formula from chapter 2: 10 connections ÷ 0.4 seconds = 25 pages per second. We measured 24. The connections were full, and not the processor. The 40 customers waited for a free connection, and then for the query.
+Use the formula from chapter 2: 10 connections ÷ 0.4 seconds = 25 pages per second. We measured 24. All 10 connections were in use, while the processor had almost nothing to do. The 40 customers waited for a free connection, and then for the query.
 
-So the real problem is the slow query. In our test, we made it ten times faster, 40 ms instead of 400 ms:
+The real problem is the slow query. In our test, we made it ten times faster, 40 ms instead of 400 ms:
 
 ```text
 page B: fast query, 2 cores          202     198 ms   8 %
 ```
 
-Eight times as many pages, on the **small** server. How to make a query fast, for example with an index, is a big topic of its own. Here it's enough to know when to look there: **the processor is idle, and the pages are slow.**
+The **small** server now makes eight times as many pages. How to make a query fast, for example with an index, is a topic of its own. Here it's enough to know when to look there: **the processor is idle, and the pages are slow.**
 
 ### The rule
 
@@ -365,7 +363,7 @@ page "my orders": 1,640 ms
 
 *An invented example, with the numbers of page B.*
 
-Then you see it at once. Typical reasons for waiting are:
+Now the reason is easy to see. These are the most common ones:
 
 - **A slow query** in the database.
 - **Too few connections,** as here.
@@ -375,10 +373,10 @@ Then you see it at once. Typical reasons for waiting are:
 
 ### More traffic, or the same traffic?
 
-One more question helps: **did the traffic grow?**
+Also ask: **did the traffic grow?**
 
-- The shop got slow while the traffic grew. That's often a scaling problem.
-- The shop got slow yesterday at 3 o'clock, with the same traffic as always. Then something else changed: a new release, a new query, more rows in a table, a partner. Look for the change. Scaling only hides it.
+- If the shop got slow while the traffic grew, it's often a scaling problem.
+- If it got slow yesterday at 3 o'clock, with the same traffic as always, something else changed. It can be a new release, a new query, more rows in a table or a slow partner. Look for this change first, because scaling only hides it.
 
 ### Remember
 
@@ -392,7 +390,7 @@ One more question helps: **did the traffic grow?**
 
 ## 6. Shared hosting: the first cheap start
 
-Now the story starts. From here on, each chapter begins with a short box: the traffic, the machines, and what we see.
+Now the shop opens. From here on, each chapter begins with a short box that shows the traffic, the machines and what we see.
 
 > **Traffic:** 2,000 visitors a day, about 2 pages per second at the peak.\
 > **Machines:** none of our own yet.\
@@ -400,16 +398,16 @@ Now the story starts. From here on, each chapter begins with a short box: the tr
 
 ### The first choice
 
-We want to spend as little as possible. So we rent **shared hosting**: one server of a hosting company, with the websites of many customers on it. We upload our program, and the company does the rest.
+We want to spend as little as possible, so we rent **shared hosting**: one server of a hosting company, with the websites of many customers on it. We upload our program, and the company does the rest.
 
-For 2 pages per second, that's enough. It costs little, and we don't need to look after a server.
+That's enough for 2 pages per second. It costs little, and we don't need to look after a server.
 
 ### Then it gets slow, at strange times
 
 > **Traffic:** 20,000 visitors a day, 23 pages per second at the peak.\
 > **What we see:** some pages need 3 seconds. But it isn't always at our busy time.
 
-We use our rule: what is full? On shared hosting, we often can't even see it. And the reason may not be ours. Another website on the same server has a busy day and uses the processor. This is called a **noisy neighbour**.
+What is full? On shared hosting, we often can't even see it. The reason may not be our shop at all: another website on the same server has a busy day and uses the processor. This is called a **noisy neighbour**.
 
 ### What we change
 
@@ -429,13 +427,13 @@ flowchart LR
 
 ### Is it solved?
 
-Yes. We need 23 pages per second, and this server can make 160. It's 14% busy. No neighbour can disturb us, and we can see all the numbers of our machine.
+Yes. We need 23 pages per second, and this server can make 160, so it's 14% busy. No neighbour can disturb us, and we can see all the numbers of our machine.
 
-The price: now **we** must update the server and make backups.
+In return, **we** must now update the server and make backups.
 
 ### Why everything on one machine?
 
-Because it's simple. The program and the database talk without a network. If something is wrong, there is one place to look. One person can run it. For a small shop, one server is the right design.
+It's simple. The program and the database talk without a network, and if something is wrong, there is only one place to look. One person can run it. For a small shop, this is the right design.
 
 ### Check your understanding
 
@@ -453,11 +451,11 @@ A newspaper wrote about us, and the shop grew.
 
 We look at the server in the evening. **The CPU is 98% busy.** Memory, disk and network are fine.
 
-We check it with a calculation: 156 pages per second × 25 ms = 3.9 cores. We have 4. So it fits. The processor is full, and this is a scaling problem.
+A calculation confirms it: 156 pages per second × 25 ms = 3.9 cores, and we have 4. The processor is full because of the traffic, so this is a scaling problem.
 
 ### What we change
 
-We take the smallest change that helps: a bigger machine with the same program. More cores, and more memory. This is called **vertical scaling**, or **scaling up**.
+We take the smallest change that helps: a bigger machine, with more cores and more memory, for the same program. This is called **vertical scaling**, or **scaling up**.
 
 One night we move the shop to a machine with 16 cores.
 
@@ -476,17 +474,17 @@ This is our [calculation](examples/vertical.cs) for different machines, with the
 
 It's solved. The average fell from 258 ms to 25 ms, and p99 from 1,187 ms to 115 ms.
 
-But compare the lines for 8, 16 and 32 cores. They are the same. With 8 cores, nobody waits any more, and what remains is the work: 25 ms on average, and more than 100 ms for a few heavy pages. **A bigger machine takes away the waiting. It doesn't take away the work.** To get below 25 ms, we must change the program.
+But the lines for 8, 16 and 32 cores are almost the same. With 8 cores, nobody waits any more, and only the work remains: 25 ms on average, and more than 100 ms for a few heavy pages. **A bigger machine takes away the waiting, but not the work.** To get below 25 ms, we must change the program.
 
-We take 16 cores and not 8, because we want to grow. The machine is now 24% busy.
+8 cores would be enough today. We take 16, because we want to grow. The machine is now 24% busy.
 
 ### And if it isn't solved?
 
-Imagine that we bought the bigger machine, and the pages are as slow as before. Then the processor wasn't the problem. Go back to [chapter 5](#5-diagnosis-is-it-a-scaling-problem) and find out what the pages wait for. Please don't buy a third machine.
+If the pages are as slow as before on the bigger machine, the processor wasn't the problem. Then an even bigger machine won't help either. Go back to [chapter 5](#5-diagnosis-is-it-a-scaling-problem) and find out what the pages wait for.
 
 ### How far can we go?
 
-Very far. One cloud machine can have [1,920 virtual processors](https://aws.amazon.com/ec2/instance-types/u7i/) today. In 2016, Stack Overflow answered [209 million requests a day](https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/) with only nine main web servers and four database servers. So a few strong machines can carry a lot. **Recommendation:** stay with one machine as long as you can accept that it may fail.
+Quite far. One cloud machine can have [1,920 virtual processors](https://aws.amazon.com/ec2/instance-types/u7i/) today. In 2016, Stack Overflow answered [209 million requests a day](https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/) with only nine main web servers and four database servers. **Recommendation:** stay with one machine as long as you can accept that it may fail.
 
 But there are limits:
 
@@ -498,7 +496,7 @@ But there are limits:
 
 - Vertical scaling means a bigger machine. The program doesn't change.
 - It helps only when the machine is full.
-- It removes waiting, and not work.
+- It removes the waiting, but not the work.
 
 ### Check your understanding
 
@@ -512,7 +510,7 @@ But there are limits:
 
 ### What is full?
 
-It isn't the CPU this time. We look at the other parts:
+This time, the CPU has free time. We look at the other parts:
 
 | Part | Busy |
 | --- | --- |
@@ -521,19 +519,17 @@ It isn't the CPU this time. We look at the other parts:
 | **Disk** | **almost always reading** |
 | Network | 20% |
 
-*The numbers for memory, disk and network are part of the story, and not measured.*
+*The numbers for memory, disk and network are invented for the story.*
 
 Full memory alone isn't a problem. A database uses all the memory that it may use. The sign is both together: the memory is full, **and** the disk is always reading.
 
-What happens here? A database keeps the data that it uses often in memory, because the disk is much slower. The shop has more products and orders now, so the database wants more memory. But our program runs on the same machine, and it needs memory too. The two take it from each other. So the database must read from the disk again and again.
+A database keeps the data that it uses often in memory, because the disk is much slower. The shop has more products and orders now, so the database needs more memory. Our program runs on the same machine and needs memory too. What the program takes, the database can't use, and it must read from the disk again and again.
 
-This also explains why the CPU isn't busy. The pages **wait** for the disk.
+This also explains why the CPU isn't busy: the pages **wait** for the disk.
 
 ### What we change
 
-We could buy more memory. That's a good first step, and often enough. But the two would still disturb each other. When the program has a bad day, the database suffers, and the other way round.
-
-So we give each of them a machine:
+We could buy more memory. That's a good first step, and often enough. But the two would still disturb each other: when the program uses too much memory or CPU, the database gets slow too. We give each of them a machine:
 
 ```mermaid
 flowchart LR
@@ -558,11 +554,11 @@ The database keeps the big machine, with all the memory. The program moves to a 
 
 Yes. The database has all the memory for itself and reads from the disk much less. The app server is 58% busy, and the database 7%.
 
-We also got something new: **we can see and change each part alone.** From now on, "What is full?" has a clear answer: the app server, or the database.
+There is another advantage: **we can see and change each part alone.** From now on, we can say if the app server is full, or the database.
 
 ### What it costs
 
-The program now asks the database over a network, and not inside one machine. How bad is that? We [measured](examples/measure.cs) it on a Windows computer:
+The program now has to ask the database over a network. How much slower is that? We [measured](examples/measure.cs) it on a Windows computer:
 
 ```text
 look up a value in memory                    0.045 us
@@ -574,11 +570,11 @@ message there and back, same computer       48.654 us
 
 Even a message to the **same** computer takes about a thousand times longer than a look into memory. Between two machines, it's more, often about half a millisecond.
 
-One query doesn't hurt. But think of a page that asks 100 small questions, one after another. It waits 100 × 0.5 = 50 ms only for the trips over the network. So after this step, a page should ask **few** questions.
+For one query, you don't notice it. But a page that asks 100 small questions, one after another, waits 100 × 0.5 = 50 ms only for the trips over the network. After this step, a page should ask **few** questions.
 
 ### Remember
 
-- If the program and the database fight for one machine, separate them.
+- If the program and the database disturb each other on one machine, separate them.
 - After that, you can find out which one is full, and scale only that one.
 - Each question to the database now costs a trip over the network.
 
@@ -592,7 +588,7 @@ One query doesn't hurt. But think of a page that asks 100 small questions, one a
 > **Machines:** 1 app server with 8 cores, 1 database with 16 cores.\
 > **What we see:** nothing is full. But after every new version of the shop, customers complain.
 
-Not every problem is about load. This one is about **where we keep things**.
+This problem has nothing to do with load. It's about **where we keep things**.
 
 ### The problem
 
@@ -601,7 +597,7 @@ The app server keeps two things in its memory:
 - **Who is logged in, and what is in the cart.** This is called the **session** of a customer.
 - **Answers that we need all the time,** such as the menu, so that we don't ask the database for them on every page. A place that keeps such answers is called a **cache**.
 
-Memory is fast, so this was a good idea. But memory is empty after a restart. And we restart the app server for every new version.
+Memory is fast, so this was a good idea. But it's empty after a restart, and we restart the app server for every new version.
 
 **Predict.** Anna is logged in. We restart the app server. What does she see on her next click?
 
@@ -617,7 +613,7 @@ Anna is logged out, and her cart is gone. The cache is empty too, so all pages a
 
 ### What we change
 
-We move both things out of the app server, to a **cache server** of their own. It's a machine that keeps data in memory and answers very fast. A well-known program for this is Redis.
+We move both things out of the app server, to a **cache server**. This is a machine that keeps data in memory and answers very fast. A well-known program for it is Redis.
 
 ```mermaid
 flowchart LR
@@ -642,14 +638,14 @@ after the restart:    Anna, price from the cache
 
 Yes. The app server restarts, and Anna doesn't notice it.
 
-An app server that keeps nothing important about a customer is called **stateless**. "State" means everything that must be remembered. A stateless server can be stopped, replaced or copied at any time. We don't need more than that today. In two chapters, it will be the reason why growing is easy.
+An app server that keeps nothing important about a customer is called **stateless**. "State" means everything that must be remembered. A stateless server can be stopped, replaced or copied at any time. We'll need this in [chapter 11](#11-horizontal-scaling-more-app-servers), when we add a second one.
 
 ### And if the cache server restarts?
 
-A good question, because it also keeps things in memory. So look at each kind of data and ask: **can we get it back?**
+The cache server also keeps things in memory, so it has the same problem. For each kind of data, ask: **can we get it back?**
 
 - **The menu:** yes. The database has it. We lose only a little time.
-- **Sessions and carts:** no. So they need more care. The cache server can save its memory to the disk from time to time, or have a second copy on another machine. Or we store carts in the database, because losing a cart loses money.
+- **Sessions and carts:** no, so they need more care. The cache server can save its memory to the disk from time to time, or have a second copy on another machine. Or we store carts in the database, because losing a cart loses money.
 
 **A cache may lose its data at any time. Never keep the only copy of something important in it.**
 
@@ -669,9 +665,9 @@ A good question, because it also keeps things in memory. So look at each kind of
 > **Machines:** 1 app server, 1 cache server, 1 database.\
 > **What we see:** on Saturday evening, nothing at all. The shop is gone.
 
-The power supply of the app server is broken. A new machine is ready after four hours. In these four hours, we sell nothing.
+The power supply of the app server is broken. A new machine is ready after four hours, and until then we sell nothing.
 
-This isn't about load. The server died at 87% busy, but it could also have died at 5%.
+The load wasn't the reason. The server was 87% busy, but a power supply can also break at 5%.
 
 ### The name of the problem
 
@@ -696,7 +692,7 @@ one server                     99.00 %  down  432 minutes a month
 two servers, one is enough     99.99 %  down    4 minutes a month
 ```
 
-**99.99%.** The shop is down only if **both** are down at the same time. That's 1% of 1%, which is 0.01%. So one more machine turns 7 hours a month into 4 minutes.
+**99.99%.** The shop is down only if **both** are down at the same time. That's 1% of 1%, which is 0.01%. One more machine turns 7 hours a month into 4 minutes.
 
 ### Parts in a row
 
@@ -707,13 +703,13 @@ server, then database          98.90 %  down  475 minutes a month
 two servers, then database     99.89 %  down   48 minutes a month
 ```
 
-So with parts in a row, the result is **worse** than each part alone. The first line has 98.9%, although the server has 99% and the database 99.9%.
+With parts in a row, the result is **worse** than each part alone. The first line has 98.9%, although the server has 99% and the database 99.9%.
 
-Every part that a page needs makes the shop a little less available. This is one more reason not to add parts without need.
+Every part that a page needs makes the shop a little less available. This is one more reason to add only what you need.
 
 ### What do the two copies share?
 
-The calculation is only right if the two servers fail **independently**. But they often share something. If we install a bad version on both, both fail together:
+The calculation is only right if the two servers fail **independently**. In practice, they often share something. If we install a bad version on both, both fail together:
 
 ```text
 two servers, bad release 0.2%  99.79 %  down   91 minutes a month
@@ -737,7 +733,7 @@ A bad version that stops the shop for only 0.2% of the time turns 4 minutes into
 > **Machines:** 1 app server with 8 cores, 1 cache server, 1 database with 16 cores.\
 > **What we see:** the app server is 87% busy, and it's a single point of failure.
 
-Now two reasons come together. The app server is nearly full, and we can't lose it again.
+We have two reasons to change something: the app server is nearly full, and we don't want to lose it again.
 
 ### Two options
 
@@ -771,11 +767,11 @@ The load is solved: each app server is 43% busy.
 
 ### Why this was so easy
 
-Because of [chapter 9](#9-cache-server-survive-a-restart). The sessions aren't in the memory of the app server any more. So it doesn't matter who answers. Anna's first click can go to A, and the second to B. Both ask the cache server, and both know her.
+In [chapter 9](#9-cache-server-survive-a-restart), we moved the sessions out of the memory of the app server. Now it doesn't matter which server answers. Anna's first click can go to A, and the second to B. Both ask the cache server, and both know her.
 
-If the sessions were still inside, A would know her and B would not. She would be logged in and logged out from click to click. So remember the order: **first make the servers stateless, then copy them.**
+If the sessions were still inside, A would know her and B would not. She would be logged in and logged out from click to click. That's why the order is important: **first make the servers stateless, then copy them.**
 
-Look for other things that work with one server only:
+Other things also work only with one server:
 
 - **Files on the disk of the app server.** Put them into **object storage**, a service that keeps files, such as Amazon S3.
 - **Jobs that run every night.** With two servers, they run twice, and every customer gets two mails.
@@ -792,7 +788,7 @@ Look for other things that work with one server only:
 
 **Recommendation:** go up while it's cheap and a short break is acceptable. Go out when you can't accept a failure, or when one machine isn't enough.
 
-The last line of the table is our next problem. A and B have different addresses. The customers know only one.
+The last line of the table is our next problem. A and B have different addresses, and the customers know only one.
 
 ### Remember
 
@@ -810,18 +806,16 @@ The last line of the table is our next problem. A and B have different addresses
 > **Machines:** 2 app servers, 1 cache server, 1 database.\
 > **What we see:** two app servers with two addresses. Customers connect to them directly.
 
-Before we share the requests between A and B, we look at one app server and its work. There is a helper that solves several problems at once.
+Before we share the requests between A and B, we look at the work of one app server. A lot of it can be done by another machine.
 
 ### The problem
 
-The app server should make pages. But it also does a lot of other work:
+The app server should make pages, but it also has other work:
 
 - **Encryption.** It must encrypt every answer.
 - **Slow phones.** It makes a page in some milliseconds. A phone on a train needs 5 seconds to receive it. For these 5 seconds, the app server must keep the connection open and the rest of the page in memory.
 - **Pictures.** It sends the same logo a hundred thousand times.
 - **Attackers.** Everybody on the internet can connect directly to the machine that runs our program.
-
-None of this has to do with selling helmets.
 
 ### The solution
 
@@ -841,7 +835,7 @@ flowchart LR
 
 *The proxy is the only machine that customers can reach.*
 
-A **proxy** is somebody who acts for somebody else. This one acts for the **servers**: it receives the requests for them. It's called a **reverse proxy**. Why "reverse"? Because there is also a proxy for the other direction, which acts for the users. We meet it in [chapter 17](#17-forward-proxy-for-outgoing-calls).
+A **proxy** is somebody who acts for somebody else. This one receives the requests for the **servers**. It's called a **reverse proxy**, because there is also a proxy for the other direction, which acts for the users. We meet that one in [chapter 17](#17-forward-proxy-for-outgoing-calls).
 
 ### What happens, step by step
 
@@ -852,7 +846,7 @@ A **proxy** is somebody who acts for somebody else. This one acts for the **serv
 5. The app server makes the page and gives it to the proxy. This is quick, because both machines stand in the same data centre. The app server is now free.
 6. The proxy sends the page to Anna, as slowly as her phone needs it.
 
-Look at steps 5 and 6 again. The phone is still slow. But now the proxy waits for it, and not the app server. nginx, a very common reverse proxy, [does this by default](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering). It's called **buffering**.
+In steps 5 and 6, the phone is still slow. But now the proxy waits for it, and the app server can already make the next page. nginx, a very common reverse proxy, [does this by default](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering). It's called **buffering**.
 
 ### Who does our server see?
 
@@ -865,9 +859,9 @@ We wrote a small reverse proxy. The app server answers with the name of the mach
 Anna opens shop.example:   visitor is the reverse proxy, X-Forwarded-For says Anna
 ```
 
-The app server sees only the proxy. That can be a trap. Suppose the shop blocks an address after ten wrong passwords. Now all customers seem to have the same address, and soon everybody is blocked.
+The app server sees only the proxy, and this can cause trouble. Suppose the shop blocks an address after ten wrong passwords. Now all customers seem to have the same address, and soon everybody is blocked.
 
-The real address of Anna is in a header, a line of extra information that travels with the request. The proxy added it. Its usual name is `X-Forwarded-For`. But be careful: anybody can send a header with this name and write a false address into it. So our proxy must delete what the visitor wrote, and set the header itself. And the app server must accept requests only from the proxy.
+The real address of Anna is in a header, a line of extra information that travels with the request. The proxy added it. Its usual name is `X-Forwarded-For`. But anybody can send a header with this name and write a false address into it. That's why our proxy must delete what the visitor wrote, and set the header itself. And the app server must accept requests only from the proxy.
 
 ### What a reverse proxy can do
 
@@ -881,16 +875,16 @@ The real address of Anna is in a header, a line of extra information that travel
 | Protection | The app servers have no public address |
 | Several app servers | The proxy chooses one of them for each request |
 
-The last job solves our problem with the two addresses. It's so important that it has a name of its own, and the next chapter is about it.
+The last job solves our problem with the two addresses. It has a name of its own, and the next chapter is about it.
 
 ### What it costs
 
-Each request makes one more stop. Inside a data centre, that's usually about a millisecond or less. And the proxy is a new single point of failure. We repair that in [chapter 16](#16-failover-two-load-balancers).
+Each request makes one more stop. Inside a data centre, that's usually about a millisecond or less. The proxy is also a new single point of failure, which we solve in [chapter 16](#16-failover-two-load-balancers).
 
 ### Remember
 
 - A reverse proxy stands in front of servers. Clients see the proxy instead of the servers.
-- It takes over work that isn't about our business.
+- It takes over work that every web server has, such as encryption.
 - The app server sees the proxy's address. The real one is in a header.
 
 ### Check your understanding
@@ -972,7 +966,7 @@ With layer 4, one client stays with one server for as long as its connection liv
 
 The simplest rule is to take turns: A, B, A, B. This is called **round robin**. Each server gets the same number of requests.
 
-But requests aren't equal. A product page takes 10 ms. A search takes 200 ms. Suppose A got three searches in a row. It's still busy with them, and round robin sends the next request to A anyway, because it's A's turn.
+But some requests need much more time than others. A product page takes 10 ms, and a search takes 200 ms. Suppose A got three searches in a row. It's still busy with them, and round robin sends it the next request anyway, because it's A's turn.
 
 ### A better rule
 
@@ -991,9 +985,7 @@ least connections    average   53 ms   p99  383 ms
 best of two random   average   63 ms   p99  410 ms
 ```
 
-Compare round robin with least connections. The average fell from 128 ms to 53 ms. We didn't buy anything.
-
-Round robin shares the **number** of requests. Least connections shares the **work**.
+With least connections, the average falls from 128 ms to 53 ms, on the same servers. Round robin shares the **number** of requests, and least connections shares the **work**.
 
 ### Which rule, and when?
 
@@ -1011,7 +1003,7 @@ Round robin shares the **number** of requests. Least connections shares the **wo
 
 Some load balancers can send a customer always to the same server, for example with a cookie, a small text that the browser sends with every request. This is called a **sticky session**. Teams use it when the sessions are in the memory of the app server.
 
-It works, but it brings old problems back. If the server dies, its customers are logged out. And one server can get many more customers than another. We moved the sessions out in chapter 9, so we don't need it.
+It works, but if the server dies, its customers are logged out. One server can also get many more customers than another. We moved the sessions out in chapter 9, so we don't need it.
 
 ### Remember
 
@@ -1039,7 +1031,7 @@ B has just died:   502 A 502 A 502 A
 4 seconds later:   502 A 502 A 502 A
 ```
 
-No. It still sends every second request to B, and it would do this all night. (This is our load balancer with all checks switched off. Some notice more by themselves: nginx [avoids a server for a while](https://nginx.org/en/docs/http/load_balancing.html) after a failed request.)
+No. It still sends every second request to B, and this wouldn't stop by itself. (We switched all checks off in our load balancer. Some notice more by themselves: nginx [avoids a server for a while](https://nginx.org/en/docs/http/load_balancing.html) after a failed request.)
 
 ### The solution
 
@@ -1052,13 +1044,11 @@ B has just died:   A 502 A 502 A A
 4 seconds later:   A A A A A A
 ```
 
-A few requests still fail, until the load balancer has seen enough failed checks. After that, customers see no errors.
-
-How long does this take? About **the time between two checks × the number of failures**. With a check every 5 seconds and 2 failures, that's about 10 seconds.
+A few requests still fail, until the load balancer has seen enough failed checks. This takes about **the time between two checks × the number of failures**. With a check every 5 seconds and 2 failures, that's about 10 seconds.
 
 ### Is it solved? Count again
 
-B is out, and A gets everything. That's 463 pages per second. A can make 400, because it has 8 cores and needs 20 ms for a page. So A is **116% busy**. It gets slower and slower, and then it fails too.
+B is out, and A gets all 463 pages per second. It can make only 400, because it has 8 cores and needs 20 ms for a page. At **116% busy**, it gets slower and slower, and then it fails too.
 
 Two servers were enough for the **load**, but not for the load **and** a failure. The rule is:
 
@@ -1068,7 +1058,7 @@ The 0.7 comes from [chapter 4](#4-latency-why-a-busy-server-is-slow): we plan fo
 
 ### What should the health check test?
 
-It seems good to test everything, also the database. But think it through. The database is slow for one minute. Then **all** app servers fail the check at the same moment. The load balancer has no server left, and the whole shop is gone, also the pages that don't need the database.
+It seems good to test everything, also the database. But suppose the database is slow for one minute. Then **all** app servers fail the check at the same moment, and the load balancer has no server left. The whole shop is gone, also the pages that don't need the database.
 
 We [tried it](examples/deep.cs). Here, the database is down. The number 200 means "OK", 500 means "the app server had an error", and 503 means "the load balancer has no server left":
 
@@ -1077,17 +1067,17 @@ We [tried it](examples/deep.cs). Here, the database is down. The number 200 mean
 | tests the database too | 503 | 503 |
 | tests only the app server | 200 | 500 |
 
-So **test only the server itself**. Don't test what all servers share, such as the database. (Many load balancers protect you a little: if no server is healthy, they [use all of them](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html). We switched this off for the test.)
+**Test only the server itself**, and leave out what all servers share, such as the database. (Many load balancers protect you a little: if no server is healthy, they [use all of them](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html). We switched this off for the test.)
 
 ### New versions without a break
 
-The load balancer brings one more advantage. We can install a new version at noon. We take one server out of the load balancer, let it finish its open requests, update it, and put it back when it's healthy. Then we do the next one. This is a **rolling update**, and letting the open requests finish is called **draining**.
+With a load balancer, we can also install a new version at noon. We take one server out of the load balancer, let it finish its open requests, update it, and put it back when it's healthy. Then we do the next one. This is a **rolling update**, and letting the open requests finish is called **draining**.
 
 ### Remember
 
 - A second server protects you only if the load balancer notices that the first one is gone.
 - Plan for the peak plus one failed server.
-- Test only the server itself, and not what all servers share.
+- Test only the server itself. Leave out what all servers share.
 
 ### Check your understanding
 
@@ -1103,7 +1093,7 @@ We solved one single point of failure, and made a new one.
 
 ### The problem with a second one
 
-We need a second load balancer. But now the old question comes back: who sends the customers to the right one? We can't put a load balancer in front of the load balancers forever.
+We need a second load balancer. But who sends the customers to the right one? A third load balancer in front of the two would have the same problem again.
 
 ### The solution: one address for two machines
 
@@ -1133,17 +1123,17 @@ The change from the broken one to the waiting one is called a **failover**.
 ### Active and passive, or active and active
 
 - **Active and passive.** One works, and the other waits. This is simple. But you pay for a machine that does nothing.
-- **Active and active.** Both work, and each gets a part of the customers. Nobody waits. But be careful: each one must be able to do **all** the work alone. If both are 70% busy and one dies, the other gets 140%.
+- **Active and active.** Both work, and each gets a part of the customers. No machine is idle. But each one must be able to do **all** the work alone. If both are 70% busy and one dies, the other gets 140%.
 
 ### Can't DNS do it?
 
-DNS turns `shop.example` into an address. It can give two addresses, so it can share customers between two active load balancers. But it's slow to react. Browsers and other machines remember an answer for some time. This time is called the **TTL**, time to live. If an address dies, some customers still use it for minutes. So DNS is good for sharing, and too slow for a quick failover.
+DNS turns `shop.example` into an address. It can give two addresses, so it can share customers between two active load balancers. But it's slow to react. Browsers and other machines remember an answer for some time. This time is called the **TTL**, time to live. If an address dies, some customers still use it for minutes. DNS is good for sharing, but too slow for a quick failover.
 
 **Recommendation:** in a cloud, use the load balancer that the cloud company offers. It consists of many machines, and the company takes care of the failover.
 
 ### The cache server too
 
-The cache server has the same problem. It holds the sessions and carts. So it gets a second copy, which takes over in the same way.
+The cache server is a single point of failure too, and it holds the sessions and carts. It gets a second copy, which takes over in the same way.
 
 ### Remember
 
@@ -1161,13 +1151,9 @@ The cache server has the same problem. It holds the sessions and carts. So it ge
 > **Machines:** 2 load balancers, 3 app servers, 2 cache servers (one waits), 1 database.\
 > **What we see:** since we added the third app server, one of three payments fails.
 
-This problem has nothing to do with load. It came with the growth.
+Our shop calls a payment company. For security, this company accepts calls only from addresses that it knows. It knows A and B, but not C.
 
-### The problem
-
-Our shop calls a payment company. For security, this company accepts calls only from addresses that it knows. It knows the addresses of A and B. It doesn't know C.
-
-We could tell them the address of C. But next month we add D, and then E. Each time, we must ask the payment company and wait.
+We could tell them the address of C. But next month we add D, and then E, and each time we must ask the payment company and wait.
 
 ### The solution
 
@@ -1188,9 +1174,9 @@ flowchart LR
 
 This machine acts for those who **ask**. It takes their requests and forwards them to the outside, so it's called a **forward proxy**.
 
-There is a second advantage. The proxy can have a list: our servers may call the payment company, the mail service and the parcel service, and nobody else. If an attacker breaks into an app server, it's much harder to send our customer data away.
+The proxy can also have a list: our servers may call the payment company, the mail service and the parcel service, and nobody else. If an attacker breaks into an app server, it's much harder to send our customer data away.
 
-This machine is a new single point of failure. So it needs a second copy too.
+Like every new part, this machine needs a second copy.
 
 ### You know it from the office
 
@@ -1216,17 +1202,17 @@ Ben reads news.example:    visitor is the office proxy
 Ben opens games.example:   403 Forbidden
 ```
 
-It sees the office proxy both times. It can't know if Anna or Ben is behind it.
+It sees the office proxy both times, and can't know if Anna or Ben is behind it.
 
 ### What about HTTPS?
 
 Today, almost every connection is encrypted. So the browser first sends a special request to the proxy: `CONNECT news.example:443`. The proxy opens a connection to that site. From then on, it only copies the encrypted bytes. This is called a [**tunnel**](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling).
 
-So the proxy still knows **which site** is opened, and can block it. It can't read the page.
+The proxy still knows **which site** is opened, and can block it. But it can't read the page.
 
 ### Forward or reverse?
 
-Both stand in the middle, and both make two connections. So people mix them up. **Ask who set it up.**
+People mix them up, because both stand in the middle and both make two connections. **Ask who set it up.**
 
 | | Forward proxy | Reverse proxy |
 | --- | --- | --- |
@@ -1240,7 +1226,7 @@ Both stand in the middle, and both make two connections. So people mix them up. 
 
 One request can go through both. Anna opens our shop from her office. The forward proxy of her company sends the request out, and our reverse proxy receives it.
 
-If you need only the one address, and no rules, a **NAT gateway** is enough. It replaces the address of the server with its own. It doesn't understand HTTP, so it can't check the name of a site.
+If you need only the one address, and no rules, a **NAT gateway** is enough. It replaces the address of the server with its own. It doesn't look at the name of the site, so it can't check it.
 
 ### Remember
 
@@ -1268,11 +1254,11 @@ At night, two servers are enough. In the evening, we need three. Before Christma
 
 ### When it doesn't help
 
-**A sudden rush.** At 20:00, a television show talks about our helmets. Within seconds, there are ten times as many visitors. A new server needs some minutes, and that's too late. So if you know that a rush will come, start the servers **before** it.
+**A sudden rush.** At 20:00, a television show talks about our helmets. Within seconds, there are ten times as many visitors. A new server needs some minutes, so it comes too late. If you know that a rush will come, start the servers **before** it.
 
 **The wrong number.** Remember page B from [chapter 5](#5-diagnosis-is-it-a-scaling-problem): the CPU was 4% busy, and the pages were slow. A rule for the CPU does nothing here. It may even **remove** servers.
 
-**The wrong part.** Suppose the database is full, and the app servers wait for it. More app servers open even more connections to the full database. So autoscaling makes it worse. We'll see this in [chapter 21](#21-bottleneck-when-more-servers-dont-help).
+**The wrong part.** Suppose the database is full, and the app servers wait for it. More app servers open even more connections to the full database. Then autoscaling makes it worse, as we'll see in [chapter 21](#21-bottleneck-when-more-servers-dont-help).
 
 ### Remember
 
@@ -1293,7 +1279,7 @@ If an app server dies, we lose a few requests. If the database dies, we lose the
 
 ### Why this is harder
 
-App servers are stateless, so every copy is as good as the other. The database is the opposite. It **is** the state. A second copy is useful only if it has the same data. And the data changes all the time.
+App servers are stateless, so every copy is as good as the other. The database holds the state. A second copy is useful only if it has the same data, and the data changes all the time.
 
 ### The solution
 
@@ -1316,18 +1302,18 @@ Anna orders a helmet. The primary saves the order. When does it say "done"?
 - **At once.** It sends the change to the standby a moment later. This is **asynchronous** replication. It's fast. But if the primary dies in this moment, Anna has a confirmation, and nobody has her order.
 - **After the standby has it too.** This is **synchronous** replication. A confirmed order isn't lost. But every change is slower, and if the standby doesn't answer, [changes may have to wait](https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION).
 
-Which one is right? Ask the business two questions:
+To choose, ask the business two questions:
 
 - **How much data may we lose?** This is the **RPO**, the recovery point objective. "Nothing" means synchronous.
 - **How long may it take until we work again?** This is the **RTO**, the recovery time objective.
 
-For orders, we choose synchronous. We take two standbys, and one confirmation is enough. So one standby may fail, and we can still sell.
+For orders, we choose synchronous. We take two standbys, and one confirmation is enough. Then one standby may fail, and we can still sell.
 
 ### Two dangers
 
-**Two primaries.** Suppose the network between the two databases breaks. The standby thinks that the primary is dead, and takes over. But the primary is alive. Now both accept orders, and nobody knows which data is right. This is called **split brain**. To prevent it, a **majority** must decide: with three voters, only one side can have two votes. And the old primary must be stopped before the new one starts.
+**Two primaries.** Suppose the network between the two databases breaks. The standby thinks that the primary is dead, and takes over, although the primary still runs. Now both accept orders, and nobody knows which data is right. This is called **split brain**. To prevent it, a **majority** must decide: with three voters, only one side can have two votes. And the old primary must be stopped before the new one starts.
 
-**A standby isn't a backup.** Somebody deletes all orders by mistake. The standby receives this change too, and deletes them as well. So you also need **backups** from earlier days. And you must have tried to restore one.
+**A standby isn't a backup.** Somebody deletes all orders by mistake. The standby receives this change too, and deletes them as well. You also need **backups** from earlier days, and you must have tried to restore one.
 
 ### Is it solved?
 
@@ -1357,17 +1343,17 @@ We grew to five times the traffic. For the app servers, that was easy: we added 
    2,000,000    2,315   10 app servers (8), database (16)   app 58 %, database 72 %
 ```
 
-The app servers are 58% busy, and the database 72%. Nothing is full there. But look at the pictures. Each page comes with about 500 KB of pictures and scripts:
+The app servers are 58% busy, and the database 72%, so these two aren't full. But each page comes with about 500 KB of pictures and scripts:
 
 2,315 pages × 500 KB = about 1.16 GB per second. Lines are measured in bits, and a byte has 8 bits: **9.3 Gbit per second**.
 
-Our internet line can carry 10. So it's **93% full**. It's a scaling problem, but a new kind: no processor can help. The bytes don't fit through the line.
+Our internet line can carry 10, so it's **93% full**. This is a scaling problem that a bigger processor can't solve.
 
 There is a second problem. A customer in Sydney says that the shop is always slow, also at night. Our servers are in Frankfurt. Light in a glass cable needs at least **165 ms** for the way to Sydney and back, about 33,000 km. Every question costs this time.
 
 ### The solution
 
-The pictures are the same for everybody. So we let another company deliver them. A **content delivery network** (CDN) has servers in many cities, and each keeps copies of our files.
+The pictures are the same for everybody, so we let another company deliver them. A **content delivery network** (CDN) has servers in many cities, and each keeps copies of our files.
 
 ```mermaid
 flowchart LR
@@ -1392,7 +1378,7 @@ The second is only half solved. In Sydney, the pictures are fast now. But the pa
 
 ### The new problem: old copies
 
-We change the picture of the helmet. The CDN still has the old one. How long may a copy be kept? We say it in a header with the name [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching):
+We change the picture of the helmet, and the CDN still has the old one. We can say how long a copy may be kept, in a header with the name [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching):
 
 | What | How long? |
 | --- | --- |
@@ -1400,7 +1386,7 @@ We change the picture of the helmet. The CDN still has the old one. How long may
 | Product pages, the same for everybody | Some seconds or minutes |
 | Cart, orders, account | **Never** |
 
-The last row is serious. If a CDN keeps Anna's account page, the next visitor sees Anna's address. On Christmas Day 2015, this [happened to the games shop Steam](https://store.steampowered.com/oldnews/19852).
+The last row protects your customers. If a CDN keeps Anna's account page, the next visitor sees Anna's address. On Christmas Day 2015, this [happened to the games shop Steam](https://store.steampowered.com/oldnews/19852).
 
 ### Remember
 
@@ -1437,7 +1423,7 @@ app servers   pages/s   app servers busy   database busy
          16     3,200               50 %           100 %
 ```
 
-Up to 8 app servers, everything is as expected. Twice the servers, twice the pages. Then it **stops**. With 16 app servers, the shop makes 3,200 pages, the same as with 8.
+Up to 8 app servers, twice the servers make twice the pages. After that, the throughput **stops growing**. With 16 app servers, the shop makes 3,200 pages, the same as with 8.
 
 ### What is full?
 
@@ -1446,20 +1432,20 @@ Read the last two columns from top to bottom.
 - In the first rows, the **app servers** are 100% busy, and the database has time. More app servers help.
 - In the last rows, the app servers are only half busy. The **database** is at 100%.
 
-Why 3,200? We know the formula: the database has 16 cores and needs 5 ms for each page. 16 ÷ 0.005 = **3,200 pages per second**. Not one more, whatever we put in front of it.
+The 3,200 come from our formula. The database has 16 cores and needs 5 ms for each page: 16 ÷ 0.005 = **3,200 pages per second**. More app servers can't change that.
 
-The part that limits the whole system is called the **bottleneck**. In a bottle, the narrow neck decides how fast the water comes out. The size of the bottle doesn't matter.
+The part that limits the whole system is called the **bottleneck**. In a bottle, the narrow neck decides how fast the water comes out.
 
 ### Two signs that you see in real life
 
 1. **You add servers, and the throughput stays the same.**
-2. **The app servers get less busy, but the pages get slower.** That looks strange at first. But the app servers are idle because they **wait** for the database.
+2. **The app servers get less busy, but the pages get slower.** The app servers are idle because they **wait** for the database.
 
-In real life, it can be even worse than in this calculation. Each new app server opens more connections to the database. At some point, the database refuses them: "too many connections". Then more servers bring **more errors**.
+It can be even worse than in this calculation. Each new app server opens more connections to the database. At some point, the database refuses them: "too many connections". Then more servers bring **more errors**.
 
 ### The bottleneck moves
 
-This happens in every growing system. Look at our story:
+In our story, it was a different part each time:
 
 | Visitors a day | What was full | What we did |
 | --- | --- | --- |
@@ -1469,13 +1455,13 @@ This happens in every growing system. Look at our story:
 | 2,000,000 | The internet line | CDN |
 | 2,500,000 | **The database** | The next chapters |
 
-**When you remove one bottleneck, the next one appears.** That isn't a mistake. It's how growth works. So after every change, ask again: what is full **now**?
+**When you remove one bottleneck, the next one appears.** This is normal in every growing system. After every change, ask again: what is full **now**?
 
 ### Remember
 
 - The bottleneck decides the throughput of the whole system.
-- More of the other parts bring nothing, or make it worse.
-- App servers idle and pages slow: look behind them.
+- More of the other parts don't help, and can make it worse.
+- If the app servers are idle and the pages are slow, look at the part behind them.
 
 ### Check your understanding
 
@@ -1487,19 +1473,19 @@ This happens in every growing system. Look at our story:
 > **Machines:** 12 app servers, 1 database with 16 cores.\
 > **What we see:** the database is 90% busy at the peak. The sale is in two months.
 
-App servers are easy to copy. The database isn't, because it holds the state. So we think before we act.
+App servers are easy to copy. The database isn't, because it holds the state. That's why we first ask two questions.
 
 ### First: is it really too much work?
 
-A database can be full for a bad reason. One slow query that runs a thousand times per second can fill all cores. So look at the list of queries that use the most time. Every database can show it. Often, one of them causes half of the work.
+One slow query that runs a thousand times per second can fill all cores. Every large database can show a list of the queries that use the most time, and often a few of them cause most of the work.
 
-Repairing it costs a day, and no new machine. So this always comes first. How to do it, with indexes and query plans, is a topic of its own. Here, we assume that it's done, and that the database is still 90% busy.
+Making such a query faster is much cheaper than a new machine, so this always comes first. How to do it, with indexes and query plans, is a topic of its own. Here, we assume that it's done, and that the database is still 90% busy.
 
 ### Second: what kind of work is it?
 
-There are only two kinds: **reading** and **writing**. We count them. One visitor opens 20 pages, and one of 20 visitors buys something. So there are 400 page views for each order. Our database does almost only reading.
+There are only two kinds: **reading** and **writing**. One visitor opens 20 pages, and one of 20 visitors buys something. That makes 400 page views for each order, so our database does almost only reading.
 
-This question decides everything:
+The two kinds need different solutions:
 
 ```mermaid
 flowchart LR
@@ -1511,7 +1497,7 @@ flowchart LR
   classDef new fill:#1f4e79,color:#ffffff
 ```
 
-*Reading and writing need different solutions.*
+*First the slow queries, then reading or writing.*
 
 ### The four ways
 
@@ -1522,11 +1508,11 @@ flowchart LR
 | **Cache:** don't ask the same question twice | Yes | No | Answers can be old |
 | **Split the data** over several databases | Yes | Yes | Much more complicated |
 
-The order in the table is also a good order to try them. For our sale, a machine with 32 cores would be enough: 32 ÷ 0.005 = 6,400 pages per second. That's a fine decision, and you can do it in one night.
+The order in the table is also a good order to try them. For our sale, a machine with 32 cores would be enough: 32 ÷ 0.005 = 6,400 pages per second. We could do that in one night, and it's a good decision if the sale is all we plan for.
 
 A queue can also help, if the writes come in a short rush. It doesn't help if there are too many all day.
 
-But next year we expect ten million visitors a day. We'll need 58 cores only for this work. So we use the next two months for the other ways.
+But next year we expect ten million visitors a day, and then we'll need 58 cores only for this work. We use the next two months for the other ways.
 
 ### Remember
 
@@ -1546,9 +1532,9 @@ But next year we expect ten million visitors a day. We'll need 58 cores only for
 
 ### The idea
 
-We already have copies of the database: the standbys. They have all the data, and they do nothing. Couldn't a copy answer questions?
+We already have copies of the database: the standbys. They have all the data, and they do nothing. A copy can also answer questions. Then it's called a **read replica**.
 
-Yes. A copy that answers reads is called a **read replica**. We keep the standbys free, because they must be ready for a failure. So we add two new copies:
+We keep the standbys free, because they must be ready for a failure, and add two new copies:
 
 ```mermaid
 flowchart LR
@@ -1567,19 +1553,17 @@ flowchart LR
 
 The database needs 14.5 cores at the peak. Two replicas with 16 cores each now share the reading. Each is about 45% busy. If one fails, the other can do all of it, but it's then 90% busy. Before the sale, we add a third.
 
-And what about writing? Look at the arrows in the picture. Every change goes to the primary, and then to **every** copy. So replicas don't help with writing at all.
+Replicas don't help with writing at all. The arrows in the picture show why: every change goes to the primary, and then to **every** copy.
 
 ### The new problem: Anna's old address
 
 Anna moves to a new flat. She changes her address and clicks "Save". The page loads again, and it shows the **old** address.
 
-What happened?
-
 1. Her change went to the primary. It was saved.
 2. The primary sent the change to the replicas. This takes a moment.
 3. The page loaded again, and read from replica 1. The change wasn't there yet.
 
-This delay is called **replication lag**. It's usually short: PostgreSQL says [typically less than a second](https://www.postgresql.org/docs/current/warm-standby.html). But when there is a lot to do, it can be many seconds.
+This delay is called **replication lag**. It's usually short: PostgreSQL says [typically less than a second](https://www.postgresql.org/docs/current/warm-standby.html). When there is a lot to do, it can be many seconds.
 
 ### Three ways to read
 
@@ -1595,15 +1579,15 @@ check the position            old address 0.0 %   reads on primary  4 %
 
 - **Always the replica:** 3.6% of the reads show the old address.
 - **Primary for 5 seconds:** much better, but not perfect. Sometimes the replica is more than 5 seconds behind.
-- **Check the position:** every change has a number. The app remembers the number of Anna's last change. It asks the replica only if the replica has already received this number. It's never wrong, but it's more work to build.
+- **Check the position:** every change has a number. The app remembers the number of Anna's last change. It asks the replica only if the replica has already received this number. This never shows the old address, but it's more work to build.
 
-Don't worry about the 50%. In this test, every customer has just saved something. In the shop, most customers only look at products, so almost all reads still go to the replicas.
+The 50% look high because in this test, every customer has just saved something. In the shop, most customers only look at products, so almost all reads still go to the replicas.
 
-**Recommendation:** start with the second rule. And read from the primary whenever a wrong answer costs money, such as the stock at checkout.
+**Recommendation:** start with the second rule, and read from the primary whenever a wrong answer costs money, such as the stock at checkout.
 
 ### Remember
 
-- Read replicas help with reading, and not with writing.
+- Read replicas help with reading, but not with writing.
 - They can be a little behind. After a change, read your own data from the primary.
 
 ### Check your understanding
@@ -1618,9 +1602,9 @@ Don't worry about the 50%. In this test, every customer has just saved something
 
 ### The question
 
-With one database, there was one truth. Now there are copies, and copies can differ for a moment. So there is a new question: **after a change, who sees it, and when?** The answer is called **consistency**.
+With one database, everybody saw the same data. Now there are copies, and copies can differ for a moment. The word **consistency** describes this: **after a change, who sees it, and when?**
 
-It isn't only "right" or "wrong". There are several promises, and you choose one for each kind of data.
+A system can make several promises here, and you choose one for each kind of data.
 
 ### The promises
 
@@ -1631,22 +1615,22 @@ It isn't only "right" or "wrong". There are several promises, and you choose one
 | **Monotonic reads** | You never go back in time: after the new state, you don't see the old one again | The status of an order |
 | **Eventual consistency** | Copies can differ for a while. If nothing changes any more, they all become equal | The number of reviews |
 
-How do we get strong consistency with three replicas? The checkout reads and changes the stock on the **primary**, and never on a replica or in the cache. The price: this work can't be shared. So we do it only where a wrong answer costs money.
+How do we get strong consistency with three replicas? The checkout reads and changes the stock on the **primary**, and never on a replica or in the cache. This work can't be shared between copies, so we do it only where a wrong answer costs money.
 
-And how can somebody go back in time? Anna opens her order. The answer comes from replica 1: "shipped". She loads the page again. This answer comes from replica 2, which is further behind: "packed". The usual repair is that one customer always reads from the same replica.
+Here is how somebody can go back in time. Anna opens her order. The answer comes from replica 1: "shipped". She loads the page again. This answer comes from replica 2, which is further behind: "packed". The usual repair is that one customer always reads from the same replica.
 
 People accept that a new review appears one minute later. They don't accept that their own click was ignored. So "read your own writes" is often enough.
 
 ### Why not strong everywhere?
 
-Because it has a price. If a copy must be sure that it has the newest data, it must first ask the others. That takes time.
+It takes time. If a copy must be sure that it has the newest data, it must first ask the others.
 
-And sometimes it can't ask. Suppose the cable between two copies is broken. A customer asks the copy that is cut off. It has two choices:
+Sometimes it can't ask. Suppose the cable between two copies is broken. A customer asks the copy that is cut off. It has two choices:
 
 - **It refuses:** "I can't be sure. Please try again later." The data stays correct, but the customer gets no answer. This is choosing **consistency**.
 - **It answers:** "This is what I know." The customer gets an answer, but it may be old. This is choosing **availability**.
 
-There is no third choice. This is the **CAP theorem**: when the network between the copies is broken (P, for partition), you must choose between consistency (C) and availability (A). While the network works, you can have both.
+This is the **CAP theorem**: when the network between the copies is broken (P, for partition), you must choose between consistency (C) and availability (A). While the network works, you can have both.
 
 ### How to use it in an interview
 
@@ -1674,7 +1658,7 @@ Don't say "my system is eventually consistent". Decide it **for each kind of dat
 
 ### What is full?
 
-The replicas are full. We could add two more. But first, look at what they do all day:
+The replicas are full. Before we add two more, we look at what they do all day:
 
 ```text
 What is the name and price of the helmet?   Helmet, 49 euros
@@ -1682,7 +1666,7 @@ What is the name and price of the helmet?   Helmet, 49 euros
 What is the name and price of the helmet?   Helmet, 49 euros
 ```
 
-The answer changes perhaps once a week. And we ask for it thousands of times in a minute.
+The answer changes perhaps once a week, and we ask for it thousands of times in a minute.
 
 ### The solution
 
@@ -1721,9 +1705,9 @@ products in cache   answered by cache   db cores at peak
           100,000                78 %                 13
 ```
 
-**1% of the products answer 58% of the page views.** With 100,000 products in the cache, the database needs 13 cores and not 58.
+**1% of the products answer 58% of the page views.** With 100,000 products in the cache, the database needs 13 cores instead of 58.
 
-The share of answers that come from the cache is the **hit rate**. How high it gets depends on your customers. So measure it.
+The share of answers that come from the cache is the **hit rate**. How high it gets depends on your customers, so measure it.
 
 ### Is it solved?
 
@@ -1750,7 +1734,7 @@ Ask two questions:
 
 > **Traffic:** 10,000,000 visitors a day.\
 > **Machines:** as before, with products in the cache.\
-> **What we see:** the database is calm. But there are three new kinds of trouble.
+> **What we see:** the database has free time again. But there are three new problems.
 
 ### Problem 1: the old price
 
@@ -1761,9 +1745,9 @@ There are two repairs:
 - **Let it expire.** Every entry gets a time to live (**TTL**), for example 60 seconds. After that, it's removed, and the next customer brings the new price from the database. So the price is wrong for about 60 seconds at most.
 - **Delete it when it changes.** The program that saves the new price also deletes the helmet from the cache. This is almost always fresh. But the program can fail between the two steps.
 
-There is one more trap. We delete the helmet from the cache. The next customer asks a read replica, and it doesn't know the new price yet ([chapter 23](#23-read-replicas-copies-that-answer-reads)). So the **old** price goes back into the cache.
+The old price can also come back. We delete the helmet from the cache. The next customer asks a read replica, and it doesn't know the new price yet ([chapter 23](#23-read-replicas-copies-that-answer-reads)). Then the **old** price is stored in the cache again.
 
-**Recommendation:** do both. Delete it on change, and use a TTL for the cases where that goes wrong. Then an old price disappears after about a minute. And the price that Anna **pays** comes from the primary, and never from the cache.
+**Recommendation:** do both. Delete it on change, and use a TTL for the cases where that goes wrong. Then an old price disappears after about a minute. The price that Anna **pays** always comes from the primary.
 
 ### Problem 2: everybody asks at once
 
@@ -1777,9 +1761,9 @@ This [program](examples/stampede.cs) really runs 500 requests at the same time:
 everybody asks: database queries = 500
 ```
 
-All of them. Each one looks into the cache, finds nothing, and asks the database the same question. This is a **cache stampede**. It hits the most popular products, so it's never small.
+All of them. Each one looks into the cache, finds nothing, and asks the database the same question. This is a **cache stampede**. It hits the most popular products, because only they get so many requests at once.
 
-The repair: only the **first** request asks the database. The others wait for its answer:
+To prevent it, only the **first** request asks the database, and the others wait for its answer:
 
 ```text
 one asks, the others wait: database queries = 1
@@ -1793,7 +1777,7 @@ A similar problem: many entries were stored in the same minute, so they all expi
 
 The cache server stops. Now **all** page views go to the database: 58 cores of work for 48 cores. The database is overloaded, and the whole shop gets slow or fails.
 
-We added the cache only to help the database. But now the shop **needs it to work**. So:
+We added the cache only to help the database, but now the shop **needs it to work**. We do two things:
 
 - The cache server has a second copy. We test that it really takes over.
 - The app servers limit how many queries run at the same time. Then some customers see "please try again", but the database survives.
@@ -1814,7 +1798,7 @@ We added the cache only to help the database. But now the shop **needs it to wor
 > **Machines:** 45 app servers, 1 cache server for products with a copy, 1 primary, 2 standbys, 3 read replicas.\
 > **What we see:** the memory of this cache server is full, and the hit rate falls.
 
-We could buy a bigger cache server. But we want to store more and more, so we use three: A, B and C. Each one keeps about a third of the products.
+We could buy a bigger cache server, but the shop will have more and more products. We use three servers: A, B and C. Each one keeps about a third of the products.
 
 (The sessions stay on their own servers. The database can give us a product again, but not a session.)
 
@@ -1823,18 +1807,16 @@ We could buy a bigger cache server. But we want to store more and more, so we us
 A customer opens the page of the helmet. **Which cache server has it?**
 
 - We could ask all three. Then every page causes three requests, and two of them are useless.
-- We could keep a list: "helmet is on C, lock is on B". But this list has a million lines. All app servers need it, and it must always be correct.
-
-Is there a way to know the server without a list?
+- We could keep a list: "helmet is on C, lock is on B". But this list has a million lines, all app servers need it, and it must always be correct.
 
 ### The solution: calculate it
 
-We need two small steps.
+The app server can calculate the right server from the name of the product, in two steps.
 
-**Step 1: turn the name into a number.** A **hash function** does this. You give it a text, and it gives you a number. Three things are important:
+**Step 1: turn the name into a number.** A **hash function** does this. You give it a text, and it gives you a number:
 
 - The same text always gives the same number.
-- You can't guess the number. It looks random.
+- The number looks random. Similar names get very different numbers.
 - Different texts are spread evenly over all numbers.
 
 In our small example, the numbers go from 0 to 99. The helmet gets 92. Real hash functions use billions of numbers.
@@ -1875,7 +1857,7 @@ No product is lost, because the database still has them all. But think about the
 2. So the app server asks the database.
 3. The same happens for about three quarters of the products, all at the same time.
 
-We added a cache server because we had **too much** work. And now the database suddenly gets most of the requests that the cache had answered before. That can stop the whole shop.
+We added a cache server because we had **too much** work. Now the database suddenly gets most of the requests that the cache had answered before, and that can stop the whole shop.
 
 The same happens in the other direction. If one of the four cache servers fails, we divide by 3 again, and most products move again.
 
@@ -1897,19 +1879,17 @@ The same happens in the other direction. If one of the four cache servers fails,
 
 ### Why did everything move?
 
-Look at the calculation again: `hash % 3`. The **number of servers** is a part of it. When this number changes, the result changes for almost every product.
-
-So we need a rule that doesn't use the number of servers.
+The **number of servers** is a part of the calculation `hash % 3`. When this number changes, the result changes for almost every product. We need a rule that doesn't use the number of servers.
 
 ### The idea: a ring
 
-Imagine a round clock. It doesn't have 12 places. It has 100, from 0 to 99. After 99 comes 0 again. We call it the **ring**.
+Imagine a round clock with 100 places instead of 12, from 0 to 99. After 99 comes 0 again. We call it the **ring**.
 
 1. **Give each server a place on the ring.** We use the hash function with the name of the server. In our run, B gets place 28, C gets 53, and A gets 78.
 2. **Give each product a place on the ring.** We use the same hash function with the name of the product. The helmet gets 92, as before.
 3. **Find the server.** Start at the place of the product, and walk clockwise. **The first server that you meet has the product.**
 
-The left ring shows this. Look at the right one later.
+The left ring shows this. We'll need the right one in a moment.
 
 ![Two rings, with three and with four servers](images/consistent-hashing.svg)
 
@@ -1923,7 +1903,7 @@ Let's follow three products on the left ring:
 | lock | 67 | 68, 69 ... 78 | A |
 | helmet | 92 | 93 ... 99, then 0, 1 ... 28 | B |
 
-The helmet is the interesting one. There is no server between 92 and 99. So it goes on past 0, and meets B at 28. That's why we need a ring and not a straight line: everybody finds a server.
+For the helmet, there is no server between 92 and 99. It goes on past 0, and meets B at 28. That's why we use a ring: on a straight line, the helmet would find no server.
 
 ### A server joins
 
@@ -1946,13 +1926,13 @@ gloves number 99   3 servers: B   4 servers: B
 
 Only the **saddle** moves. It starts at 81. Before, it walked past 99 and met B. Now it meets D at 91.
 
-The helmet starts at 92, just **behind** D, so it doesn't meet D. It still belongs to B. And for all the others, nothing has changed on their way.
+The helmet starts at 92, just **behind** D, so it doesn't meet D. It still belongs to B. For all the others, nothing has changed on their way.
 
-So the rule is: a new server takes only the products between the server before it and its own place. Here, that's from 79 to 91. **All other products stay.** One of eight moved. With the remainder, it was seven of eight.
+A new server takes only the products between the server before it and its own place. Here, that's from 79 to 91. **All other products stay.** One of eight moved. With the remainder, it was seven of eight.
 
 ### A server fails
 
-It's the same in the other direction. If D fails, we take it off the ring. The saddle now walks past 91 and meets B again. Only the products of D get a new server.
+The other direction works the same way. If D fails, we take it off the ring. The saddle now walks past 91 and meets B again. Only the products of D get a new server.
 
 ### One place for each server isn't enough
 
@@ -1968,9 +1948,9 @@ Now we [try it](examples/ringplaces.cs) with 100,000 products. The percentages s
 There are two problems:
 
 - **The shares are unequal.** With three servers, A has 16% and B has 47%. The places are random, so some servers get a long part of the ring and others get a short one.
-- **One neighbour gets everything.** In the last line, B fails. All products of B walk on to the next server, and for all of them that's C. So C jumps from 37% to **68%**. C now has almost twice the work, and it may fail too. Then the next one gets everything.
+- **One neighbour gets everything.** In the last line, B fails. All products of B walk on to the next server, and for all of them that's C. So C jumps from 37% to **68%**. C now has almost twice the work, and it may fail too.
 
-The solution is simple: **give every server many places.** We don't calculate one hash for A. We calculate the hash of "A 1", "A 2", "A 3" and so on. These places are called **virtual nodes**. A is still one machine, but it stands at 200 places on the ring.
+The solution is to **give every server many places.** Instead of one hash for A, we calculate the hash of "A 1", "A 2", "A 3" and so on. These places are called **virtual nodes**. A is still one machine, but it stands at 200 places on the ring.
 
 ```text
 200 place(s) for each server
@@ -1979,7 +1959,7 @@ The solution is simple: **give every server many places.** We don't calculate on
    B is lost:   A  31 %  B   0 %  C  34 %  D  35 %   23 % of the products move
 ```
 
-Now the shares are nearly equal. And look at the last line. B fails, and each of the three others takes a part of its products: A goes from 24% to 31%, C from 26% to 34%, and D from 27% to 35%. Nobody is overloaded. The 200 places of B are spread over the whole ring, so its products walk on to different servers.
+Now the shares are nearly equal. In the last line, B fails, and each of the three others takes a part of its products: A goes from 24% to 31%, C from 26% to 34%, and D from 27% to 35%. This works because the 200 places of B are spread over the whole ring, so its products walk on to different servers.
 
 How many products move when the fourth server joins? [About one quarter](https://en.wikipedia.org/wiki/Consistent_hashing), because that is its share. A machine that is twice as strong can get twice as many places.
 
@@ -2008,10 +1988,10 @@ All app servers build the same list from the names of the servers, so they all f
 
 ### What it doesn't solve
 
-- **One very popular product.** The helmet is on the front page, and half of all requests ask for it. It's still on one server. Consistent hashing spreads the products evenly, and not the requests.
+- **One very popular product.** The helmet is on the front page, and half of all requests ask for it. It's still on one server. Consistent hashing spreads the products evenly, but some products get far more requests than others.
 - **The move itself.** In a cache, a product that moves is only missing for a moment. In a database, the rows must really be copied, while the shop is running.
 
-And our app servers don't need it. They are stateless, so any of them can answer any request.
+Our app servers don't need consistent hashing. They are stateless, so any of them can answer any request.
 
 ### The definition
 
@@ -2033,7 +2013,7 @@ And our app servers don't need it. They are stateless, so any of them can answer
 > **Machines:** as before.\
 > **What we see:** a customer clicks "Buy" and waits 8 seconds. All machines have time.
 
-Nothing is full, and it's slow. So we use our rule: **what does the page wait for?**
+Nothing is full, and it's still slow. So we ask: **what does the page wait for?**
 
 ### The problem
 
@@ -2048,7 +2028,7 @@ tell the warehouse        90 ms
 
 *Invented numbers, for the story.*
 
-The customer waits for the mail server. A bigger machine of ours changes nothing. Now ask: must the customer wait for all this? No. They need to know that the order is **saved**. The mail can come a minute later.
+The customer waits for the mail server, and a bigger machine of ours can't change that. But the customer only needs to know that the order is **saved**. The mail can come a minute later.
 
 ### The solution
 
@@ -2067,11 +2047,11 @@ flowchart LR
 
 ### Is it solved?
 
-Yes. "Buy" now takes about 25 ms. And if the mail server is down for an hour, nobody notices it in the shop. The messages wait, and the mails go out later.
+Yes. "Buy" now takes about 25 ms. If the mail server is down for an hour, nobody notices it in the shop. The messages wait, and the mails go out later.
 
 ### A queue also helps with a rush
 
-This is the second reason to use one. Look at the sale: 100 orders per second for ten minutes, and then 5 per second. The workers can send 40 mails per second. That's not enough for the rush.
+During the sale, we get 100 orders per second for ten minutes, and then 5 per second. The workers can send only 40 mails per second.
 
 **Predict.** What happens to the customers: errors, or late mails?
 
@@ -2086,17 +2066,17 @@ minute 30:      0 mails waiting, a new one is sent after  0.0 minutes
 
 *A [calculation](examples/backlog.cs) of the waiting mails.*
 
-No errors. The mails are late, up to 15 minutes, and after half an hour everything is done. So a queue makes a high peak flat. We need workers for the **average** work, and not for the peak.
+No errors. The mails are late, up to 15 minutes, and after half an hour everything is done. A queue makes a high peak flat, so we need only enough workers for the **average** work.
 
-But be careful: **a queue doesn't make work faster. It makes work wait.** If more messages come than the workers can handle all day, the line grows forever. So watch the age of the oldest message, and add workers when it grows.
+But **a queue only makes work wait. It doesn't make it faster.** If more messages come than the workers can handle all day, the line grows forever. Watch the age of the oldest message, and add workers when it grows.
 
 ### What not to put into a queue
 
-Everything that the customer must know **now**. "Is the helmet still in stock?" isn't work for later. If we say "thank you" first and look at the stock ten minutes later, we may have to cancel the order.
+Don't use a queue for things that the customer must know **now**, such as "Is the helmet still in stock?" If we say "thank you" first and look at the stock ten minutes later, we may have to cancel the order.
 
-### One more thing to know
+### The same message can come twice
 
-A worker can fail just after it has sent the mail, and before it says "done". Then the queue gives the message to another worker, and the customer gets two mails. So the work must be **idempotent**: doing it twice has the same result as doing it once. For example, the worker writes down "mail for order 7 is sent", and looks there first. This, and the order of messages, belongs to the topic of messaging.
+A worker can fail just after it has sent the mail, and before it says "done". Then the queue gives the message to another worker, and the customer gets two mails. To prevent this, the work must be **idempotent**: doing it twice has the same result as doing it once. For example, the worker writes down "mail for order 7 is sent", and looks there first. This, and the order of messages, belongs to the topic of messaging.
 
 <!-- pending cross-reference: delivery guarantees, idempotency and the outbox, Messaging and event-driven architecture -->
 
@@ -2120,7 +2100,7 @@ A worker can fail just after it has sent the mail, and before it says "done". Th
 
 Before, the primary saved 29 orders per second. Now it also saves **11,574 page views per second**.
 
-And the data grows. That's 200 million rows a day. With 200 bytes each, it's 40 GB a day, and almost **15 TB a year**.
+The data grows too. 200 million rows a day with 200 bytes each are 40 GB a day, and almost **15 TB a year**.
 
 ### What helps?
 
@@ -2130,13 +2110,13 @@ We go through the list from [chapter 22](#22-database-full-four-ways-to-help-it)
 - **Read replicas?** No. Every replica must do all the writes too.
 - **A bigger machine?** For some months.
 - **A database of its own for the page views, and a queue in front?** This comes first. It protects the orders, and a worker can save 1,000 page views together. But the data still grows by 15 TB a year, and in our story one database isn't enough.
-- **Split the data?** Yes. Now we really need it.
+- **Split the data?** Yes, now we need it.
 
-(First, ask the simple question: do we need every page view, and for how long? Deleting old data is the cheapest way of all.)
+(Also ask if we need every page view, and for how long. Deleting old data is the cheapest way.)
 
 ### The idea
 
-We take four databases, and each keeps **a part of the rows**. So each gets only a quarter of the writes. This is called **sharding**. Each of these databases is a **shard**.
+We take four databases, and each keeps **a part of the rows** and gets about a quarter of the writes. This is called **sharding**, and each of these databases is a **shard**.
 
 ```mermaid
 flowchart LR
@@ -2151,11 +2131,11 @@ flowchart LR
 
 *Every row is on exactly one shard.*
 
-Don't mix it up with replication. With replicas, every database has **all** rows. With shards, every database has **different** rows.
+This is different from replication. With replicas, every database has **all** rows. With shards, every database has **different** rows.
 
 ### Who gets which row?
 
-We choose one column that decides it. This is the **shard key**. It's the most important decision in this chapter.
+We choose one column that decides it, the **shard key**. A bad choice is hard to change later, because all rows would have to move.
 
 **Predict.** We save one day of page views on four shards. Three ideas for the key: the month, the country or the customer. Which one shares the work evenly?
 
@@ -2167,27 +2147,27 @@ by customer:                       21 %  21 %  36 %  21 %
 
 *The share of the writes for each shard, from a [simulation](examples/sharding.cs).*
 
-- **By month:** all page views of today have the same month. So one shard gets everything, and three do nothing.
-- **By country:** most of our customers live in Germany. So one shard gets 66%.
-- **By customer:** almost even. But why does the third shard get 36%?
+- **By month:** all page views of today have the same month, so one shard gets everything, and three do nothing.
+- **By country:** most of our customers live in Germany, so one shard gets 66%.
+- **By customer:** almost even, but the third shard gets 36%.
 
-We looked. One "customer" is a program that opens our pages all day, to compare prices. It makes 15% of all page views, and they all go to one shard. Without it, the shares are perfect:
+The reason for the 36% is one "customer". It's a program that opens our pages all day, to compare prices. It makes 15% of all page views, and they all go to one shard. Without it, the shares are even:
 
 ```text
 by customer, without the program:  25 %  25 %  25 %  25 %
 ```
 
-One value of the key that gets far too much traffic is a **hot key**. No hash function can split it, because it's one key. It needs its own solution. We'll limit this program in [chapter 32](#32-rate-limiting-stop-unwanted-traffic).
+One value of the key that gets far too much traffic is a **hot key**. No hash function can split it, because it's one key. We'll limit this program in [chapter 32](#32-rate-limiting-stop-unwanted-traffic).
 
 ### What is a good key?
 
 1. It has **many different values.** There are millions of customers, but only a few countries.
 2. It **spreads the work** evenly.
-3. We **know it in almost every question.** "What did Anna look at?" has the customer in it. So we ask only one shard.
+3. We **know it in almost every question.** "What did Anna look at?" has the customer in it, so we ask only one shard.
 
 ### What it costs
 
-Sharding is the most expensive step in this guide:
+Sharding makes many simple things difficult:
 
 - **Questions without the key go to all shards.** "Which ten products were opened most today?" must ask all four and put the answers together.
 - **No simple transaction over two shards.** If two rows on two shards must change together, the database can't do it for us.
@@ -2211,7 +2191,7 @@ Sharding is the most expensive step in this guide:
 > **Traffic:** as before.\
 > **What we see:** we need a new database for the page views. Which kind?
 
-Don't choose by a feeling, such as "NoSQL is faster". Look at your data:
+"NoSQL is faster" isn't a good reason. Look at your data, and at the questions that you ask:
 
 | | Orders | Page views |
 | --- | --- | --- |
@@ -2224,7 +2204,7 @@ Don't choose by a feeling, such as "NoSQL is faster". Look at your data:
 
 **SQL databases** (also called relational), such as PostgreSQL and SQL Server, keep data in tables with relations between them. They are good at new questions, and at changing several rows together. But most don't spread one table over many machines by themselves.
 
-**NoSQL databases** is a name for several other kinds. Many of them find data by a key, and spread it over many machines by themselves. They do the sharding for you. The price: a question without the key is slow or not possible, and you usually can't join tables. So you must know your questions before you start.
+**NoSQL databases** is a name for several other kinds. Many of them find data by a key, and spread it over many machines by themselves. They do the sharding for you. In return, a question without the key is slow or not possible, and you usually can't join tables. You must know your questions before you start.
 
 | Kind of NoSQL | Good for | Example |
 | --- | --- | --- |
@@ -2248,7 +2228,7 @@ Don't choose by a feeling, such as "NoSQL is faster". Look at your data:
 > **Machines:** every part can grow now.\
 > **What we see:** one program makes 15% of all page views, and it never buys anything.
 
-So far, we answered more traffic with more machines. But first ask: **do we want this traffic?** It can be a program that compares prices. It can be a mistake in our own mobile app that asks again and again. It can be an attacker who tries passwords.
+So far, we answered more traffic with more machines. But **do we want this traffic?** It can come from a program that compares prices, from a mistake in our own mobile app that asks again and again, or from an attacker who tries passwords.
 
 ### The solution
 
@@ -2264,7 +2244,7 @@ The simple way: count the requests of a client, and start again at zero every se
 fixed window: at 0.9 s 10 pass, at 1.1 s 10 pass, at 1.2 s 0 pass
 ```
 
-20 requests in 0.2 seconds! At 1.0, a new second began, and the counter was zero again.
+That's 20 requests in 0.2 seconds. At 1.0, a new second began, and the counter was zero again.
 
 A better way is the **token bucket**. Imagine a bucket for each client:
 
@@ -2277,7 +2257,7 @@ A better way is the **token bucket**. Imagine a bucket for each client:
 token bucket: at 0.9 s 10 pass, at 1.1 s 2 pass, at 1.2 s 1 pass
 ```
 
-At 0.9, the bucket is empty. Until 1.1, only two new coins have fallen in. So a short burst is fine, and nobody gets more than 10 per second for long. The [program](examples/ratelimit.cs) needs only a few lines for it.
+At 0.9, the bucket is empty. Until 1.1, only two new coins have fallen in. A short burst is fine, but nobody gets more than 10 per second for long. The [program](examples/ratelimit.cs) needs only a few lines for it.
 
 ### Two questions for an interview
 
@@ -2287,7 +2267,7 @@ At 0.9, the bucket is empty. Until 1.1, only two new coins have fallen in. So a 
 
 ### Is it solved?
 
-The price program now gets 10 pages per second. The hot key on our shard is gone. And we didn't buy a machine.
+The price program now gets 10 pages per second, and the hot key on our shard is gone. We didn't need a new machine.
 
 ### Remember
 
@@ -2304,13 +2284,13 @@ The price program now gets 10 pages per second. The hot key on our shard is gone
 > **Traffic:** 10,000,000 visitors a day.\
 > **What we see:** the machines are fine. But forty developers work on one program, and they wait for each other.
 
-This time, it's the **team** that has grown.
+Every change goes into the same program. If the search team wants to publish, it must wait for the payment team.
 
-### The problem
+### Two parts become services
 
-Every change goes into the same program. If the search team wants to publish, it must wait for the payment team. So we take two parts out and make them programs of their own, which are called **services**: the search, and "recently viewed". Each has its own team and its own data.
+We take two parts out and make them programs of their own, which are called **services**: the search, and "recently viewed". Each has its own team and its own data.
 
-Now the mobile app must know three addresses. And each service must do the same work again: check the login, limit the requests, write the logs.
+Now the mobile app must know three addresses, and each service must do the same work again: check the login, limit the requests, write the logs.
 
 ### The solution
 
@@ -2328,7 +2308,7 @@ flowchart LR
 
 *One address outside. The gateway sends each request to the right service.*
 
-It's a reverse proxy again. So compare the three:
+It's a reverse proxy again. The three differ in the question that they answer:
 
 | | Its question |
 | --- | --- |
@@ -2338,11 +2318,11 @@ It's a reverse proxy again. So compare the three:
 
 ### Keep it thin
 
-The gateway checks **who** you are. If order 7 is **yours**, only the shop can know. When prices and discounts move into the gateway, every team must wait for the team of the gateway. Then we have our old problem again.
+The gateway checks **who** you are. If order 7 is **yours**, only the shop can know. Leave rules about prices and discounts in the shop too. If they move into the gateway, every team must wait for the team of the gateway, and we have our old problem again.
 
 ### Don't split too early
 
-Services solve a problem of people, and not of load. We have seen that one program can run on 45 servers without a problem. And every split costs something: calls over the network, more parts in a row, and no simple transaction over two services. Orders, stock and payments change together, so they stay in one program.
+Services help teams to work without waiting for each other. They don't help with load: our one program runs on 45 servers without a problem. Every split also costs something: calls over the network, more parts in a row, and no simple transaction over two services. Orders, stock and payments change together, so they stay in one program.
 
 <!-- pending cross-reference: borders of services, Microservices -->
 
@@ -2368,7 +2348,7 @@ In [chapter 10](#10-availability-when-one-machine-dies), we asked: what do the c
 
 Cloud companies have several data centres near each other, with their own power and network. They are called **availability zones**. We put our app servers and the standby into different zones. If one building burns, the standby takes over.
 
-But count again. With three zones, a third of the app servers is gone too. 45 servers become 30, and those are 96% busy. So we need 63 servers in three zones. Then 42 remain, and they are 69% busy.
+But with three zones, a third of the app servers is gone too. 45 servers become 30, and those are 96% busy. We need 63 servers in three zones. Then 42 remain, and they are 69% busy.
 
 ### Step 2: a second region
 
@@ -2384,13 +2364,13 @@ A **region** is a group of zones in one area, such as Frankfurt. It's very rare 
 
 ### Why not always the best one?
 
-The servers aren't the problem. The **data** is.
+The difficult part is the **data**.
 
-If Sydney must confirm every order from Frankfurt, each order waits at least 165 ms. So between regions, replication is usually asynchronous. Then the last seconds can be lost when a region fails.
+If Sydney must confirm every order from Frankfurt, each order waits at least 165 ms. That's why replication between regions is usually asynchronous. Then the last seconds can be lost when a region fails.
 
 With active and active, there is one more problem. A customer in Sydney and one in Frankfurt buy the last helmet at the same moment. Either one region decides for each helmet, or we must cancel one of the two orders.
 
-**Recommendation:** several zones from the start, and backups in a second region. More only if the business can say what an hour without the shop costs. And practise the failover. A plan that nobody has tried doesn't work.
+**Recommendation:** several zones from the start, and backups in a second region. More only if the business can say what an hour without the shop costs. Practise the failover, because a plan that nobody has tried often fails.
 
 ### Remember
 
@@ -2421,7 +2401,7 @@ flowchart LR
 
 *Everything is spread over three zones, and a second region keeps the backups. The forward proxy and the session servers aren't drawn.*
 
-If you had seen this picture on the first page, it would have been a list of boxes. Now you know the reason for each one:
+You now know the reason for each box:
 
 | What we saw | What was full | What we changed | New problem |
 | --- | --- | --- | --- |
@@ -2444,11 +2424,11 @@ If you had seen this picture on the first page, it would have been a list of box
 | Forty developers wait for each other | Nothing | Services, API gateway ([33](#33-api-gateway-one-entrance-many-services)) | Calls over the network |
 | A building can burn | Nothing | Three zones ([34](#34-several-regions-lose-a-whole-location)) | More spare servers |
 
-Count the rows with "Nothing" in the second column. **More than half of the changes had nothing to do with full machines.** They were about failures, waiting, unwanted traffic and teams. That's why the first question is always "What is full?", and not "How many servers do we add?"
+In 11 of the 18 rows, nothing was full. **More than half of the changes had nothing to do with full machines.** They were about failures, waiting, unwanted traffic and teams. So ask "What is full?" before you ask "How many servers do we add?"
 
 ### Keep looking at the numbers
 
-For every part, watch four numbers: how many requests, how long they take (p99), how many fail, and how full it is. Without them, you can't use anything from this guide.
+For every part, watch four numbers: how many requests, how long they take (p99), how many fail, and how full it is. Without them, you can't say what is full.
 
 ### Check your understanding
 
@@ -2456,7 +2436,7 @@ For every part, watch four numbers: how many requests, how long they take (p99),
 
 ## 36. Practice: scaling problem or not?
 
-Here are eight cases. For each one, first read what we see. Stop, and decide: **is something full? Does scaling help? What would you check next?** Then read on.
+For each of these eight cases, first read what we see. Then stop and decide: **is something full? Does scaling help? What would you check next?** Then read on.
 
 ### Case 1: slow every evening
 
@@ -2548,7 +2528,7 @@ Now use the formula. We have 100 connections, and an order holds one while it wa
 
 **What you see.** The load balancer says that no server is healthy. All app servers are running, and their CPUs are idle.
 
-**Scaling problem?** No. Nothing is full there. And it's strange that all fail in the same second.
+**Scaling problem?** No. Nothing is full there, and it's strange that all fail in the same second.
 
 **What you check.** What does the health check test? It asks the database too, and the database is slow. So all servers fail at the same time ([chapter 15](#15-health-checks-avoid-dead-servers)).
 
@@ -2602,7 +2582,7 @@ products (id, name, price)              stock (product, amount)
 orders   (id, customer, status, time)   order_items (order, product, amount, price)
 ```
 
-Don't draw everything at once. If you draw all boxes in the first minute, the interviewer learns that you know the boxes. If you start small and let it grow, they learn that you know **why**.
+Don't draw all boxes in the first minute. If you start small and let the design grow, the interviewer sees that you know **why** each box is there.
 
 ### Say a decision in four parts
 
@@ -2628,7 +2608,7 @@ The parts are the same. Only the part that is full first changes. So ask: is it 
 2. **Views:** 1,000 per second, and 5,000 at the peak.
 3. **Line:** 5,000 × 200 KB = 1 GB per second. That's 8 Gbit per second.
 
-So the internet line is full first, and not the CPU. The photos go to a storage for files and a CDN. The database keeps only one small row for each photo. Making small versions of a photo is slow, so a worker does it later, from a queue.
+The internet line is full first, long before the CPU. The photos go to a storage for files and a CDN. The database keeps only one small row for each photo. Making small versions of a photo is slow, so a worker does it later, from a queue.
 
 ### Check your understanding
 
@@ -2702,7 +2682,7 @@ The question: **"Our shop is slow. What do you do?"**
 **2. What does a load balancer do when a server dies?** *They want the health check, and the time until it notices.*
 
 - It checks each server every few seconds, and stops sending after some failures. Until then, some requests fail.
-- Follow-up: what should the check test? Only the server itself, and not the database that all share.
+- Follow-up: what should the check test? Only the server itself, because all servers share the database.
 - Follow-up: how many servers do you need? The peak at 70% busy, plus one.
 - See [chapter 15](#15-health-checks-avoid-dead-servers).
 
@@ -2712,16 +2692,16 @@ The question: **"Our shop is slow. What do you do?"**
 - Follow-up: what is lost? With synchronous replication, nothing that was confirmed. With asynchronous, the last moments.
 - See [chapter 19](#19-database-standby-a-second-copy).
 
-**4. How do you keep a cache correct?** *They want honesty: you can't, completely.*
+**4. How do you keep a cache correct?** *They want to hear that it's never completely correct.*
 
 - Delete on change, plus a TTL. Never charge a price from the cache.
 - Follow-up: you deleted the entry, and the old price is back. Why? A replica that was behind filled the cache again. The TTL limits how long it stays.
 - Follow-up: a popular entry expires. What happens? A stampede. Let one ask, and the others wait.
 - See [chapter 26](#26-cache-problems-old-data-and-a-rush).
 
-**5. What is eventual consistency, and when is it fine?** *They want examples, and not only the definition.*
+**5. What is eventual consistency, and when is it fine?** *They want examples too.*
 
-- Copies can differ for a while, and become equal when changes stop. Fine for reviews and product pages, and not for the last item in stock.
+- Copies can differ for a while, and become equal when changes stop. Fine for reviews and product pages, but not for the last item in stock.
 - Follow-up: what does CAP say? When the network between copies is broken, refuse, or risk an old answer.
 - See [chapter 24](#24-consistency-who-sees-a-change-and-when).
 
@@ -2817,7 +2797,7 @@ Each answer first gives the result, and then the reason.
 
 ### Answers to chapters 21 to 28
 
-20. **Four,** if you look only at the load: 4 × 500 = 2,000, and the database stops at 1,800. With a spare one, five. More bring nothing.
+20. **Four,** if you look only at the load: 4 × 500 = 2,000, and the database stops at 1,800. With a spare one, five. More don't help.
 21. **No.** Both help with reading, and this is writing: 100,000 values per second. Combine many values into one write, use a bigger machine, or split the data.
 22. **It won't help.** Every write goes to the primary and to every replica. For writing, you need fewer or combined writes, a bigger primary, or shards.
 23. **The balance: strong,** or money is paid out twice. **Likes: eventual.** **The draft: read your own writes,** because only you look at it.
@@ -2933,7 +2913,7 @@ A cheap server gets slow because the CPU is full: a **bigger server**. Then the 
 - The entrance: MDN, [proxy servers and tunneling](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling); nginx, [proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [upstream module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html); AWS, [health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html); YARP, [health checks](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/dests-health-checks)
 - Data: PostgreSQL, [standby servers](https://www.postgresql.org/docs/current/warm-standby.html); Werner Vogels, [Eventually Consistent](https://www.allthingsdistributed.com/2008/12/eventually_consistent.html); Eric Brewer, [CAP twelve years later](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/); [consistent hashing](https://en.wikipedia.org/wiki/Consistent_hashing); [Cassandra's ring](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html); [Redis Cluster](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/); [HybridCache](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/hybrid); [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching); [Steam's caching incident](https://store.steampowered.com/oldnews/19852); Azure, [sharding pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding)
 
-**How the examples were run.** Each program is one C# file in the folder `examples`, run with `dotnet run file.cs` on the .NET 10 SDK on Windows. The capacity test, the two slow pages, the restart, the proxies, both load balancers and the health checks used real web servers on one computer with 4 cores, with [YARP](https://github.com/dotnet/yarp) 2.3.0 as the load balancer. In the test of the two slow pages, the slow query is a waiting time, and not a real database. The others are calculations and simulations with fixed random numbers. Your measured times will differ.
+**How the examples were run.** Each program is one C# file in the folder `examples`, run with `dotnet run file.cs` on the .NET 10 SDK on Windows. The capacity test, the two slow pages, the restart, the proxies, both load balancers and the health checks used real web servers on one computer with 4 cores, with [YARP](https://github.com/dotnet/yarp) 2.3.0 as the load balancer. In the test of the two slow pages, a waiting time plays the slow query. The others are calculations and simulations with fixed random numbers. Your measured times will differ.
 
 **What wasn't run.** No cloud, no real database replication, no Redis, CDN or message queue. The replica, the shards and the waiting mails are models. They show the effect, and leave out much of what happens in real systems.
 
