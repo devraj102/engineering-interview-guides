@@ -41,6 +41,14 @@ Each guide teaches a single topic completely, from the first idea to architectur
 | --- | --- | --- | --- | --- | --- |
 | Angular fundamentals | Small lessons for Angular 22: components, templates, lists, when the page changes, lifecycle, services and injectors, routes, guards, lazy loading, HTTP, late answers, interceptors, forms, tests, older code, five production problems, design decisions, interview preparation | [Guide](topics/angular/angular-fundamentals.md) | [Questions](topics/angular/angular-fundamentals.md#21-preparing-for-the-interview) | [Brush up](topics/angular/angular-fundamentals.md#23-brush-up) | [PDF, 59 pages](pdf/Angular-Fundamentals.pdf) |
 
+### Interview books
+
+A guide teaches a topic. An interview book prepares you for the questions about it. It is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
+
+| Topic | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Async and await in ASP.NET Core | 44 questions with 117 follow-ups: blocking and starvation, deadlocks, tasks and threads, exceptions, cancellation, race conditions, background work, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/async-await-interview.md) | [PDF](pdf/Async-Await-Interview-Book.pdf) |
+
 More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) shows everything that is finished and planned, and what comes next.
 
 ## What is in each guide
@@ -77,7 +85,8 @@ topics/<area>/   Markdown guides, such as topics/dotnet or topics/aws: edit thes
 pdf/             Printable books, built from the guides
 build/           Build script and page styles
 books.json       List of guides, series title and author
-skills/          Writing instructions for Claude
+skills/          Writing instructions for Claude: one skill for guides, one for interview books
+.claude/skills/  Short files that lead Claude Code to these skills
 .claude/agents/  Two reviewers that Claude Code can start
 CURRICULUM.md    Which guide teaches what, and what is planned
 CONTRIBUTING.md  How to suggest or send a change
@@ -120,7 +129,17 @@ The guides all follow the same teaching pattern, which is written down in [`skil
 Create the RAG guide.
 ```
 
-You can also read the file as a style guide and write a topic yourself. Check every fact and run every example before you publish.
+### Make an interview book with Claude
+
+For an interview book, open this repository in Claude Code, for example in VS Code, and ask:
+
+```text
+Make me interview ready for SQL indexes.
+```
+
+Claude then follows [`skills/interview-ready/SKILL.md`](skills/interview-ready/SKILL.md): it collects interview questions from many websites, finds the concepts behind them, and explains them with their follow-up questions. To choose a skill yourself, type `/interview-ready` or `/topic-guide-writer`, and then the topic.
+
+You can also read both files as style guides and write a topic yourself. Check every fact and run every example before you publish.
 
 ### Review a guide before merging
 
@@ -137,4 +156,4 @@ For a pull request, name its number instead of the branch. One agent checks the 
 
 Facts were checked against official documentation, which each guide lists under Sources. Versions change, so test important details on the version you use.
 
-The guides were drafted with help from Claude, an AI assistant. Interview priorities and spoken answers are suggestions, not quotes from real interviews. If you find a mistake, please open an issue.
+The guides were drafted with help from Claude, an AI assistant. Interview priorities and spoken answers are suggestions, not quotes from real interviews. The questions in the interview books were collected from public websites, which each book names. If you find a mistake, please open an issue.

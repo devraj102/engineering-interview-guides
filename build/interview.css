@@ -1,0 +1,9 @@
+/* Added after book.css for an interview book: "layout": "interview" in books.json */
+@page { margin: 17mm 18mm 15mm; }
+.compact { font-size: 10.4pt; line-height: 1.38; }
+.compact h2 { margin-bottom: 3.5mm; padding-bottom: 2mm; }
+.compact h3 { margin: 5.5mm 0 2mm; }
+.compact p { margin-bottom: 2.4mm; }
+.compact .toc.two { font-size: 8.2pt; line-height: 1.32; }
+.compact th, .compact td { padding: 1.3mm 2.5mm; }
+.compact figure svg { max-height: 78mm; }

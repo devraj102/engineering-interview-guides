@@ -23,4 +23,4 @@ Only the owner can merge. Every change is read first, and it may be changed or d
 - **Your own words.** Don't copy text from books, courses or websites.
 - **Nothing private.** No code, names or data from an employer or a customer.
 
-The full writing method is in [`skills/topic-guide-writer/SKILL.md`](skills/topic-guide-writer/SKILL.md).
+The full writing method is in [`skills/topic-guide-writer/SKILL.md`](skills/topic-guide-writer/SKILL.md), and for interview books in [`skills/interview-ready/SKILL.md`](skills/interview-ready/SKILL.md).

@@ -6,7 +6,9 @@
   "description": "Interview guides in Markdown, printed as A4 books",
   "scripts": {
     "build": "node build/build.mjs",
-    "preview": "node build/preview.mjs"
+    "preview": "node build/preview.mjs",
+    "interview": "node build/interview.mjs",
+    "interview:check": "node build/interview-check.mjs"
   },
   "engines": {
     "node": ">=22"

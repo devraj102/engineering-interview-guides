@@ -2,6 +2,17 @@
 
 A public repository of learning guides for software engineers. Each guide is one Markdown file with a matching A4 book in PDF. A reader who is new to a topic starts on page one, and an experienced engineer uses the same guide to prepare for a senior, staff, principal or architect interview.
 
+## Two kinds of documents
+
+| The owner asks | Skill | Result |
+| --- | --- | --- |
+| "Create a document, notes or a guide on X", or wants to learn X | `skills/topic-guide-writer/SKILL.md` | A learning guide |
+| "Make me interview ready for X", or wants an interview PDF | `skills/interview-ready/SKILL.md` | An interview book |
+
+Both skills stay separate. For an interview book, `skills/interview-ready/SKILL.md` describes the whole workflow, and the approved model is `topics/dotnet/async-await-interview.md`. The rules under "Rules that always hold" count for both. Every interview book passes all four reviews in section 5 of its skill before it is delivered, even if nobody asks for them. The short files in `.claude/skills/` only lead Claude Code to the skills.
+
+The rest of this file is about learning guides.
+
 ## Read these first
 
 Before writing or changing any guide:
@@ -54,7 +65,7 @@ Keep experiment code in `private/experiments/<topic>/`, with the output in a `re
 
 ## Steps for a new topic
 
-Follow the skill from section 1 to section 11, in that order. It's the only place where the workflow is described, so change it there and not here.
+Follow `topic-guide-writer` from section 1 to section 11, in that order. It's the only place where the workflow is described, so change it there and not here.
 
 The order that matters most: experiments, Markdown, technical review, humanisation and readability review, final technical verification, and only then the PDF.
 

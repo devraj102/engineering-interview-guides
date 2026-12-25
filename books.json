@@ -17,6 +17,8 @@
     { "file": "topics/system-design/system-design.md", "pdf": "pdf/System-Design.pdf", "contents": [],
       "online": ["Case", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "The way of thinking", "The story in", "Numbers", "Each part", "Definitions", "Easy to mix up", "What happens if"], "compact": true },
     { "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"],
-      "online": ["What separates", "Explain it aloud", "Questions, with", "Scenarios", "Defaults and limits", "Easy to get wrong", "Quick scenarios"], "compact": true }
+      "online": ["What separates", "Explain it aloud", "Questions, with", "Scenarios", "Defaults and limits", "Easy to get wrong", "Quick scenarios"], "compact": true },
+    { "file": "topics/dotnet/async-await-interview.md", "pdf": "pdf/Async-Await-Interview-Book.pdf",
+      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" }
   ]
 }

@@ -148,7 +148,8 @@ function toHtml(book, source, pages) {
   parts.splice(at, 0, contents);
 
   const css = fontCss() + fs.readFileSync(path.join(here, 'book.css'), 'utf8')
-    .replace('var(--running-title)', JSON.stringify(title));
+    .replace('var(--running-title)', JSON.stringify(title))
+    + (book.layout ? fs.readFileSync(path.join(here, `${book.layout}.css`), 'utf8') : '');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escape(title)}: ${escape(subtitle)}</title>
 <meta name="author" content="${escape(config.author)}">
 <base href="${pathToFileURL(path.join(root, path.dirname(book.file))).href}/"><style>${css}</style></head><body class="${book.compact ? 'compact' : ''}">
