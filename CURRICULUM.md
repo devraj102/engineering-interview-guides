@@ -54,7 +54,7 @@ Inside each subject, the guides are in learning order.
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| [System design: from one server to millions of visitors](topics/system-design/system-design.md) | One growing shop: estimates, latency, availability, scaling up and out, load balancing, health checks, replication, consistency, caching, CDN, queues, idempotency, sharding, rate limits, gateways, regions, leading a design conversation | All other System Design guides go deeper from here | High | ✅ |
+| [System design: from one server to millions of visitors](topics/system-design/system-design.md) | One growing shop: capacity, traffic, latency, telling a scaling problem from another one, scaling up and out, proxies, load balancing, health checks, failover, CDN, replication, consistency, caching, consistent hashing, queues, sharding, SQL or NoSQL, rate limits, gateways, regions, the 45 minutes of a design interview | All other System Design guides go deeper from here | High | ✅ |
 | APIs and real-time communication | REST, gRPC, GraphQL, polling, WebSockets, server-sent events, webhooks | Messaging | Medium | ⬜ |
 
 **Then several services together:**

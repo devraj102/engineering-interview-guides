@@ -84,7 +84,7 @@ Page counts from December 2026:
 | `topics/dotnet/csharp-language-features.md` | 99 | Small lessons, waiting for the owner's review |
 | `topics/angular/angular-fundamentals.md` | 59 | Small lessons, waiting for the owner's review |
 | `topics/typescript/typescript-fundamentals.md` | 59 | Small lessons, waiting for the owner's review |
-| `topics/system-design/system-design.md` | 56 | One growing story, waiting for the owner's review |
+| `topics/system-design/system-design.md` | 92 | One growing story, waiting for the owner's review |
 
 `CURRICULUM.md` shows what is finished and what is planned. Follow its list "Next to write", one topic at a time. When a guide starts or is finished, update its status there, and take it off that list. In the README, link its interview chapter and its Brush up too.
 

@@ -87,6 +87,10 @@ The order matters. Prose written before the experiments tends to describe what s
 
 **Research.** Prefer sources in this order: official documentation, standards and specifications, official source code, your own reproducible experiments, then reputable articles as a supplement. Use the source code when internals matter. Check the current version, limits, defaults and prices, because many articles repeat old ones. Note what each page supports, so that you can link it beside the claim. Look for behaviour that changed recently.
 
+**Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and a list of interview topics. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** The owner had to say this in December 2026, when the system design guide covered their own examples and little else.
+
+Then look at `CURRICULUM.md`. If a missing concept has its own guide there, finished or planned, give it two or three lines at most. A comparison with other sources finds what is missing in this topic. It isn't a reason to bring in the neighbouring topics.
+
 **Run.** Build small programs for every experiment and every example whose result you print. Save the real output, and insert code and output into the document with a script, so nothing is retyped. Watch for surprises. In the dependency injection guide, the best teaching moments came from results nobody expected.
 
 Check what is installed, and prefer the real tool with its normal packages. Ask before you install software on the user's computer. When something can't be run that way, use the closest honest substitute and name it in Sources:
@@ -120,6 +124,18 @@ The reader should understand how the technology works, and not only find correct
 ### The voice
 
 Write like an experienced engineer who explains something to a colleague: natural, clear and confident. Be simple without being childish, and engaging without drama. If a paragraph could stand in an API reference, a textbook or generated documentation, write it again.
+
+### Plain language
+
+Many readers use English as a second language. A sentence must be clear the first time. The owner couldn't follow a guide whose sentences were short, but clever. Test every paragraph:
+
+- **Say it literally.** Write "the balancer still sends requests to the stopped server", and not "the balancer is loyal to a dead server". No idioms, wordplay or jokes.
+- **One new term in a paragraph.** Explain it at once, in everyday words. Never use a term that is explained later.
+- **Don't leave out steps.** If the reader must think "why?" or "how?" between two sentences, a sentence is missing. Being short isn't the same as being clear.
+- **Follow one example with real values** through every step: the helmet has the number 92, it walks past 99, and it meets server B at 28.
+- **A hard concept gets a chapter of its own,** with a picture, and not a paragraph inside another chapter.
+
+**The test for depth:** could the reader now draw the concept, explain it aloud, and answer "why not the simpler way?" from this text alone?
 
 ### The problem comes before the solution
 

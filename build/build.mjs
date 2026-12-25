@@ -104,6 +104,8 @@ function toHtml(book, source, pages) {
   const render = markdown => md.render(markdown).replace(/<a href="[^":]+\.(?:md|cs)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, '<em>$1</em>');
 
   let html = render(text)
+    // The box with the facts at the start of a chapter
+    .replace(/<blockquote>\s*<p><strong>Traffic:/g, '<blockquote class="facts"><p><strong>Traffic:')
     // Draw SVG files directly in the page so they use the book's fonts and stay sharp
     .replace(/<img src="([^"]+\.svg)"[^>]*>/g, (all, src) => {
       const file = path.join(root, path.dirname(book.file), src);
