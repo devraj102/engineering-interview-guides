@@ -139,7 +139,7 @@ Many readers use English as a second language. A sentence must be clear the firs
 
 ### Remove what sounds machine-written
 
-Short, simple sentences can still sound like a machine when they all have the same shape. After the reviews and before the PDF, read the whole text once more, aloud if possible, and look only for these habits. The list is adapted from [humanizer](https://github.com/blader/humanizer), which has more examples:
+Short, simple sentences can still sound like a machine when they all have the same shape. Section 9 has a step of its own for this, after the technical review. Read the whole text, aloud if possible, and look for these habits. The list is adapted from [humanizer](https://github.com/blader/humanizer), which has more examples:
 
 | Habit | What to do |
 | --- | --- |
@@ -506,7 +506,15 @@ Add a row to the README under the heading for its area, and create that heading 
 
 ## 9. Review the text before the PDF
 
-Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again.
+Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again. The steps always come in this order, and none is left out for a new guide:
+
+1. **Technical authoring:** the complete Markdown guide (sections 3 to 8).
+2. **Technical review:** your own readings and the two independent reviewers check facts, code, examples and explanations.
+3. **Humanisation and readability review:** natural language, simpler explanations, less repetition.
+4. **Final technical verification:** no technical meaning or fact has changed in step 3.
+5. **PDF generation and inspection** (section 10).
+
+### Your own readings
 
 Filling every heading doesn't make a guide complete. Read the guide from four perspectives before you call it finished.
 
@@ -534,11 +542,32 @@ Use them for a new guide and for a change in what a guide teaches. A typing mist
 5. **The author decides.** While you're writing the guide, that's you: fix the confirmed correctness issues, use the recommendations that help the reader, and say which ones you left out and why. If you were only asked for a review, report and change nothing.
 6. **Look at the final change once more.** Ask a reviewer again only about corrections that changed what the guide teaches. One full review and one short second look are normally enough.
 
-**The text is ready for the PDF when no confirmed correctness issue is left.** It doesn't mean that the reviewers have nothing more to suggest, because they nearly always do.
+**The technical review is finished when no confirmed correctness issue is left.** It doesn't mean that the reviewers have nothing more to suggest, because they nearly always do.
 
 Only a confirmed correctness issue is a reason to wait with a merge. Style and taste never are. Don't merge, and don't post findings on a pull request unless the user asks. Findings from `private/` must never get there.
 
 Claude Code finds the agents when a session starts in this repository. If it doesn't know them, start a new session there. If they still aren't available, for example outside this repository, do both reviews yourself with the questions above, and say that no independent review took place.
+
+### Humanisation and readability review
+
+Do this only after the technical review, because its corrections add new sentences that need the same care.
+
+1. Save a copy of the text, so that you can compare it later.
+2. Read the whole guide from start to end, and not only the parts that changed.
+3. Remove the habits from section 4, "Remove what sounds machine-written".
+4. Look for explanations that can be simpler, and for things that are said twice. Follow "Plain language" in section 4.
+
+Don't add new facts here. If you find a technical mistake, correct it separately, and check it like every other correction.
+
+### Final technical verification
+
+A small change of language can change the meaning. "Usually" gets lost, a condition disappears, or two joined sentences suddenly claim a cause. So compare the text with the saved copy:
+
+1. **With a script:** numbers, links, headings, code, printed results, questions and answers. Explain every difference.
+2. **By reading the diff:** does each changed sentence still say the same, with the same condition, limit and degree of certainty? Look twice at "always", "never", "only", "because" and "can".
+3. **With fresh eyes:** give the diff to `technical-document-reviewer`, and ask only for changes of meaning. This is the short second look from the independent review.
+
+Correct what changed by accident. Build the PDF only when nothing is left.
 
 ## 10. Build the PDF
 

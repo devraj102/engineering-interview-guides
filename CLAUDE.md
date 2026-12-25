@@ -56,7 +56,7 @@ Keep experiment code in `private/experiments/<topic>/`, with the output in a `re
 
 Follow the skill from section 1 to section 11, in that order. It's the only place where the workflow is described, so change it there and not here.
 
-The order that matters most: experiments, Markdown, review, and only then the PDF.
+The order that matters most: experiments, Markdown, technical review, humanisation and readability review, final technical verification, and only then the PDF.
 
 ## Lessons from the first two guides
 

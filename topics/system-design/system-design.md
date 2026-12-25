@@ -231,7 +231,7 @@ visitors/day  pages/s  at peak  busy cores: app    db
   10,000,000  2,314.8   11,574            231.5  57.9
 ```
 
-The last two columns say how many cores are busy at the peak. In the last row, ten million visitors need 231 cores for the program and 58 for the database, which is far more than a normal server has. The rest of this guide goes from the first row to the last one.
+The last two columns say how many cores are busy at the peak. In the last row, ten million visitors need 231 cores for the program and 58 for the database, which is far more than our server with 4 cores has. The rest of this guide goes from the first row to the last one.
 
 ### In an interview
 
@@ -363,7 +363,7 @@ page "my orders": 1,640 ms
 
 *An invented example, with the numbers of page B.*
 
-Now the reason is easy to see. These are the most common ones:
+Now the reason is easy to see. Typical reasons for waiting are:
 
 - **A slow query** in the database.
 - **Too few connections,** as here.
@@ -480,7 +480,7 @@ But the lines for 8, 16 and 32 cores are almost the same. With 8 cores, nobody w
 
 ### And if it isn't solved?
 
-If the pages are as slow as before on the bigger machine, the processor wasn't the problem. Then an even bigger machine won't help either. Go back to [chapter 5](#5-diagnosis-is-it-a-scaling-problem) and find out what the pages wait for.
+If the pages are as slow as before on the bigger machine, the processor wasn't the problem. Then an even bigger machine probably won't help either. Go back to [chapter 5](#5-diagnosis-is-it-a-scaling-problem) and find out what the pages wait for.
 
 ### How far can we go?
 
@@ -985,7 +985,7 @@ least connections    average   53 ms   p99  383 ms
 best of two random   average   63 ms   p99  410 ms
 ```
 
-With least connections, the average falls from 128 ms to 53 ms, on the same servers. Round robin shares the **number** of requests, and least connections shares the **work**.
+With least connections instead of round robin, the average falls from 128 ms to 53 ms, on the same servers. Round robin shares the **number** of requests, and least connections shares the **work**.
 
 ### Which rule, and when?
 
@@ -1477,9 +1477,9 @@ App servers are easy to copy. The database isn't, because it holds the state. Th
 
 ### First: is it really too much work?
 
-One slow query that runs a thousand times per second can fill all cores. Every large database can show a list of the queries that use the most time, and often a few of them cause most of the work.
+One slow query that runs a thousand times per second can fill all cores. Databases such as PostgreSQL and SQL Server can show a list of the queries that use the most time, and often a few of them cause most of the work.
 
-Making such a query faster is much cheaper than a new machine, so this always comes first. How to do it, with indexes and query plans, is a topic of its own. Here, we assume that it's done, and that the database is still 90% busy.
+Making such a query faster is usually much cheaper than a new machine, so this always comes first. How to do it, with indexes and query plans, is a topic of its own. Here, we assume that it's done, and that the database is still 90% busy.
 
 ### Second: what kind of work is it?
 
@@ -1816,7 +1816,7 @@ The app server can calculate the right server from the name of the product, in t
 **Step 1: turn the name into a number.** A **hash function** does this. You give it a text, and it gives you a number:
 
 - The same text always gives the same number.
-- The number looks random. Similar names get very different numbers.
+- The number looks random. Even similar names usually get very different numbers.
 - Different texts are spread evenly over all numbers.
 
 In our small example, the numbers go from 0 to 99. The helmet gets 92. Real hash functions use billions of numbers.
@@ -2076,7 +2076,7 @@ Don't use a queue for things that the customer must know **now**, such as "Is th
 
 ### The same message can come twice
 
-A worker can fail just after it has sent the mail, and before it says "done". Then the queue gives the message to another worker, and the customer gets two mails. To prevent this, the work must be **idempotent**: doing it twice has the same result as doing it once. For example, the worker writes down "mail for order 7 is sent", and looks there first. This, and the order of messages, belongs to the topic of messaging.
+A worker can fail just after it has sent the mail, and before it says "done". Then the queue gives the message to another worker, and the customer gets two mails. So the work should be **idempotent**: doing it twice has the same result as doing it once. For example, the worker writes down "mail for order 7 is sent", and looks there first. This makes a second mail rare, but it can still happen if the worker fails between sending the mail and writing it down. Repeated messages and their order belong to the topic of messaging.
 
 <!-- pending cross-reference: delivery guarantees, idempotency and the outbox, Messaging and event-driven architecture -->
 
@@ -2112,7 +2112,7 @@ We go through the list from [chapter 22](#22-database-full-four-ways-to-help-it)
 - **A database of its own for the page views, and a queue in front?** This comes first. It protects the orders, and a worker can save 1,000 page views together. But the data still grows by 15 TB a year, and in our story one database isn't enough.
 - **Split the data?** Yes, now we need it.
 
-(Also ask if we need every page view, and for how long. Deleting old data is the cheapest way.)
+(Before all this, ask if we need every page view, and for how long. Deleting old data is the cheapest way.)
 
 ### The idea
 
@@ -2322,7 +2322,7 @@ The gateway checks **who** you are. If order 7 is **yours**, only the shop can k
 
 ### Don't split too early
 
-Services help teams to work without waiting for each other. They don't help with load: our one program runs on 45 servers without a problem. Every split also costs something: calls over the network, more parts in a row, and no simple transaction over two services. Orders, stock and payments change together, so they stay in one program.
+Services help teams to work without waiting for each other. We don't need them for the load, because our one program runs on 45 servers without a problem. (A service can be scaled alone, but that's rarely the first reason to split.) Every split also costs something: calls over the network, more parts in a row, and no simple transaction over two services. Orders, stock and payments change together, so they stay in one program.
 
 <!-- pending cross-reference: borders of services, Microservices -->
 
@@ -2608,7 +2608,7 @@ The parts are the same. Only the part that is full first changes. So ask: is it 
 2. **Views:** 1,000 per second, and 5,000 at the peak.
 3. **Line:** 5,000 × 200 KB = 1 GB per second. That's 8 Gbit per second.
 
-The internet line is full first, long before the CPU. The photos go to a storage for files and a CDN. The database keeps only one small row for each photo. Making small versions of a photo is slow, so a worker does it later, from a queue.
+Here, the internet line is full first, and not the CPU. The photos go to a storage for files and a CDN. The database keeps only one small row for each photo. Making small versions of a photo is slow, so a worker does it later, from a queue.
 
 ### Check your understanding
 
@@ -2692,7 +2692,7 @@ The question: **"Our shop is slow. What do you do?"**
 - Follow-up: what is lost? With synchronous replication, nothing that was confirmed. With asynchronous, the last moments.
 - See [chapter 19](#19-database-standby-a-second-copy).
 
-**4. How do you keep a cache correct?** *They want to hear that it's never completely correct.*
+**4. How do you keep a cache correct?** *They want to hear that you can't fully guarantee it.*
 
 - Delete on change, plus a TTL. Never charge a price from the cache.
 - Follow-up: you deleted the entry, and the old price is back. Why? A replica that was behind filled the cache again. The TTL limits how long it stays.
@@ -2755,7 +2755,7 @@ The question: **"Our shop is slow. What do you do?"**
 - Build now: four app servers, a load balancer, a standby and tested backups.
 - Don't build: shards, replicas or several services. The database is only 18% busy.
 - Say when you would decide again: "When the database is 60% busy at the peak, we start with a cache."
-- Follow-up: "A director wants microservices now." Ask which problem of the teams they solve. They don't solve load.
+- Follow-up: "A director wants microservices now." Ask which problem of the teams they solve. Copies of the program already solve the load.
 - See chapters [3](#3-traffic-from-visitors-to-requests), [15](#15-health-checks-avoid-dead-servers) and [22](#22-database-full-four-ways-to-help-it).
 
 ### From your own work
@@ -2913,7 +2913,7 @@ A cheap server gets slow because the CPU is full: a **bigger server**. Then the 
 - The entrance: MDN, [proxy servers and tunneling](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling); nginx, [proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) and [upstream module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html); AWS, [health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html); YARP, [health checks](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/yarp/dests-health-checks)
 - Data: PostgreSQL, [standby servers](https://www.postgresql.org/docs/current/warm-standby.html); Werner Vogels, [Eventually Consistent](https://www.allthingsdistributed.com/2008/12/eventually_consistent.html); Eric Brewer, [CAP twelve years later](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/); [consistent hashing](https://en.wikipedia.org/wiki/Consistent_hashing); [Cassandra's ring](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html); [Redis Cluster](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/); [HybridCache](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/hybrid); [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching); [Steam's caching incident](https://store.steampowered.com/oldnews/19852); Azure, [sharding pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding)
 
-**How the examples were run.** Each program is one C# file in the folder `examples`, run with `dotnet run file.cs` on the .NET 10 SDK on Windows. The capacity test, the two slow pages, the restart, the proxies, both load balancers and the health checks used real web servers on one computer with 4 cores, with [YARP](https://github.com/dotnet/yarp) 2.3.0 as the load balancer. In the test of the two slow pages, a waiting time plays the slow query. The others are calculations and simulations with fixed random numbers. Your measured times will differ.
+**How the examples were run.** Each program is one C# file in the folder `examples`, run with `dotnet run file.cs` on the .NET 10 SDK on Windows. The capacity test, the two slow pages, the restart, the proxies, both load balancers and the health checks used real web servers on one computer with 4 cores, with [YARP](https://github.com/dotnet/yarp) 2.3.0 as the load balancer. In the test of the two slow pages, a waiting time stands in for the slow query. There was no real database. The others are calculations and simulations with fixed random numbers. Your measured times will differ.
 
 **What wasn't run.** No cloud, no real database replication, no Redis, CDN or message queue. The replica, the shards and the waiting mails are models. They show the effect, and leave out much of what happens in real systems.
 
