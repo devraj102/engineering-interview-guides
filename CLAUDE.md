@@ -89,6 +89,7 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 | --- | --- |
 | `topics/dotnet/async-await/async-await.md` | Learning guide in the new structure, waiting for the owner's review |
 | `topics/dotnet/async-await/async-await-interview.md` | Interview book, approved format |
+| `topics/dotnet/dependency-injection/dependency-injection-interview.md` | Interview book, waiting for the owner's review |
 | `topics/sql-server/queries/sql-server-queries-interview.md` | Interview book, waiting for the owner's review. The first with main questions, review boxes and page numbers in the question list |
 | `topics/sql-server/indexes/sql-server-indexes-interview.md` | Interview book, waiting for the owner's review |
 

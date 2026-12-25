@@ -15,6 +15,12 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | Learning guide | What runs first, tasks and threads, blocking and starvation, several calls, errors, `DbContext`, cancellation, time limits and retries, background work, race conditions, limits, streams, how it works inside, deadlocks, testing, six production problems, design decisions | [Guide](topics/dotnet/async-await/async-await.md), [rules at a glance](topics/dotnet/async-await/async-await.md#21-the-rules-at-a-glance) | [PDF](topics/dotnet/async-await/Async-Await-Guide.pdf) |
 | Interview book | 44 questions with 119 follow-ups: blocking and starvation, deadlocks, tasks and threads, exceptions, cancellation, race conditions, background work, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/async-await/async-await-interview.md) | [PDF](topics/dotnet/async-await/Async-Await-Interview-Book.pdf) |
 
+### Dependency injection in ASP.NET Core
+
+| Book | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Interview book | 63 questions with 150 follow-ups: why injection exists, lifetimes, scopes, singletons that hold a `DbContext`, background work, disposal and memory leaks, several implementations and keyed services, options, middleware and `HttpClient`, the service locator, testing, design for many teams, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/dependency-injection/dependency-injection-interview.md) | [PDF](topics/dotnet/dependency-injection/Dependency-Injection-Interview-Book.pdf) |
+
 ### SQL Server: queries and stored procedures
 
 | Book | Covers | Read | Print |
