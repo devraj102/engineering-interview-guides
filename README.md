@@ -21,6 +21,12 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | --- | --- | --- | --- |
 | Interview book | 63 questions with 150 follow-ups: why injection exists, lifetimes, scopes, singletons that hold a `DbContext`, background work, disposal and memory leaks, several implementations and keyed services, options, middleware and `HttpClient`, the service locator, testing, design for many teams, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/dependency-injection/dependency-injection-interview.md) | [PDF](topics/dotnet/dependency-injection/Dependency-Injection-Interview-Book.pdf) |
 
+### The ASP.NET Core pipeline: middleware and filters
+
+| Book | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Interview book | 65 questions with 117 follow-ups, mostly for senior engineers and architects: how the pipeline works, the order and what appears without being written, routing, middleware of your own, a response that has started, bodies, errors in one place, MVC and endpoint filters, what belongs where, traces and metrics, proxies, rate limits, timeouts, CORS, testing and cost, decisions for many teams, cases to diagnose, scenarios, and a chapter for the last day. The programs use [a small helper](topics/dotnet/middleware/Try.cs) | [Book](topics/dotnet/middleware/middleware-interview.md) | [PDF](topics/dotnet/middleware/Middleware-Interview-Book.pdf) |
+
 ### SQL Server: queries and stored procedures
 
 | Book | Covers | Read | Print |

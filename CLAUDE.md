@@ -93,6 +93,7 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 | `topics/sql-server/queries/sql-server-queries-interview.md` | Interview book, waiting for the owner's review. The first with main questions, review boxes and page numbers in the question list |
 | `topics/sql-server/indexes/sql-server-indexes-interview.md` | Interview book, waiting for the owner's review |
 | `topics/sql-server/transactions/sql-server-transactions-interview.md` | Interview book, waiting for the owner's review. The first written mostly for the senior to architect level |
+| `topics/dotnet/middleware/middleware-interview.md` | Interview book, waiting for the owner's review. Also written mostly for the senior to architect level |
 
 `CURRICULUM.md` lists all books in groups by subject, for interview books and learning guides alike. When the owner names no topic, the next one is the first book with a ⭐ that isn't finished, from top to bottom. When all of those are finished, go on group by group. When a book is finished, set its status there, link it, and add it to the README with its PDF.
 

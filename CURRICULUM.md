@@ -43,7 +43,7 @@ The numbers don't decide the ⭐ alone. Ads name broad skills and leave out basi
 | # | Book | What it covers | Ads | Interviews | Why it is here | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4 | ⭐ [Dependency injection](topics/dotnet/dependency-injection/dependency-injection-interview.md) | Lifetimes, scopes, captive dependencies, `DbContext` in background work, disposal, options | 1 | 15* | Ads hardly name it, but interviewers ask it early | ✅ |
-| 5 | ⭐ The ASP.NET Core pipeline: middleware and filters | Order, short-circuiting, exception handling, filters, routing, correlation IDs | – | 15* | Asked together with dependency injection | ⬜ |
+| 5 | ⭐ [The ASP.NET Core pipeline: middleware and filters](topics/dotnet/middleware/middleware-interview.md) | Order, short-circuiting, exception handling, filters, routing, correlation IDs | – | 15* | Asked together with dependency injection | ✅ |
 | 6 | ⭐ Web API design | REST, status codes, validation, versioning, paging, idempotent requests, error format, OpenAPI, and when to choose gRPC, GraphQL, SignalR or webhooks | Web API 57, gRPC and others 4 | 8 | The most common skill in the ads after C# | ⬜ |
 | 7 | ⭐ EF Core | Tracking, query translation, loading and N+1, paging, transactions, concurrency, migrations, query cost | 15 | 10 | Nearly every .NET project uses it, and it builds on SQL | ⬜ |
 | 8 | ⭐ [Async and await in ASP.NET Core](topics/dotnet/async-await/async-await-interview.md) | Tasks, the thread pool, cancellation, deadlocks, starvation, shared data, background work | 3 | 5 | Explains slow servers under load, a favourite of senior interviewers | ✅ |
