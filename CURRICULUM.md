@@ -28,7 +28,7 @@ Inside each subject, the guides are in learning order.
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| [Async and await in ASP.NET Core](topics/dotnet/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | High | ✅ |
+| [Async and await in ASP.NET Core](topics/dotnet/async-await/async-await.md) | Tasks, the thread pool, cancellation, deadlocks and starvation, shared data | Dependency injection, SQS | High | ✅ |
 | [Object-oriented programming in C#](topics/dotnet/oop.md) | Classes, structs and records, encapsulation, equality and hashing, immutability, inheritance and composition, interfaces, polymorphism | Dependency injection, SOLID | High | ✅ |
 | [Advanced C# language features](topics/dotnet/csharp-language-features.md) | Delegates, events, closures, expression trees, generics and variance, extension methods, nullability, patterns, exceptions | Object-oriented programming, Collections and LINQ | High | ✅ |
 | Collections, IEnumerable and LINQ | Choosing a collection, enumeration, deferred execution, `IEnumerable` and `IQueryable`, comparers, complexity | Advanced C# language features, EF Core | High | ⬜ |

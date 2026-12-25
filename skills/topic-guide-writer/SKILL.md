@@ -1,37 +1,34 @@
 ---
 name: "topic-guide-writer"
-description: "Writes an in-depth learning guide (Markdown plus printable PDF) for the engineering-interview-guides repo, with interview preparation and a quick revision chapter inside. Use whenever the user asks to write, create or rewrite a topic, guide or notes on any technology, such as SQS, middleware, async or RAG."
+description: "Writes an in-depth learning guide (Markdown plus printable PDF) that teaches one technical topic from the first problem to production, with real experiments. Use whenever the user wants to learn, understand or relearn a topic, or asks to write, create or rewrite a guide, notes or a document on any technology, such as SQS, middleware, async or RAG. Not for requests to be interview ready or for an interview book: interview-ready does those."
 ---
 
 # Topic guide writer
 
-Write one complete learning guide about one topic. A reader who has never met the topic can start on page one, and an experienced engineer can use the same document to prepare for a senior, staff, principal or architect interview. The goal is understanding, not notes to memorise.
+Write one complete learning guide about one topic. The reader is an engineer who needs this topic at work: for a new project, for a problem in production, or because the old knowledge has holes. They start on page one without knowing the topic, and at the end they can use it, explain it, find its faults and decide when not to use it.
 
-**Every guide serves three purposes,** and all three are in the same file:
+**The guide has one purpose: deep understanding.** It contains no interview chapter, no answers to say aloud, no levels or priority codes, no list of things to be ready for, and no advice about interviews. The skill `interview-ready` makes a separate book for that. Both can stand side by side in the folder of the topic (section 8). Short questions called "Check yourself" stay in the guide, because they help the reader notice what isn't clear yet.
 
-| Purpose | Where | The reader can afterwards |
-| --- | --- | --- |
-| Deep learning | The teaching chapters, by far the largest part | Understand the topic from the first problem to production and design |
-| Interview preparation | A chapter near the end, with answer guidance | Explain it aloud, survive follow-up questions and defend a decision |
-| Quick revision | "Brush up", the last chapter before Sources | Bring the topic back in about 10 to 20 minutes, without rereading the guide |
+**Clear and deep at the same time.** Never make a guide easier by leaving out the difficult half, and never make it deep by packing it full of terms. Take one idea at a time, in simple words, and go on until the reader could answer "why not the simpler way?" without help.
 
-The purposes are fixed. Their form isn't: the topic decides which elements each part needs and how long it is. Section 5 describes them. Never shorten the teaching chapters to make room for the other two. Don't create a separate interview or revision document unless the user asks for one.
+**The length follows from the topic.** Don't plan, promise or mention a number of pages, words or minutes, in the guide or to the user. Some topics are short, and a guide may be longer or shorter than its interview book. Always deliver the complete guide, and never a sample unless the user asks for one.
 
 **How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
-**A model for depth and layout** is `topics/dotnet/dependency-injection.md` in the repository. Read chapters 5, 6 and 8 before writing anything. They show how deep an explanation goes, and how an experiment is built. The guide is older than the writing standard, the chapter checkpoints, the label **Experimentally observed**, and the rule about sources beside the claim. Where it differs from this file, follow this file.
+**The model for the whole format** is `topics/dotnet/async-await/async-await.md` in the repository. Read its chapters 1, 4, 9 and 11 before writing anything. They show how one picture carries many rules, how an experiment is built, how deep an explanation goes, and how a chapter ends. For the clarity of the language, also look at chapters 4 and 11 of the interview book beside it. The guides that aren't in a folder of their own yet are older. They still contain an interview chapter and a "Brush up", so don't copy their structure.
 
-**That guide is a model for teaching, not a source of facts.** The same is true of every other guide in the repository. Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
+**A model for teaching isn't a source of facts.** Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
 
-The owner rejected two earlier styles, and it helps to know why:
+The owner moved away from three earlier styles, and it helps to know why:
 
 - **Compressed revision notes** with codes, short forms and a cheat sheet first. They only help someone who already knows the subject.
 - **Broad guides that cover a whole area**, such as all of AWS in one book. They touch everything and teach little. One topic per file is what works.
+- **One document for everything,** with teaching, interview preparation and revision in the same file. The parts got in each other's way.
 
 ## 1. Settle the scope
 
 - One topic, one guide. "SQS" is a topic. "AWS" or "generative AI" is an area.
-- Distinguish a **standalone topic guide** from a **book chapter**. A standalone guide must be understandable on its own. A chapter in an established book should build on concepts already taught, follow that book's learning sequence and avoid re-teaching earlier material unnecessarily. Do not impose standalone-guide structure on a chapter-based book: there, interview preparation and revision belong to the book as a whole, and not to every chapter.
+- Distinguish a **standalone topic guide** from a **book chapter**. A standalone guide must be understandable on its own. A chapter in an established book should build on concepts already taught, follow that book's learning sequence and avoid re-teaching earlier material unnecessarily. Do not impose standalone-guide structure on a chapter-based book.
 - If the user names an area, suggest a short list of topics in learning order, say which one comes first and why, and write that one. Don't write a survey.
 - If the topic is clear, start without questions. State your reading of it in one sentence.
 - Leave neighbouring topics to their own files. Explain just enough of them to be understood here, and link to the other guide if it exists.
@@ -74,10 +71,12 @@ When you write a guide, search for such comments about its concepts. List the pl
 ## 2. Find the repository
 
 1. The user's computer: `D:\engineering-interview-guides`, if a computer is linked. Take the current files from there, because it may be newer than GitHub.
-2. Otherwise clone `https://github.com/devraj102/engineering-interview-guides`. It uses SHA-256 object format, so an ordinary clone is fine but don't re-initialise it.
+2. Otherwise clone `https://github.com/devraj102/engineering-interview-guides`. It uses the SHA-256 object format, so an ordinary clone is fine, but don't re-initialise it.
 3. If neither has the dependency injection guide or the build script, tell the user what is missing and go on with the instructions here.
 
-Check which guides already exist. Reuse a running example or an established term where it fits, and don't contradict an earlier guide without saying so.
+Check which guides already exist, and whether the folder of this topic already holds an interview book. If it does, use the same everyday picture, the same terms and the same tested examples, so that a reader can move between the two. If you find a mistake in that book, tell the user, and correct it there as well when the task covers it.
+
+Reuse a running example or an established term where it fits, and don't contradict an earlier guide without saying so.
 
 **Before you change anything, run `git status` and `git diff`.** Note which files already have changes. They belong to the user: never overwrite, discard, stash or reformat them. If you must edit such a file, add your part and keep theirs. If the two can't live together, ask.
 
@@ -87,7 +86,7 @@ The order matters. Prose written before the experiments tends to describe what s
 
 **Research.** Prefer sources in this order: official documentation, standards and specifications, official source code, your own reproducible experiments, then reputable articles as a supplement. Use the source code when internals matter. Check the current version, limits, defaults and prices, because many articles repeat old ones. Note what each page supports, so that you can link it beside the claim. Look for behaviour that changed recently.
 
-**Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and a list of interview topics. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** The owner had to say this in December 2026, when the system design guide covered their own examples and little else.
+**Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and the questions that people ask about it on the web. Real interview questions are useful for this too, because they show where understanding usually ends. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** The owner had to say this in December 2026, when the system design guide covered their own examples and little else.
 
 Then look at `CURRICULUM.md`. If a missing concept has its own guide there, finished or planned, give it two or three lines at most. A comparison with other sources finds what is missing in this topic. It isn't a reason to bring in the neighbouring topics.
 
@@ -132,7 +131,7 @@ Many readers use English as a second language. A sentence must be clear the firs
 - **Say it literally.** Write "the balancer still sends requests to the stopped server", and not "the balancer is loyal to a dead server". No idioms, wordplay or jokes.
 - **One new term in a paragraph.** Explain it at once, in everyday words. Never use a term that is explained later.
 - **Don't leave out steps.** If the reader must think "why?" or "how?" between two sentences, a sentence is missing. Being short isn't the same as being clear.
-- **Follow one example with real values** through every step: the helmet has the number 92, it walks past 99, and it meets server B at 28.
+- **Follow one example with real values** through every step. In a chapter about consistent hashing: the helmet has the number 92, it walks past 99, and it meets server B at 28.
 - **A hard concept gets a chapter of its own,** with a picture, and not a paragraph inside another chapter.
 
 **The test for depth:** could the reader now draw the concept, explain it aloud, and answer "why not the simpler way?" from this text alone?
@@ -204,8 +203,8 @@ Few sections need all eight. Leave out a step that adds nothing, and never print
 - Introduce a concept when the reader needs it. Don't put several unrelated definitions together.
 - Explain one important idea at a time, and lead from it to the next.
 - Keep each chapter focused on its question. Advanced details can go into a later chapter, such as "How it works inside".
-- Keep the teaching chapters focused on building understanding. Don't interrupt them with dense revision tables, spoken answers or compact interview notes. Those belong in the interview chapter and in Brush up, near the end of the same guide.
-- The text can progress from foundations to architect-level understanding without labelling sections "beginner" or "advanced". Level and priority codes belong in the interview chapter.
+- Don't interrupt an explanation with dense tables of rules. They belong in the last chapter, "The rules at a glance".
+- The text goes from the first idea to decisions about a whole system without labelling sections "beginner" or "advanced".
 
 ### The chapter name says what the reader will learn
 
@@ -229,7 +228,7 @@ For a topic where parts build on each other, such as system design, don't write 
 4. **One** new part, how it works, and what it costs.
 5. The new problem that this part brings. It opens the next chapter.
 
-Never introduce a part that nothing in the story needs yet. Keep the numbers consistent from the first chapter to the last, and calculate them with a program. Show the picture of the system again when it changes, with the new part marked. Definitions come together at the end, in Brush up. If two planned guides are halves of one story, write one guide.
+Never introduce a part that nothing in the story needs yet. Keep the numbers consistent from the first chapter to the last, and calculate them with a program. Show the picture of the system again when it changes, with the new part marked. The rules come together at the end. If two planned guides are halves of one story, write one guide.
 
 The owner rejected two system design guides in December 2026 because they were correct lists of concepts without this thread.
 
@@ -254,7 +253,9 @@ The text needs only the answers that a careful reader would ask for here. Work t
 
 **Choose the form that shows the mechanism best:** a sequence diagram for who calls whom, a timeline for overlap and expiry, numbered objects (`OrderDb #2`) for identity, a small table for state before and after, an experiment for anything the reader might doubt. Use one when it explains more than a sentence would.
 
-**A simple picture can help** if it explains several rules. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Test it against repetition, concurrency and failure first. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly.
+**Choose one everyday picture for the whole guide,** one that explains many of its rules, and stay with it. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Introduce it with the first problem, show in a table what stands for what, and come back to it whenever a new rule appears.
+
+Test the picture against repetition, concurrency and failure first. Never let one thing in it stand for two opposite things: a "door" where waiters stand around and a "door" where nobody stands around confused a reader. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly.
 
 **Separate words that sound alike.** Much confusion comes from one word used for several moments. Name each moment when the reader first needs the difference, then use the words consistently. For a queue: sent, received, hidden, deleted. For RAG: indexed, retrieved, ranked, generated.
 
@@ -304,35 +305,45 @@ Every topic has such traps. Collect them during the research. Check subtle claim
 
 ## 5. Structure
 
-Use this order as a starting point for the learning guide. Change it when the topic teaches better another way. The teaching components, 1 to 11, are possibilities and not mandatory chapters. Include one only when it contributes to the reader's understanding or practical ability. Interview preparation, Brush up and Sources are in every guide, in the form that suits the topic.
+Use this order as a starting point. Change it when the topic teaches better another way. Parts 1 to 12 are possibilities and not mandatory chapters. Include one only when it adds to the reader's understanding or practical ability.
 
 1. Why this exists: the problem, before the solution
 2. The first small solution, by hand, where that helps
 3. The real tool or concept, and what happens when you use it
 4. The distinctions and terms the reader needs at this point
 5. Core behaviour, demonstrated through a small number of useful experiments
-6. Important failure modes and how to reason about them
-7. How it works inside, when implementation details matter
-8. Everyday use: relevant features, each with purpose, basic use and limits
-9. Resources, cost, security or operations, whichever matters for this topic
-10. Production problems, when the topic has meaningful production failure modes
-11. Architecture and design: boundaries, trade-offs, when not to use it, and how a team keeps it healthy
-12. Preparing for the interview
-13. Answers, to the check questions and, where it helps, to the interview questions
-14. Brush up
+6. Important failures and how to reason about them: twice, at the same time, halfway, too slow
+7. Everyday use: relevant features, each with purpose, basic use and limits
+8. Resources, cost, security or operations, whichever matters for this topic
+9. How it works inside, when the reader has questions that only this answers
+10. Testing it, when that needs its own techniques
+11. Problems from production, when the topic has meaningful ones
+12. Decisions about design: borders, trade-offs, moving an old system, rules for a team, and when not to use it
+13. Answers to the check questions
+14. The rules at a glance
 15. Sources
 
-Do not add a section merely to satisfy this list. Not every topic needs production case studies, an internals chapter, architecture guidance or multiple experiments. Avoid repeating an explanation just to create another section.
+Do not add a section merely to satisfy this list. Avoid repeating an explanation just to create another section.
 
-At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that names the versions the guide describes, the note about how sure each statement is, and `<!-- toc --><!-- /toc -->`. The introduction also tells a returning reader where Brush up is.
+At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that says what the reader needs to know already and which versions the guide describes, and `<!-- toc --><!-- /toc -->`. After it comes a short chapter "How to read this guide". It presents the picture and the running example, explains the boxes and the check questions, and says how sure the different kinds of statements are.
+
+**A chapter** usually goes like this:
+
+1. The problem that the last chapter left open, in the everyday picture or in the running example.
+2. The smallest program that shows it, a question that asks the reader to predict the result, and the real output.
+3. What happened, step by step: who does what, and when.
+4. The name and the exact definition.
+5. The details, the limits and the price. When is the simpler way better?
+6. **Remember:** one or two sentences to keep.
+7. Two or three questions under "Check your understanding".
 
 ### Navigation
 
 The table of contents stands directly after the introduction. A reader should reach any part of the guide from it in one click.
 
-- The build fills it from the headings: every chapter, plus the `###` headings that start with a word listed in `books.json` (section 8). Choose words that bring in the useful subsections: experiments, production problems, and the parts of the interview chapter and Brush up. Leave out the ones that repeat, such as "Check your understanding".
-- Two levels are enough, and the printed list must fit on one page. If it doesn't, move some words from `contents` to `online`.
-- Name the chapters so that a reader recognises them at once: "Preparing for the interview", "Answers", "Brush up".
+- The build fills it from the headings: every chapter, plus the `###` headings that start with a word listed in `books.json` (section 8). Choose words that bring in the useful subsections: experiments and production problems. Leave out the ones that repeat, such as "Check your understanding".
+- Two levels are enough. If the printed list becomes hard to read, move some words from `contents` to `online`.
+- Name the chapters so that a reader recognises them at once: "Problems from production", "Answers", "The rules at a glance".
 - Give each heading that you link to a text of its own. If two are the same, GitHub adds `-1` to the second link, and the contents list leads to the first one.
 - Before you deliver, check every `#` link in the file against the real headings, with a small script.
 
@@ -385,75 +396,30 @@ Make the output easy to follow. Short numbers such as `OrderDb #2` are easier to
 
 ### Chapter checkpoints
 
-End each major teaching chapter with `### Check your understanding` and two to four questions. Chapters that only introduce, list problems, prepare for the interview or revise don't need one.
+End each major teaching chapter with `### Check your understanding` and two to four questions. Chapters that only introduce the guide, list problems, or collect answers or rules don't need one.
 
 - Test reasoning with a small scenario: "The worker crashes after charging the card and before deleting the message. What does the customer see?" Don't ask for a definition or a number.
 - Aim at the mistake that a reader of this chapter is most likely to make.
 - Use only what has been taught so far.
 - Don't repeat a question from an experiment in the same chapter.
 
-Write each as its own paragraph that starts with `**Check yourself 5.**`, and number them through the whole guide together with those in the experiments. End the section with a link to the answers chapter. There, group the answers by chapter, keep the same numbers, and give the result first and then **why**, in terms of the mechanism. If a wrong answer is tempting, say what makes it wrong.
+Write each as its own paragraph that starts with `**Check yourself 5.**`, and number them through the whole guide together with those in the experiments. The introduction links to the answers chapter. There, group the answers by chapter, keep the same numbers, and give the result first and then **why**, in terms of the mechanism. If a wrong answer is tempting, say what makes it wrong.
 
 ### Production problems
 
 Write each as someone would meet it: **What you see** (the symptom), **The code** or setup, **What happens**, **How to confirm it**, **The fix**, **The trade-off**. End the chapter with a table from symptom to likely cause. Refer to experiments instead of repeating them.
 
-### Interview preparation
-
-One chapter that turns understanding into a conversation. It uses only what the guide has taught, and refers to it instead of explaining it again. Questions test reasoning: predict, diagnose, compare, decide. A question that a memorised definition answers is worth little.
-
-**Aim at the levels that the topic really reaches,** and don't invent a question to fill a level:
-
-- **Senior:** implementation, debugging, performance, concurrency, handling failures.
-- **Staff:** borders between services, reliability, operational risk, integrations and their trade-offs.
-- **Principal and architect:** decisions for the whole system, growth, how the architecture changes over years, cost, reliability, and what it means for the organisation.
-
-The levels differ in the size of the decision, and not in the length of the answer. A topic such as a language feature may stop at senior. Then say so.
-
-**For each important question, give:**
-
-- what the interviewer is evaluating, in a sentence
-- the points of a strong answer, as an outline and not as a script to learn by heart
-- what matters in production, where that changes the answer
-- one to three follow-up questions that go deeper, with the points they need
-- a link to the chapter that explains it
-
-**Choose from these elements** what suits the topic. Few guides need all of them:
-
-- **Topic map:** topic, chapter, depth (L1 look it up, L2 explain and use, L3 know the inside and find errors) and priority (P1 critical, P2 important, P3 bonus). Explain the codes. Rate a topic no deeper than the guide teaches it. If a concept has its home in another guide, it's rarely more than L2.
-- **What separates the levels:** what a basic, a senior, and a staff or principal answer shows for the same question.
-- **Say it in one minute:** for the main concepts, a spoken example or its points, with the problem, the mechanism, the failure and the price. Use the exact terms, not the picture from the teaching chapters.
-- **Scenarios:** a situation that needs a diagnosis or a decision.
-- **From your own work:** prompts that lead the reader to a system they built, ran or repaired.
-- **Readiness check:** things the reader can explain, diagnose or decide, not facts to know.
-
 ### Answers
 
-Answers let readers test themselves, so they stand apart from the check questions. The answers to interview questions can go into the same chapter, or directly below each question with a note to answer first. Use one place for each question, not both.
+Answers let readers test themselves, so they stand in a chapter of their own, apart from the check questions. Give the result first and then the reason. If the question asks "which", name all of them, and check the answer by running the code where that is possible.
 
-### Brush up
+### The rules at a glance
 
-The last chapter before Sources. A reader who studied the guide months ago opens only this chapter, and has the topic back in about 10 to 20 minutes. That's a guideline and not a limit: a small concept may need one page, a distributed system several.
+The last chapter before Sources helps a reader who has read the guide and needs a rule again, perhaps in the middle of a working day. Keep it short: the map of the topic as a picture, a table with each rule, its reason and its chapter, the things that are easily mixed up, and a few cases of "What happens if ...?".
 
-**It must work on its own.** Each item is complete enough to be understood without scrolling up. **It must not be a second guide.** State the result and the reason in a few sentences, and leave out the story, the experiment and the derivation. Don't copy paragraphs from the chapters.
-
-Cover what matters for this topic:
-
-- the core concepts, each with an exact definition
-- important behaviour: who does what, when, and who cleans up
-- comparisons and distinctions that people mix up
-- common misconceptions, with what is true instead
-- defaults, limits and rules of lifetime or order, if the topic has any
-- production pitfalls, and the trade-offs behind the main decisions
-- a few short scenarios: "What happens if ...?"
-
-Merge or leave out what the topic doesn't need. Short paragraphs, tables, a small example or a decision tree are all fine. Choose what is quickest to revise.
-
-Three rules keep it correct:
-
-- **Every item links to its detailed explanation,** as close to it as possible: the subsection or the experiment, and not only the chapter. Name the chapter number in the link text, because paper has no links.
+- **Every rule links to the chapter that explains it.** Name the chapter number in the link text, because paper has no links.
 - **A shortened statement keeps its condition.** "Validation finds captive dependencies" is wrong without "on by default only in Development" and what it misses. If the condition doesn't fit, leave the statement out.
-- **Nothing new appears here.** Every claim and number is already in the guide. When a chapter changes, change its item too.
+- **Nothing new appears here.** Every claim and every name is already explained in a chapter. When a chapter changes, change its line here too.
 
 ### Sources
 
@@ -473,7 +439,7 @@ These are the rules for sentences and layout. The voice and the order of an expl
 - Say what a comparison is for before showing the table.
 - Avoid dogma. Show when the usual rule is wrong. "A singleton that holds a transient service isn't always a bug" taught more than the rule.
 - No em dashes, no filler, no praise of the topic. Don't explain the same thing again in other words. A short reminder at the end of a long section is fine.
-- Length follows the learning objective and complexity of the topic. Do not target a page count. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
+- Length follows the learning objective and complexity of the topic, and there is no number of pages to reach or to stay below. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
 - Never copy text from other guides or books. Learn from their structure and credit them.
 
 ## 7. Diagrams
@@ -488,86 +454,93 @@ Use one wherever order, time, ownership or borders matter. Give every diagram an
 
 ## 8. Files
 
+Each topic has one folder, and its two books stand side by side in it:
+
 ```text
-topics/<area>/<topic>.md        for example topics/aws/lambda-api-gateway.md, topics/ai/rag.md
-topics/<area>/images/           SVG pictures for that area
-pdf/<Name>.pdf                  one flat folder, for example pdf/AWS-Lambda-API-Gateway.pdf
+topics/<area>/<topic>/
+  <topic>.md                      the learning guide, from this skill
+  <topic>-interview.md            the interview book, from interview-ready, if it exists
+  images/                         the pictures of both
+  examples/                       long programs, if there are any
+  <Name>-Guide.pdf                for example Async-Await-Guide.pdf
+  <Name>-Interview-Book.pdf       for example Async-Await-Interview-Book.pdf
 ```
+
+The guides that existed before December 2026 are still files directly in `topics/<area>/`, with their PDF in `pdf/`. Leave them where they are, unless the owner asks you to move or rewrite one. The build handles both layouts. When you do move one, use `git mv`, and correct every link to it: search the whole repository for its file name.
 
 Add the guide to `books.json`:
 
 ```json
-{ "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"], "compact": true }
+{ "file": "topics/dotnet/async-await/async-await.md", "pdf": "topics/dotnet/async-await/Async-Await-Guide.pdf",
+  "contents": ["Experiment", "Problem"], "compact": true, "layout": "interview" }
 ```
 
-`contents` limits the contents list to the chapters plus the `###` headings that start with one of these words. An optional second list, `online`, adds headings only in the Markdown file, where there is room for the parts of the interview chapter and Brush up (section 5, Navigation). `compact` tightens the code blocks. File names must be unique across areas, because the build selects a guide by its file name.
+`contents` limits the contents list to the chapters plus the `###` headings that start with one of these words. An optional second list, `online`, adds headings only in the Markdown file. `compact` and `layout` give the guide the same look as the interview book beside it. File names must be unique across areas, because the build selects a guide by its file name.
 
-Add a row to the README under the heading for its area, and create that heading if it's new. When an area has several topics, list them in learning order.
+**Let a script insert the programs and their results.** Write `@@code path@@` or `@@out path@@` on a line of its own, and run `npm run interview -- topics/<area>/<topic>/<topic>.md csharp`, with the language of the programs. It copies the files into the text. Then nothing is retyped.
 
-## 9. Review the text before the PDF
+Add a row to the README under the heading for its area, and create that heading if it's new. Link the guide, its PDF and, if there is one, the interview book. Don't write a number of pages. When an area has several topics, list them in learning order.
 
-Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again. The steps always come in this order, and none is left out for a new guide:
+## 9. Review before the PDF
 
-1. **Technical authoring:** the complete Markdown guide (sections 3 to 8).
-2. **Technical review:** your own readings and the two independent reviewers check facts, code, examples and explanations.
-3. **Humanisation and readability review:** natural language, simpler explanations, less repetition.
-4. **Final technical verification:** no technical meaning or fact has changed in step 3.
-5. **PDF generation and inspection** (section 10).
+A guide is delivered only after all of these reviews. The user doesn't have to ask for them, and they are never skipped to save time. Review the finished Markdown first, and create the PDF afterwards. Otherwise, every correction means building and checking the pages again. The order matters: if a step is done too late, its corrections can undo the work of the steps before it.
 
-### Your own readings
+1. **Coverage:** is something missing that the reader needs at work?
+2. **Technical review:** is everything true, and does the code work?
+3. **The learner's review:** can somebody who is new to the topic learn it from this text alone?
+4. **Natural language:** does it read as if a person had written it?
+5. **Grammar, and a last check of the meaning.**
 
-Filling every heading doesn't make a guide complete. Read the guide from four perspectives before you call it finished.
+Keep a short record in `review.md` beside the experiments: for each review, what was found, what was changed, and what was left as it is and why. It is a working file, not a part of the guide. If one of the five is missing in the record, the guide isn't ready.
 
-**As the learner:** Is it easy to follow? Do I see why the concept exists before I get its definition? Is every term explained before it's used? Did I see the mechanism before I was given its rules? Does each section make me want the next one?
+### Coverage
 
-**As the experienced developer:** Is it precise, and is the behaviour at run time correct? Are the examples realistic? Does a simplification mislead? Take every number, version, default and "always": is there a source or a run behind it, and a link close to it? Is a local result presented as a general rule, or a habit as a fact? Does the text still describe the output that is printed? Could an experiment, a question or a paragraph go without loss? Is every label that the introduction defines really used?
+Go back to the list from section 3 and compare it with the finished text. If an older version of the guide or an interview book exists, compare with it, too. Every point ends in one of two ways: the guide teaches it, or the record says why it doesn't belong. "It was forgotten" is a gap to close.
 
-**As the interviewer:** Can this reader explain each main concept in their own words, in one minute, with the right terms? Would they survive my third follow-up question? Can they solve a practical scenario, and diagnose a problem from its symptom? Can they defend a decision and say what it costs? Can they say what happens on repetition, at the same time and after a failure? Are the common misconceptions addressed? Do the check questions and their answers match?
+### Technical review
 
-**As the returning reader:** Read only Brush up, as if the rest didn't exist. Does it bring the whole topic back in 10 to 20 minutes? Can I understand each item without the chapter? Does each statement still say the same as the chapter, with its condition? Does every link lead to the right place?
+First read the guide yourself, as an experienced developer: Is it precise, and is the behaviour at run time correct? Does a simplification mislead? Take every number, version, default and "always": is there a source or a run behind it, and a link close to it? Is a local result presented as a general rule? Does the text still describe the output that is printed?
 
-### Independent review
+**Look at each explanation of a measurement with suspicion.** Does the mechanism in the text really produce these numbers? In the async guide, the first explanation of the main experiment sounded right and was only half of the truth. A reviewer calculated that the numbers didn't fit, and one more run with counters inside the server showed the missing part.
 
-After your own readings, two agents in `.claude/agents` look at the guide with fresh eyes. They can read, but they can't change files:
+**Check the code by running it.** Build and run every program again from the saved files, and compare the output with the guide. Compile the shorter pieces, too. Code that is wrong on purpose must fail in the way the text describes. Look at it as a senior reviewer would: names, disposal, cancellation, error handling, security. Readers copy it, so an example must not break a rule that another chapter teaches.
 
-- `technical-document-reviewer`: is it true, complete within its scope and clear?
-- `interview-readiness-reviewer`: would it prepare the reader for the interview levels it aims at, and does Brush up work for revision?
+Then let someone with fresh eyes look at it. This skill asks for these reviewers, so start them without waiting for the user:
 
-Use them for a new guide and for a change in what a guide teaches. A typing mistake or a new page count doesn't need them.
+- `technical-document-reviewer` from `.claude/agents`, for facts, code, experiments and explanations. Give it the folder with the programs and results. Tell it: "This is a pure learning guide made with `skills/topic-guide-writer/SKILL.md`. It has no interview chapter by the owner's decision, and the chapter 'The rules at a glance' takes the place of Brush up."
+- A general agent for the learner's review below. Start both at the same time.
 
-1. **Find what changed** with `git status` and `git diff`, or `gh pr diff <number>` for a pull request. For a new guide, that's the whole file. Untracked files don't appear in `git diff`.
-2. **Start both agents at the same time.** Tell each one the guide, whether it's new or changed, the changed parts, and the pictures that belong to it. They can't run Git, so for a change, save the diff in `build/preview/`, which Git ignores, and give them the path. They read the Markdown and the pictures, so no PDF is needed yet. Give the technical reviewer the folder with the experiment code and results, too. Don't tell them what you expect them to find.
-3. **Bring the findings together** in one list: correctness issues first, then gaps, then recommendations. Merge repeats. If the two disagree, show both.
-4. **Check each finding yourself before you act.** A reviewer can be wrong. Look at its source, or run the code.
-5. **The author decides.** While you're writing the guide, that's you: fix the confirmed correctness issues, use the recommendations that help the reader, and say which ones you left out and why. If you were only asked for a review, report and change nothing.
-6. **Look at the final change once more.** Ask a reviewer again only about corrections that changed what the guide teaches. One full review and one short second look are normally enough.
+Don't use `interview-readiness-reviewer` for a learning guide. It belongs to the interview books and the older guides.
 
-**The technical review is finished when no confirmed correctness issue is left.** It doesn't mean that the reviewers have nothing more to suggest, because they nearly always do.
+The agents can't run Git. For a change to an existing guide, save the diff in `build/preview/`, which Git ignores, and give them the path. Don't tell them what you expect them to find. Check each finding yourself, at its source or by running the code, because a reviewer can be wrong. Correct what is confirmed, and close the gaps. After corrections that change what the guide teaches, ask once more about those passages only. The review is finished when no confirmed mistake is left. Suggestions of taste may stay open.
 
-Only a confirmed correctness issue is a reason to wait with a merge. Style and taste never are. Don't merge, and don't post findings on a pull request unless the user asks. Findings from `private/` must never get there.
+If the agents aren't available, do the reviews yourself in separate readings, and tell the user that no independent review took place.
 
-Claude Code finds the agents when a session starts in this repository. If it doesn't know them, start a new session there. If they still aren't available, for example outside this repository, do both reviews yourself with the questions above, and say that no independent review took place.
+### The learner's review
 
-### Humanisation and readability review
+Give a general agent the role of the reader: a working developer whose first language isn't English, who doesn't know the topic and learns from the printed guide alone. It reads from start to end, changes nothing, and reports:
 
-Do this only after the technical review, because its corrections add new sentences that need the same care.
+- a term that is used before it's explained, and a place where "why?" or "how?" stays open between two sentences
+- a sentence that has to be read twice, and a place where the picture misleads
+- a check question that the text so far can't answer, or an answer that doesn't explain why
+- a chapter after which the reader couldn't draw the concept, explain it aloud, or answer "why not the simpler way?"
+- what is missing or contradicts the interview book of the same topic, if there is one
 
-1. Save a copy of the text, so that you can compare it later.
-2. Read the whole guide from start to end, and not only the parts that changed.
-3. Remove the habits from section 4, "Remove what sounds machine-written".
-4. Look for explanations that can be simpler, and for things that are said twice. Follow "Plain language" in section 4.
+### Natural language
 
-Don't add new facts here. If you find a technical mistake, correct it separately, and check it like every other correction.
+Do this after the technical and the learner's review, because their corrections add new sentences that need the same care. Save a copy of the text first. Then read the whole guide from start to end, and remove the habits from section 4, "Remove what sounds machine-written". Look for explanations that can be simpler, and for things that are said twice. Don't add new facts here.
 
-### Final technical verification
+### Grammar and meaning
+
+Read the whole guide once more, only for the language: grammar, spelling, articles, singular and plural, tense, punctuation, missing or doubled words, and one spelling of each term. Include headings, tables, texts in pictures and code comments. If agents are available, let a fresh one do this reading as well, with the task "report only mistakes in grammar and spelling, with line and correction, and no suggestions of style".
 
 A small change of language can change the meaning. "Usually" gets lost, a condition disappears, or two joined sentences suddenly claim a cause. So compare the text with the saved copy:
 
-1. **With a script:** numbers, links, headings, code, printed results, questions and answers. Explain every difference.
-2. **By reading the diff:** does each changed sentence still say the same, with the same condition, limit and degree of certainty? Look twice at "always", "never", "only", "because" and "can".
-3. **With fresh eyes:** give the diff to `technical-document-reviewer`, and ask only for changes of meaning. This is the short second look from the independent review.
+```bash
+npm run interview:check -- topics/<area>/<topic>/<topic>.md path/to/the/copy.md
+```
 
-Correct what changed by accident. Build the PDF only when nothing is left.
+The script reports changed numbers, links, code and outputs, doubled words, wide code lines and empty table cells. Explain or correct every line it reports. Read the changed sentences yourself, too, and look twice at "always", "never", "only", "because" and "can". Build the PDF only when nothing is left.
 
 ## 10. Build the PDF
 
@@ -580,7 +553,7 @@ Then run `npm run preview -- <topic>`, which saves the pages as pictures in `bui
 - code blocks taller than about half a page, which push everything else away: split them where the explanation has a natural pause
 - a label or sentence separated from its code or output
 - diagrams that are too small, or with text over the lines
-- a contents list longer than one page
+- a contents list that runs over by a line or two
 
 The reviewers couldn't see the pages, so this check is yours. Fixes here should only move or shorten the text. If one changes what the guide teaches, let the technical reviewer read that part again.
 
@@ -588,9 +561,11 @@ Build the target guide first. Run the full repository build when the build syste
 
 ## 11. Deliver
 
+Before you deliver, look at `review.md`: all reviews are done, and no confirmed mistake or gap is open. If the text changed after the last build, build again.
+
 - Read the complete diff, and run `git status` again. Only the files this guide needs may have changed: the guide, its pictures, its PDF, `books.json`, the README, its entry in `CURRICULUM.md`, and the status table in `CLAUDE.md`. A full build also rewrites the other PDFs. If their guides didn't change, don't include them, but never undo a change that was there before you started.
 - Don't fix unrelated problems on the way. Report them separately.
 - Write the files into the user's folder if the computer is linked. Check first that the files there haven't changed since you read them, and never overwrite the user's own edits. Send the PDF in the chat as well.
 - Leave `private/` alone. It holds personal notes and must never be published.
 - The user pushes to GitHub. Give the `git add`, `git commit` and `git push` commands with a fitting message, name the files in `git add` instead of using `.`, and mention that this will publish the guide.
-- Keep the final message short: what the guide teaches and how, the surprises from the experiments, what couldn't be tested, any mistake found in an earlier guide, and one suggestion for the next topic.
+- Keep the final message short: what the guide teaches, the surprises from the experiments, what the reviews found and corrected, what couldn't be tested, and any mistake found in an earlier guide. If there is no interview book for this topic yet, say in one sentence that it can be made with "make me interview ready for <topic>".

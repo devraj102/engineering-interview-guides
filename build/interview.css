@@ -1,4 +1,4 @@
-/* Added after book.css for an interview book: "layout": "interview" in books.json */
+/* Added after book.css for a book with the denser look (interview books and new learning guides): "layout": "interview" in books.json */
 @page { margin: 17mm 18mm 15mm; }
 .compact { font-size: 10.4pt; line-height: 1.38; }
 .compact h2 { margin-bottom: 3.5mm; padding-bottom: 2mm; }

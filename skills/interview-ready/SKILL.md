@@ -101,7 +101,7 @@ Leave out an element that doesn't suit the topic, such as code reading for a top
 ### A chapter
 
 1. In italics, in how many sources the concept was asked.
-2. **The problem in one everyday picture.** Choose one picture for the whole book, one that can explain many of its rules, and stay with it. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. Say where the picture stops being true.
+2. **The problem in one everyday picture.** Choose one picture for the whole book, one that can explain many of its rules, and stay with it. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. Say where the picture stops being true. If the topic's folder already holds a learning guide, use its picture, its terms and its tested examples, so that the two books belong together. The interview book must still be complete without the guide.
 3. **The smallest example** that shows the problem, a question to predict the result, and the real output. Then explain what happened, step by step.
 4. **Remember:** one or two sentences to keep.
 5. **The interview:** numbered questions, each with its chain of follow-ups.
@@ -122,7 +122,7 @@ Each numbered question gets an answer to **say aloud** in about half a minute: d
 
 Choose the ones that a good interviewer would really ask here. Stop when the next step no longer helps to explain the concept. Don't ask the same follow-up everywhere, and don't add one only to make the chain longer. Include the tempting wrong answer when there is one.
 
-This is the approved level of depth. The whole approved book is `topics/dotnet/async-await-interview.md` in the repository. Read its chapters 4 and 11 before you write, as a model for the format and the depth, and not as a source of facts:
+This is the approved level of depth. The whole approved book is `topics/dotnet/async-await/async-await-interview.md` in the repository. Read its chapters 4 and 11 before you write, as a model for the format and the depth, and not as a source of facts:
 
 > **What is the difference between lock and SemaphoreSlim?**
 >
@@ -209,7 +209,7 @@ Read the whole book once more, only for the language: grammar, spelling, article
 Then compare with the saved copy:
 
 ```bash
-npm run interview:check -- topics/<area>/<topic>-interview.md path/to/the/copy.md
+npm run interview:check -- topics/<area>/<topic>/<topic>-interview.md path/to/the/copy.md
 ```
 
 The script reports changed numbers, links, code and outputs, and also marks doubled words, wide code lines, empty table cells and questions without an answer to say aloud. Explain or correct every line it reports. Read the changed sentences yourself, too: "usually" gets lost easily, and two joined sentences can suddenly claim a cause.
@@ -253,7 +253,7 @@ What the builder knows:
 
 Keep a follow-up question alone in its paragraph, and the answer in the next one. Write `&lt;` for `<` in a question. Keep code lines within 84 characters, and don't leave a table cell empty. Draw pictures as SVG with a white background and the Inter font, with dark blue `#1f4e79` for the important part and red `#b3261e` for danger. In two SVG files of one book, never use the same marker `id`.
 
-Save the book as `topics/<area>/<topic>-interview.md`, with its pictures in `topics/<area>/images/`. Give the pictures names that no other guide uses.
+Save the book as `topics/<area>/<topic>/<topic>-interview.md`, with its pictures in `images/` beside it. The learning guide of the same topic, from `topic-guide-writer`, has its place in the same folder. If the topic's older guide is still a file directly in `topics/<area>/`, leave it there. Give the pictures names that no other guide uses.
 
 **Numbers and the question list come from a script,** so that they always match. Write these lines, each on its own:
 
@@ -268,7 +268,7 @@ Save the book as `topics/<area>/<topic>-interview.md`, with its pictures in `top
 Then run it with the language of the programs:
 
 ```bash
-npm run interview -- topics/<area>/<topic>-interview.md csharp
+npm run interview -- topics/<area>/<topic>/<topic>-interview.md csharp
 ```
 
 It changes the file itself. After a later change, run it again: it renumbers the questions and refreshes the list.
@@ -276,7 +276,7 @@ It changes the file itself. After a later change, run it again: it renumbers the
 Add an entry like this one to the `books` list in `books.json`. The digits bring the numbered questions into the contents list, and `layout` gives the book its approved look:
 
 ```json
-{ "file": "topics/dotnet/async-await-interview.md", "pdf": "pdf/Async-Await-Interview-Book.pdf", "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" }
+{ "file": "topics/dotnet/async-await/async-await-interview.md", "pdf": "topics/dotnet/async-await/Async-Await-Interview-Book.pdf", "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" }
 ```
 
 Then run `npm install` once, `npm run build -- <topic>-interview` and `npm run preview -- <topic>-interview`. The pictures of the pages are in `build/preview/`. **Look at every page** and correct:
@@ -287,7 +287,7 @@ Then run `npm install` once, `npm run build -- <topic>-interview` and `npm run p
 - pictures with text over lines, or too small to read
 - a contents list that runs over by a line or two
 
-**Compare the pages with the approved book** `pdf/Async-Await-Interview-Book.pdf`: the cover and contents, the boxes, the question and follow-up headings, the pictures, the last-day part, the question list and the sources. The new book must look and read as if it belonged to the same series.
+**Compare the pages with the approved book** `topics/dotnet/async-await/Async-Await-Interview-Book.pdf`: the cover and contents, the boxes, the question and follow-up headings, the pictures, the last-day part, the question list and the sources. The new book must look and read as if it belonged to the same series.
 
 Tighten the wording to fix the layout. Don't drop an explanation that the reader needs for a follow-up.
 

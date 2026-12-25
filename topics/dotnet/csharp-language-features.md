@@ -744,7 +744,7 @@ class MailModule
 }
 ```
 
-`Action<int>` returns nothing, so this is an `async void` method. The shop goes on at the first real `await`, and can't wait for the end. And if the mail fails later, no `try` in the shop can catch it. We tried it, also with a `try` around the call: the program ended with the exception. The async guide [shows the better ways](async-await.md#11-fire-and-forget-work-that-gets-lost).
+`Action<int>` returns nothing, so this is an `async void` method. The shop goes on at the first real `await`, and can't wait for the end. And if the mail fails later, no `try` in the shop can catch it. We tried it, also with a `try` around the call: the program ended with the exception. The async guide [shows the better ways](async-await/async-await.md#10-work-after-the-answer-background-jobs).
 
 ### Remember
 
@@ -2665,7 +2665,7 @@ class Program
 
 The compiler turns `B` into a small class. It remembers the position and the local variables, much like the closure in lesson 3 remembers its variables. Each `foreach` step calls its method `MoveNext`, which runs until the next `yield return`.
 
-If you know how `await` works, this is familiar. It's the same idea: [a method that pauses and continues](async-await.md#17-the-state-machine-how-await-works-inside).
+If you know how `await` works, this is familiar. It's the same idea: [a method that pauses and continues](async-await/async-await.md#15-how-it-works-inside-a-method-that-can-pause).
 
 ### The definition
 
@@ -2702,7 +2702,7 @@ static IEnumerable<int> Read(int count)
 
 A `yield return` can't stand in a `try` block that has a `catch`. The compiler refuses it with `CS1626`.
 
-If the next value must be waited for, use `IAsyncEnumerable<T>` with `await foreach`. The async guide [has a lesson about it](async-await.md#16-async-streams-lists-piece-by-piece).
+If the next value must be waited for, use `IAsyncEnumerable<T>` with `await foreach`. The async guide [has a chapter about it](async-await/async-await.md#14-async-streams-one-item-after-another).
 
 ### Check your understanding
 

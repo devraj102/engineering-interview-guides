@@ -201,7 +201,6 @@ const browser = await puppeteer.launch({ executablePath: findBrowser(), headless
 const work = path.join(here, '.book.html');
 try {
   const page = await browser.newPage();
-  fs.mkdirSync(path.join(root, 'pdf'), { recursive: true });
   for (const book of books) {
     const file = path.join(root, book.file);
     const source = refreshToc(file, fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), book);
@@ -212,6 +211,7 @@ try {
     const wrong = Object.keys(pages).filter(t => pages[t] !== check.pages[t]);
     if (wrong.length) console.warn('Page numbers moved for:', wrong.join(', '));
     const out = path.join(root, book.pdf);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, pdf);
     console.log(`${book.pdf}: ${check.count} pages`);
   }

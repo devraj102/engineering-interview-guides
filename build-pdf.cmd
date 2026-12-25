@@ -11,7 +11,7 @@ if errorlevel 1 goto failed
 call npm run build
 if errorlevel 1 goto failed
 echo.
-echo Done. Your PDFs are in the pdf folder.
+echo Done. books.json shows where each PDF is.
 pause
 exit /b 0
 :failed

@@ -1,5 +1,5 @@
 // Numbers the questions of an interview book and rebuilds its list of all questions.
-// Usage: npm run interview -- topics/dotnet/async-await-interview.md
+// Usage: npm run interview -- topics/dotnet/async-await/async-await-interview.md
 //        npm run interview -- <book.md> csharp      (language of the inserted programs)
 //
 // In the Markdown file, a line can start with
@@ -14,7 +14,7 @@ import fs from 'node:fs';
 
 const [file, language = 'text'] = process.argv.slice(2);
 if (!file) {
-  console.error('Which book? Example: npm run interview -- topics/dotnet/async-await-interview.md');
+  console.error('Which book? Example: npm run interview -- topics/dotnet/async-await/async-await-interview.md');
   process.exit(1);
 }
 
@@ -62,8 +62,9 @@ const list = chapters.filter(c => c.questions.length).map(c => [
 
 const place = /<!-- questions -->[\s\S]*?<!-- \/questions -->/;
 const text = lines.join('\n');
-if (!place.test(text)) throw new Error('The markers <!-- questions --> and <!-- /questions --> are missing.');
-fs.writeFileSync(file, text.replace(place, () => `<!-- questions -->\n\n${list}\n\n<!-- /questions -->`));
+// A learning guide has no numbered questions, and only uses the inserted programs.
+if (count && !place.test(text)) throw new Error('The markers <!-- questions --> and <!-- /questions --> are missing.');
+fs.writeFileSync(file, count ? text.replace(place, () => `<!-- questions -->\n\n${list}\n\n<!-- /questions -->`) : text);
 
 const nexts = chapters.flatMap(c => c.questions).reduce((sum, q) => sum + q.next.length, 0);
 console.log(`${file}: ${count} questions, ${nexts} follow-ups`);
