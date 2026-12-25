@@ -14,38 +14,38 @@ Before a result, you are asked to predict it. Take a moment to do it. Coming bac
 
 <!-- toc -->
 
-- [1. Two names, one object](#1-two-names-one-object)
-- [2. Equal, or not?](#2-equal-or-not)
+- [1. Values and references: two names, one object](#1-values-and-references-two-names-one-object)
+- [2. Equality and coercion: equal, or not?](#2-equality-and-coercion-equal-or-not)
   - [Experiment 1: the discount of zero](#experiment-1-the-discount-of-zero)
-- [3. Functions remember](#3-functions-remember)
+- [3. Closures: functions remember](#3-closures-functions-remember)
   - [Experiment 2: three mails](#experiment-2-three-mails)
-- [4. Who is this?](#4-who-is-this)
+- [4. this: which object does a function use?](#4-this-which-object-does-a-function-use)
   - [Experiment 3: the timer that forgets the shop](#experiment-3-the-timer-that-forgets-the-shop)
-- [5. Where methods live](#5-where-methods-live)
-- [6. One thread, two queues](#6-one-thread-two-queues)
+- [5. Prototypes and classes: where methods live](#5-prototypes-and-classes-where-methods-live)
+- [6. The event loop: one thread, two queues](#6-the-event-loop-one-thread-two-queues)
   - [Experiment 4: six lines](#experiment-4-six-lines)
   - [Experiment 5: one long calculation](#experiment-5-one-long-calculation)
   - [Experiment 6: the microtask that never lets go](#experiment-6-the-microtask-that-never-lets-go)
-- [7. Promises and await](#7-promises-and-await)
+- [7. Promises and await: results for later](#7-promises-and-await-results-for-later)
   - [Experiment 7: the loop that doesn't wait](#experiment-7-the-loop-that-doesnt-wait)
   - [Experiment 8: the forgotten await](#experiment-8-the-forgotten-await)
-- [8. Modules](#8-modules)
-- [9. What TypeScript is](#9-what-typescript-is)
+- [8. Modules: share code between files](#8-modules-share-code-between-files)
+- [9. What TypeScript is: types, gone at run time](#9-what-typescript-is-types-gone-at-run-time)
   - [Experiment 9: a text that claims to be a number](#experiment-9-a-text-that-claims-to-be-a-number)
-- [10. Shapes, not names](#10-shapes-not-names)
+- [10. Structural typing: shapes, not names](#10-structural-typing-shapes-not-names)
   - [Experiment 10: the password in the answer](#experiment-10-the-password-in-the-answer)
-- [11. What the compiler infers](#11-what-the-compiler-infers)
-- [12. Narrowing](#12-narrowing)
+- [11. Type inference: what the compiler works out](#11-type-inference-what-the-compiler-works-out)
+- [12. Narrowing: from many possible types to one](#12-narrowing-from-many-possible-types-to-one)
   - [Experiment 11: the check that was true once](#experiment-11-the-check-that-was-true-once)
-- [13. States that can't be wrong](#13-states-that-cant-be-wrong)
+- [13. Discriminated unions: no impossible states](#13-discriminated-unions-no-impossible-states)
 - [14. any, unknown and "trust me"](#14-any-unknown-and-trust-me)
-- [15. Generics](#15-generics)
-- [16. Types made from types](#16-types-made-from-types)
-- [17. How strict?](#17-how-strict)
+- [15. Generics: one function for many types](#15-generics-one-function-for-many-types)
+- [16. Utility and mapped types: types from types](#16-utility-and-mapped-types-types-from-types)
+- [17. Strict mode: how strict should you be?](#17-strict-mode-how-strict-should-you-be)
   - [Experiment 12: the empty list](#experiment-12-the-empty-list)
-- [18. Data from outside](#18-data-from-outside)
+- [18. Validation: check data from outside](#18-validation-check-data-from-outside)
   - [Experiment 13: a guard that lies](#experiment-13-a-guard-that-lies)
-- [19. Where the types lie](#19-where-the-types-lie)
+- [19. Unsound types: where the compiler is wrong](#19-unsound-types-where-the-compiler-is-wrong)
   - [Experiment 14: a cat in the dog list](#experiment-14-a-cat-in-the-dog-list)
 - [20. Older code and new tools](#20-older-code-and-new-tools)
 - [21. Problems from production](#21-problems-from-production)
@@ -69,7 +69,7 @@ Before a result, you are asked to predict it. Take a moment to do it. Coming bac
 
 <!-- /toc -->
 
-## 1. Two names, one object
+## 1. Values and references: two names, one object
 
 A customer saves the cart for later. A colleague writes `const saved = cart;`. Is that a second cart?
 
@@ -139,7 +139,7 @@ The order's ID stayed. The customer's name changed. Spread copies **one level**.
 
 [Answers](#answers-to-lesson-1)
 
-## 2. Equal, or not?
+## 2. Equality and coercion: equal, or not?
 
 The shop's free shipping check says that `'0'` equals `0`. Is that right?
 
@@ -203,7 +203,7 @@ or: 10   nullish: 10
 
 [Answer](#answers-to-lesson-2)
 
-## 3. Functions remember
+## 3. Closures: functions remember
 
 Each mail needs a number. Who keeps the count between the calls?
 
@@ -311,7 +311,7 @@ A `var` exists from the start, with the value `undefined`. A function declaratio
 
 [Answer](#answers-to-lesson-3)
 
-## 4. Who is `this`?
+## 4. `this`: which object does a function use?
 
 A method counts the items in the cart. It works on the cart, and fails in a click handler. Why?
 
@@ -398,7 +398,7 @@ hello from Bike shop
 
 [Answer](#answers-to-lesson-4)
 
-## 5. Where methods live
+## 5. Prototypes and classes: where methods live
 
 The shop has 10,000 products in memory. Does each one carry its own copy of `label`?
 
@@ -455,7 +455,7 @@ The last line of the output is the trap. After a trip through JSON, the data is 
 
 [Answer](#answers-to-lesson-5)
 
-## 6. One thread, two queues
+## 6. The event loop: one thread, two queues
 
 JavaScript runs your code on **one thread**. So how can it wait for a server and still react to a click?
 
@@ -573,7 +573,7 @@ timer ran after 100000 microtasks
 
 [Answer](#answers-to-lesson-6)
 
-## 7. Promises and `await`
+## 7. Promises and `await`: results for later
 
 A **Promise** is an object for a result that isn't there yet. It is **pending**, and later either **fulfilled** with a value or **rejected** with an error. That happens only once.
 
@@ -726,7 +726,7 @@ broken HTTP 500
 silent The operation was aborted due to timeout
 ```
 
-Check `response.ok`, set a time limit with `AbortSignal.timeout`, and check the data (`z.object` is explained in [lesson 18](#18-data-from-outside)). In TypeScript, a caught value is `unknown`, so `instanceof Error` comes before `.message`.
+Check `response.ok`, set a time limit with `AbortSignal.timeout`, and check the data (`z.object` is explained in [lesson 18](#18-validation-check-data-from-outside)). In TypeScript, a caught value is `unknown`, so `instanceof Error` comes before `.message`.
 
 A time limit that ran out doesn't mean "failed". It means **unknown**: the server may have done the work. Stopping to wait doesn't undo it.
 
@@ -775,7 +775,7 @@ Error: mail server down
 
 [Answers](#answers-to-lesson-7)
 
-## 8. Modules
+## 8. Modules: share code between files
 
 The shop has one stock counter. How do two files share it?
 
@@ -824,7 +824,7 @@ Older Node code uses `require` instead. A module runs **once**, however many fil
 [Answer](#answers-to-lesson-8)
 
 
-## 9. What TypeScript is
+## 9. What TypeScript is: types, gone at run time
 
 In lesson 2, `'20' + 20` gave `'2020'`. The program ran, and nobody complained. Could a tool complain before the customer sees it?
 
@@ -916,7 +916,7 @@ The compiler option `erasableSyntaxOnly` rejects such features before Node does.
 
 [Answer](#answers-to-lesson-9)
 
-## 10. Shapes, not names
+## 10. Structural typing: shapes, not names
 
 A colleague passes a voucher to a function that expects a product. Should the compiler refuse?
 
@@ -1050,7 +1050,7 @@ Both describe shapes, and for a plain object they behave the same. These are the
 
 [Answer](#answers-to-lesson-10)
 
-## 11. What the compiler infers
+## 11. Type inference: what the compiler works out
 
 You don't need to write every type. The compiler **infers** it from the value. Which type does it choose?
 
@@ -1125,7 +1125,7 @@ console.log(routes.admin.length);
 
 [Answer](#answers-to-lesson-11)
 
-## 12. Narrowing
+## 12. Narrowing: from many possible types to one
 
 A function accepts a text, a number, a list or nothing. Inside, you must find out which one it is.
 
@@ -1209,7 +1209,7 @@ TypeError: Cannot read properties of null (reading 'length')
 
 [Answer](#answers-to-lesson-12)
 
-## 13. States that can't be wrong
+## 13. Discriminated unions: no impossible states
 
 A page loads orders. A first model says:
 
@@ -1333,7 +1333,7 @@ A caught error is `unknown` too. Check it with `instanceof Error`, rather than `
 
 [Answer](#answers-to-lesson-14)
 
-## 15. Generics
+## 15. Generics: one function for many types
 
 We want the prices of all products, and the names of all products. Do we write two functions?
 
@@ -1407,7 +1407,7 @@ interface Page<T> {
 
 [Answer](#answers-to-lesson-15)
 
-## 16. Types made from types
+## 16. Utility and mapped types: types from types
 
 The product has an ID, a name and a price. The form for a new product has no ID yet. Writing the type twice means changing it twice.
 
@@ -1502,7 +1502,7 @@ In a conditional type, `A extends B ? X : Y`, something special happens when `A`
 
 [Answer](#answers-to-lesson-16)
 
-## 17. How strict?
+## 17. Strict mode: how strict should you be?
 
 The same code can be accepted or rejected. It depends on the settings in **`tsconfig.json`**.
 
@@ -1590,7 +1590,7 @@ To move JavaScript to TypeScript, start with `allowJs`, so that both live togeth
 
 [Answer](#answers-to-lesson-17)
 
-## 18. Data from outside
+## 18. Validation: check data from outside
 
 The types in your program are only as true as the data that fills them. What if the server sends something else?
 
@@ -1673,7 +1673,7 @@ For your own API, don't write them twice by hand. Generate them from the API des
 
 [Answer](#answers-to-lesson-18)
 
-## 19. Where the types lie
+## 19. Unsound types: where the compiler is wrong
 
 TypeScript accepts some programs that will fail. That's on purpose: a stricter rule would reject much normal JavaScript.
 
@@ -1866,7 +1866,7 @@ Five problems, written as you would meet them.
 | What you see | Look here first |
 | --- | --- |
 | `'2020'` instead of `40` | Data from outside is a text ([lesson 9](#experiment-9-a-text-that-claims-to-be-a-number)) |
-| "Cannot read properties of undefined" | `this` lost ([lesson 4](#4-who-is-this)), or a type assertion ([lesson 14](#14-any-unknown-and-trust-me)) |
+| "Cannot read properties of undefined" | `this` lost ([lesson 4](#4-this-which-object-does-a-function-use)), or a type assertion ([lesson 14](#14-any-unknown-and-trust-me)) |
 | A value of `0` is replaced | `\|\|` instead of `??` ([experiment 1](#experiment-1-the-discount-of-zero)) |
 | All callbacks show the last value | `var` in a loop ([experiment 2](#experiment-2-three-mails)) |
 | The next line runs too early | A missing `await`, or `forEach` ([experiment 7](#experiment-7-the-loop-that-doesnt-wait)) |
@@ -1958,7 +1958,7 @@ The question: **"How do you type data from an API?"**
 - After the current code, all microtasks run, such as promise callbacks. Then one task, such as a timer.
 - The failure: a long calculation blocks everything; an endless chain of microtasks does too.
 - Follow-up: what prints first, a `setTimeout(0)` or a resolved promise? The promise.
-- See [lesson 6](#6-one-thread-two-queues).
+- See [lesson 6](#6-the-event-loop-one-thread-two-queues).
 
 **What does TypeScript guarantee at run time?**
 
@@ -1966,17 +1966,17 @@ The question: **"How do you type data from an API?"**
 - The holes: `any`, `as`, `!`, weak guards, changed narrowed values, arrays.
 - So check data at the borders.
 - Follow-up: then why use it? It catches mistakes before running, and makes changes safer.
-- See [lesson 19](#19-where-the-types-lie).
+- See [lesson 19](#19-unsound-types-where-the-compiler-is-wrong).
 
 **`any`, `unknown` and `never`?**
 
 - `any` turns checking off and spreads. `unknown` forces a check first. `never` means no value can be here, used for exhaustive checks.
-- See lessons [13](#13-states-that-cant-be-wrong) and [14](#14-any-unknown-and-trust-me).
+- See lessons [13](#13-discriminated-unions-no-impossible-states) and [14](#14-any-unknown-and-trust-me).
 
 **`Promise.all`, `allSettled`, and a `for` loop?**
 
 - `all`: fails fast, others keep running. `allSettled`: every result. A loop with `await`: one after another, for order or to protect a service.
-- See [lesson 7](#7-promises-and-await).
+- See [lesson 7](#7-promises-and-await-results-for-later).
 
 ### Questions to practise
 
@@ -1996,13 +1996,13 @@ console.log('E');
 
 - Answer first. It prints `E`, `B`, `D`, `A`, `C`.
 - Current code first (`E`). Then all microtasks: `B`, and `D`, which was added while they ran. Then the timers in the order they were set: `A`, then `C`.
-- See [lesson 6](#6-one-thread-two-queues).
+- See [lesson 6](#6-the-event-loop-one-thread-two-queues).
 
 **2. Why did `this` become `undefined`?** *They want the rule, and not "use an arrow".*
 
 - `this` depends on how the function is called. Passed as a value, it is called alone.
 - Follow-up: three cures? `bind`, an arrow, a class field arrow. The last one makes a function per object.
-- See [lesson 4](#4-who-is-this).
+- See [lesson 4](#4-this-which-object-does-a-function-use).
 
 **3. `interface` or `type`?** *They look for the real differences and a calm choice.*
 
@@ -2013,38 +2013,38 @@ console.log('E');
 
 - A discriminated union with a `never` check.
 - Follow-up: what about a new state? The `never` check points at every switch that forgot it. Without the check, you only hear of it where the function must return a value.
-- See [lesson 13](#13-states-that-cant-be-wrong).
+- See [lesson 13](#13-discriminated-unions-no-impossible-states).
 
 **5. Design a safe update function for a user.** *They want you to see the border.*
 
 - A schema that keeps only the allowed fields and checks their values, with the type taken from the schema.
 - `Pick` alone removes nothing at run time, and `Partial` checks no value.
 - Follow-up: the client sends `role: "admin"`. What happens? The schema drops or rejects it. A type wouldn't.
-- See [lessons 16](#16-types-made-from-types) and [18](#18-data-from-outside).
+- See [lessons 16](#16-utility-and-mapped-types-types-from-types) and [18](#18-validation-check-data-from-outside).
 
 **6. When is a type parameter useless?** *They look for the idea behind generics.*
 
 - When it appears in one place only, such as the return type. It should connect an input to an output.
 - Follow-up: type a paginated answer. `Page<T>` with `items: T[]`.
-- See [lesson 15](#15-generics).
+- See [lesson 15](#15-generics-one-function-for-many-types).
 
 **7. You checked for `null`. How can it still be `null`?** *They test narrowing and its limits.*
 
 - A function changed the object after the check. Copy the value into a `const` first.
 - Follow-up: what do `typeof` and truthiness miss? `typeof null` is `'object'`; `if (x)` drops `0` and `''`.
-- See [lesson 12](#12-narrowing).
+- See [lesson 12](#12-narrowing-from-many-possible-types-to-one).
 
 **8. What does structural typing mean for security?** *They want you to connect types and run time.*
 
 - A value fits if its shape fits, and it keeps its extra properties. So a database row typed as a public user still carries its secret fields.
 - Follow-up: how do you stop that? Build a new object, or use a schema that drops unknown keys.
-- See [lesson 10](#10-shapes-not-names).
+- See [lesson 10](#10-structural-typing-shapes-not-names).
 
 **9. What does a JSON round trip lose?** *They test prototypes.*
 
 - Methods and other functions, because JSON carries only data, and the class itself. Also `undefined` properties, and a `Date` becomes a text.
 - Follow-up: how do you get them back? Create the class from the data, or use plain functions.
-- See [lesson 5](#5-where-methods-live).
+- See [lesson 5](#5-prototypes-and-classes-where-methods-live).
 
 ### Scenarios
 
@@ -2161,30 +2161,30 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### JavaScript
 
-- **Values:** primitives are copied, objects are shared by reference. `const` protects the name, not the content. Spread copies one level only. ([Lesson 1](#1-two-names-one-object))
-- **Equality:** `===` compares without **coercion**, the automatic conversion. `||` replaces every falsy value (`0`, `''` too), `??` only `null` and `undefined`. ([Lesson 2](#2-equal-or-not))
-- **Closure:** a function together with the variables around it, which it can use later. `var` has one variable per function, `let` one per loop round. What a closure uses stays in memory. ([Lesson 3](#3-functions-remember))
+- **Values:** primitives are copied, objects are shared by reference. `const` protects the name, not the content. Spread copies one level only. ([Lesson 1](#1-values-and-references-two-names-one-object))
+- **Equality:** `===` compares without **coercion**, the automatic conversion. `||` replaces every falsy value (`0`, `''` too), `??` only `null` and `undefined`. ([Lesson 2](#2-equality-and-coercion-equal-or-not))
+- **Closure:** a function together with the variables around it, which it can use later. `var` has one variable per function, `let` one per loop round. What a closure uses stays in memory. ([Lesson 3](#3-closures-functions-remember))
 - **Hoisting:** `var` is `undefined` before its line, function declarations are ready, `let` and `const` can't be touched yet (temporal dead zone). ([Lesson 3](#hoisting))
-- **`this`:** decided by how the function is called. Passed alone, it's lost. Cure: `bind`, or an arrow, which takes `this` from where it's written. ([Lesson 4](#4-who-is-this))
-- **Prototype chain:** a missing property is looked up in the object's prototype, then further up. Methods of a class live there. JSON gives plain objects without them. ([Lesson 5](#5-where-methods-live))
-- **Event loop:** the current code, then all microtasks (promises, after `await`), then one task (timer, click). Long code blocks everything. ([Lesson 6](#6-one-thread-two-queues))
-- **Promises:** `await` pauses the function, not the thread. `all` fails at once and doesn't cancel; `allSettled` waits for all; `race` takes the first to settle, `any` the first to succeed. `forEach` ignores promises. By default, an unhandled rejection ends a Node process. ([Lesson 7](#7-promises-and-await))
+- **`this`:** decided by how the function is called. Passed alone, it's lost. Cure: `bind`, or an arrow, which takes `this` from where it's written. ([Lesson 4](#4-this-which-object-does-a-function-use))
+- **Prototype chain:** a missing property is looked up in the object's prototype, then further up. Methods of a class live there. JSON gives plain objects without them. ([Lesson 5](#5-prototypes-and-classes-where-methods-live))
+- **Event loop:** the current code, then all microtasks (promises, after `await`), then one task (timer, click). Long code blocks everything. ([Lesson 6](#6-the-event-loop-one-thread-two-queues))
+- **Promises:** `await` pauses the function, not the thread. `all` fails at once and doesn't cancel; `allSettled` waits for all; `race` takes the first to settle, `any` the first to succeed. `forEach` ignores promises. By default, an unhandled rejection ends a Node process. ([Lesson 7](#7-promises-and-await-results-for-later))
 - **`fetch`:** doesn't throw for 500, so check `ok`. Set a time limit. A timeout means "unknown". ([Lesson 7](#calling-an-api))
-- **Modules:** run once. Imports are live and read-only. ([Lesson 8](#8-modules))
+- **Modules:** run once. Imports are live and read-only. ([Lesson 8](#8-modules-share-code-between-files))
 
 ### TypeScript
 
-- **Types are erased.** Node strips them and checks nothing; `tsc` checks. ([Lesson 9](#9-what-typescript-is))
-- **Structural typing:** the shape counts, not the name. Extra properties stay at run time. A fresh object literal is checked for excess properties. A brand keeps two equal shapes apart. ([Lesson 10](#10-shapes-not-names))
+- **Types are erased.** Node strips them and checks nothing; `tsc` checks. ([Lesson 9](#9-what-typescript-is-types-gone-at-run-time))
+- **Structural typing:** the shape counts, not the name. Extra properties stay at run time. A fresh object literal is checked for excess properties. A brand keeps two equal shapes apart. ([Lesson 10](#10-structural-typing-shapes-not-names))
 - **`interface` or `type`:** only `type` makes unions; two interfaces with one name merge. ([Lesson 10](#interface-or-type))
-- **Inference:** a `const` primitive keeps a literal type; `let` and object properties widen. `satisfies` checks, and keeps the inferred type. ([Lesson 11](#11-what-the-compiler-infers))
-- **Narrowing:** `typeof`, `in`, `instanceof` and comparisons make the type smaller. A function that changes the object can make it wrong. ([Lesson 12](#12-narrowing))
-- **Discriminated union:** cases told apart by a property such as `kind`. **`never`** is the type with no value: assigning to it in `default` finds forgotten cases. ([Lesson 13](#13-states-that-cant-be-wrong))
+- **Inference:** a `const` primitive keeps a literal type; `let` and object properties widen. `satisfies` checks, and keeps the inferred type. ([Lesson 11](#11-type-inference-what-the-compiler-works-out))
+- **Narrowing:** `typeof`, `in`, `instanceof` and comparisons make the type smaller. A function that changes the object can make it wrong. ([Lesson 12](#12-narrowing-from-many-possible-types-to-one))
+- **Discriminated union:** cases told apart by a property such as `kind`. **`never`** is the type with no value: assigning to it in `default` finds forgotten cases. ([Lesson 13](#13-discriminated-unions-no-impossible-states))
 - **`any`** turns checks off. **`unknown`** forces a check. **`as`** and **`!`** are claims that nobody checks. So is a type guard's answer. ([Lessons 14](#14-any-unknown-and-trust-me) and [18](#experiment-13-a-guard-that-lies))
-- **Generics:** a type parameter should connect two places, such as input and result. In the return type alone, it's a cast. ([Lesson 15](#15-generics))
-- **Utility types:** `Partial` all optional, `Pick` some properties, `Omit` all but some, `Record` keys to values. `Readonly` is shallow; `Omit` accepts wrong keys and merges union cases. ([Lesson 16](#16-types-made-from-types))
-- **Strictness:** `strict` (default since 6.0) refuses hidden `any` and makes you handle `null`. `noUncheckedIndexedAccess` isn't part of it. ([Lesson 17](#17-how-strict))
-- **Borders:** check outside data with a schema, and take the type from it. ([Lesson 18](#18-data-from-outside))
+- **Generics:** a type parameter should connect two places, such as input and result. In the return type alone, it's a cast. ([Lesson 15](#15-generics-one-function-for-many-types))
+- **Utility types:** `Partial` all optional, `Pick` some properties, `Omit` all but some, `Record` keys to values. `Readonly` is shallow; `Omit` accepts wrong keys and merges union cases. ([Lesson 16](#16-utility-and-mapped-types-types-from-types))
+- **Strictness:** `strict` (default since 6.0) refuses hidden `any` and makes you handle `null`. `noUncheckedIndexedAccess` isn't part of it. ([Lesson 17](#17-strict-mode-how-strict-should-you-be))
+- **Borders:** check outside data with a schema, and take the type from it. ([Lesson 18](#18-validation-check-data-from-outside))
 
 ### Easy to mix up
 
@@ -2192,14 +2192,14 @@ Everything on a few pages. Each point leads to its lesson.
 | --- | --- |
 | Type check by `tsc` | Running with Node, which only strips types ([lesson 9](#node-runs-it-the-compiler-rejects-it)) |
 | `value as T` | A check ([lesson 14](#telling-the-compiler-what-you-believe)) |
-| `Readonly<T>` | A freeze: it is shallow, and only checked ([lesson 16](#16-types-made-from-types)) |
+| `Readonly<T>` | A freeze: it is shallow, and only checked ([lesson 16](#16-utility-and-mapped-types-types-from-types)) |
 | A failed `Promise.all` | Stopped work ([lesson 7](#when-one-of-them-fails)) |
 | `discount \|\| 10` (replaces `0`) | `discount ?? 10` (keeps `0`) ([experiment 1](#experiment-1-the-discount-of-zero)) |
 | Method form in an interface | Property with a function type, checked strictly ([lesson 19](#method-or-property)) |
 
 ### What happens if ...
 
-- **... a server sends a text where you typed a number?** Nothing complains until the result is wrong. ([Lesson 18](#18-data-from-outside))
+- **... a server sends a text where you typed a number?** Nothing complains until the result is wrong. ([Lesson 18](#18-validation-check-data-from-outside))
 - **... an `async` function inside `try` isn't awaited?** The `catch` doesn't run, and Node may stop. ([Experiment 8](#experiment-8-the-forgotten-await))
 - **... a calculation takes a second?** Every timer and request waits. ([Experiment 5](#experiment-5-one-long-calculation))
 - **... a method is passed to a timer?** `this` is lost. You get wrong output or a `TypeError`. ([Experiment 3](#experiment-3-the-timer-that-forgets-the-shop))

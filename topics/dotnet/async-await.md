@@ -6,7 +6,7 @@ Last updated: 24 December 2026
 
 This guide teaches `async` and `await` for web applications. It starts with one slow request, and ends with problems from production and decisions about design. Each lesson has one main idea and a small example from an online shop. You should know basic C# and what a web request is. Nothing else is needed.
 
-It describes .NET 10 with ASP.NET Core 10 and Entity Framework Core 10. .NET 10 is [the long-term support version](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). .NET 11 came out in November 2026. What it changes is in [lesson 17](#17-how-await-works-inside).
+It describes .NET 10 with ASP.NET Core 10 and Entity Framework Core 10. .NET 10 is [the long-term support version](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). .NET 11 came out in November 2026. What it changes is in [lesson 17](#17-the-state-machine-how-await-works-inside).
 
 **How sure is a statement?** Where it matters, the text says so:
 
@@ -20,33 +20,33 @@ Coming back before an interview? Go to [Brush up](#23-brush-up). It takes about 
 
 <!-- toc -->
 
-- [1. A thread that only waits](#1-a-thread-that-only-waits)
+- [1. Why async exists: a thread that only waits](#1-why-async-exists-a-thread-that-only-waits)
   - [Experiment 1: 200 customers at the same moment](#experiment-1-200-customers-at-the-same-moment)
-- [2. What runs first?](#2-what-runs-first)
+- [2. async and await: what runs first?](#2-async-and-await-what-runs-first)
   - [Experiment 2: follow the numbers](#experiment-2-follow-the-numbers)
-- [3. What is a task?](#3-what-is-a-task)
-- [4. When await doesn't wait](#4-when-await-doesnt-wait)
+- [3. Task: a result that comes later](#3-task-a-result-that-comes-later)
+- [4. Completed tasks: when await doesn't wait](#4-completed-tasks-when-await-doesnt-wait)
   - [Experiment 3: the second call](#experiment-3-the-second-call)
-- [5. Don't block on a task](#5-dont-block-on-a-task)
+- [5. Blocking calls: why .Result hurts](#5-blocking-calls-why-result-hurts)
   - [Experiment 4: 200 customers and .Result](#experiment-4-200-customers-and-result)
-- [6. Several calls at the same time](#6-several-calls-at-the-same-time)
-- [7. When a call fails](#7-when-a-call-fails)
+- [6. Task.WhenAll: several calls at once](#6-taskwhenall-several-calls-at-once)
+- [7. Exceptions: when a call fails](#7-exceptions-when-a-call-fails)
   - [Experiment 5: two errors and one success](#experiment-5-two-errors-and-one-success)
-- [8. One DbContext, one query at a time](#8-one-dbcontext-one-query-at-a-time)
-- [9. The customer leaves](#9-the-customer-leaves)
+- [8. DbContext: one query at a time](#8-dbcontext-one-query-at-a-time)
+- [9. Cancellation: the customer leaves](#9-cancellation-the-customer-leaves)
   - [Experiment 6: a report for nobody](#experiment-6-a-report-for-nobody)
-- [10. When nobody answers](#10-when-nobody-answers)
-- [11. Don't start work and forget it](#11-dont-start-work-and-forget-it)
+- [10. Timeouts: when nobody answers](#10-timeouts-when-nobody-answers)
+- [11. Fire and forget: work that gets lost](#11-fire-and-forget-work-that-gets-lost)
   - [Experiment 7: the mail server is down](#experiment-7-the-mail-server-is-down)
-- [12. Work after the response](#12-work-after-the-response)
-- [13. The last helmet](#13-the-last-helmet)
+- [12. Background services: work for later](#12-background-services-work-for-later)
+- [13. Race conditions: one helmet left](#13-race-conditions-one-helmet-left)
   - [Experiment 8: three customers, one helmet](#experiment-8-three-customers-one-helmet)
-- [14. Not too many at once](#14-not-too-many-at-once)
-- [15. When the processor is busy](#15-when-the-processor-is-busy)
+- [14. Limited concurrency: not too many at once](#14-limited-concurrency-not-too-many-at-once)
+- [15. CPU-bound work: a busy processor](#15-cpu-bound-work-a-busy-processor)
   - [Experiment 9: 100 requests that calculate](#experiment-9-100-requests-that-calculate)
-- [16. Long lists](#16-long-lists)
-- [17. How await works inside](#17-how-await-works-inside)
-- [18. The classic deadlock](#18-the-classic-deadlock)
+- [16. Async streams: lists piece by piece](#16-async-streams-lists-piece-by-piece)
+- [17. The state machine: how await works inside](#17-the-state-machine-how-await-works-inside)
+- [18. Deadlock: each waits for the other](#18-deadlock-each-waits-for-the-other)
 - [19. Problems from production](#19-problems-from-production)
   - [Problem 1: slow pages, and a processor that does nothing](#problem-1-slow-pages-and-a-processor-that-does-nothing)
   - [Problem 2: "A second operation was started on this context"](#problem-2-a-second-operation-was-started-on-this-context)
@@ -68,7 +68,7 @@ Coming back before an interview? Go to [Brush up](#23-brush-up). It takes about 
 
 <!-- /toc -->
 
-## 1. A thread that only waits
+## 1. Why async exists: a thread that only waits
 
 A customer opens the page of a product. The shop asks a shipping company for the price. The answer takes one second.
 
@@ -171,7 +171,7 @@ This kind of waiting has a name: **input and output**, or **I/O**. The processor
 
 [Answers](#answers-to-lesson-1)
 
-## 2. What runs first?
+## 2. async and await: what runs first?
 
 `await` pauses a method. But who continues, and when? This is the part that confuses most people, so let's look at it line by line.
 
@@ -350,7 +350,7 @@ While the I/O is running, **no thread is working on it or waiting for it**.
 
 [Answers](#answers-to-lesson-2)
 
-## 3. What is a task?
+## 3. Task: a result that comes later
 
 In lesson 2, `GetPriceAsync` gave us a task before it had a price. What did we get?
 
@@ -378,7 +378,7 @@ A task ends in one of three ways:
 | --- | --- |
 | A value, such as a price | `async Task<int>` |
 | Nothing | `async Task` |
-| Nothing, and nobody can wait for it | `async void`: don't, see [lesson 11](#11-dont-start-work-and-forget-it) |
+| Nothing, and nobody can wait for it | `async void`: don't, see [lesson 11](#11-fire-and-forget-work-that-gets-lost) |
 
 Inside the method, you write `return 5;`. The compiler puts the 5 into the task for you.
 
@@ -388,7 +388,7 @@ This is a favourite question in interviews. While we wait for another API, **whi
 
 None. We sent the request over the network. Now the answer is on its way, and there is nothing to calculate. When it arrives, the operating system tells .NET, and a thread of the pool continues our method. The task only remembers what must happen then.
 
-Some tasks do need a thread: `Task.Run` gives work to the thread pool, and a thread runs it. So a task can use a thread, but it isn't one. We'll look at `Task.Run` in [lesson 15](#15-when-the-processor-is-busy).
+Some tasks do need a thread: `Task.Run` gives work to the thread pool, and a thread runs it. So a task can use a thread, but it isn't one. We'll look at `Task.Run` in [lesson 15](#15-cpu-bound-work-a-busy-processor).
 
 ### Remember
 
@@ -403,7 +403,7 @@ Some tasks do need a thread: `Task.Run` gives work to the thread pool, and a thr
 
 [Answers](#answers-to-lesson-3)
 
-## 4. When await doesn't wait
+## 4. Completed tasks: when await doesn't wait
 
 We said that `await` pauses the method. That isn't always true.
 
@@ -471,7 +471,7 @@ This dictionary is fine for one caller. If many requests share it, use a `Concur
 
 [Answer](#answers-to-lesson-4)
 
-## 5. Don't block on a task
+## 5. Blocking calls: why .Result hurts
 
 We have an async method:
 
@@ -565,7 +565,7 @@ Then its caller must be async as well, and so on, up to the endpoint. This is ca
 
 ### What about the famous deadlock?
 
-You may have heard that `.Result` freezes the application forever. That happens in WPF, Windows Forms and the old ASP.NET. There, the rest of the method must continue on one special thread, and that thread is standing at `.Result`. We look at it step by step in [lesson 18](#18-the-classic-deadlock).
+You may have heard that `.Result` freezes the application forever. That happens in WPF, Windows Forms and the old ASP.NET. There, the rest of the method must continue on one special thread, and that thread is standing at `.Result`. We look at it step by step in [lesson 18](#18-deadlock-each-waits-for-the-other).
 
 The object that brings the code back to that thread is called the **synchronization context**. ASP.NET Core [doesn't have one](https://devblogs.microsoft.com/dotnet/configureawait-faq/). We checked: in our endpoint, `SynchronizationContext.Current` is `null`. So this deadlock doesn't happen there. But starvation does.
 
@@ -582,7 +582,7 @@ The object that brings the code back to that thread is called the **synchronizat
 
 [Answers](#answers-to-lesson-5)
 
-## 6. Several calls at the same time
+## 6. Task.WhenAll: several calls at once
 
 The product page needs three things: the stock, the shipping price and the reviews.
 
@@ -675,8 +675,8 @@ Now `A` starts `B` and `C` before it awaits: `await Task.WhenAll(B(), C());`
 ### When not to do this
 
 - **The second call needs the result of the first.** Then you must wait.
-- **The calls use the same `DbContext`.** That fails, see [lesson 8](#8-one-dbcontext-one-query-at-a-time).
-- **There are many calls.** Three are fine. A thousand can break the other side, see [lesson 14](#14-not-too-many-at-once).
+- **The calls use the same `DbContext`.** That fails, see [lesson 8](#8-dbcontext-one-query-at-a-time).
+- **There are many calls.** Three are fine. A thousand can break the other side, see [lesson 14](#14-limited-concurrency-not-too-many-at-once).
 
 ### Two words that are often mixed up
 
@@ -700,7 +700,7 @@ Now `A` starts `B` and `C` before it awaits: `await Task.WhenAll(B(), C());`
 
 [Answers](#answers-to-lesson-6)
 
-## 7. When a call fails
+## 7. Exceptions: when a call fails
 
 A single call is easy. `await` throws the exception, and you catch it as always:
 
@@ -856,7 +856,7 @@ You may also meet `Task.WhenAny`. It's finished when the **first** task is finis
 
 [Answers](#answers-to-lesson-7)
 
-## 8. One DbContext, one query at a time
+## 8. DbContext: one query at a time
 
 We learned to start calls together. So why not do the same with two database queries?
 
@@ -946,7 +946,7 @@ But `orders` and `customers` are two services of the same request. A `DbContext`
 
 [Answer](#answers-to-lesson-8)
 
-## 9. The customer leaves
+## 9. Cancellation: the customer leaves
 
 A customer opens a slow report, gets tired of waiting, and closes the browser. What does your server do?
 
@@ -1041,7 +1041,7 @@ This helps when the customer leaves. It doesn't help when the server crashes bet
 
 [Answers](#answers-to-lesson-9)
 
-## 10. When nobody answers
+## 10. Timeouts: when nobody answers
 
 In lesson 9, the customer stopped waiting. Now look at the other side: the shipping company doesn't answer. How long do **you** wait?
 
@@ -1144,7 +1144,7 @@ So a payment call needs a key that the bank recognises. If it sees the same key 
 
 [Answer](#answers-to-lesson-10)
 
-## 11. Don't start work and forget it
+## 11. Fire and forget: work that gets lost
 
 After an order, the shop sends a mail. The customer shouldn't wait for the mail server. So why not start the mail, and answer at once?
 
@@ -1267,7 +1267,7 @@ Now the error is visible. In our run, the customer got the status code 500. But 
 
 [Answer](#answers-to-lesson-11)
 
-## 12. Work after the response
+## 12. Background services: work for later
 
 The customer should get an answer at once. The mail should be sent a moment later. And errors must be seen. How do we get all three?
 
@@ -1356,7 +1356,7 @@ class MailJob(IServiceScopeFactory scopes)
 }
 ```
 
-More about scopes is in the guide about [dependency injection](dependency-injection.md#6-scopes).
+More about scopes is in the guide about [dependency injection](dependency-injection.md#6-scopes-one-set-of-objects-for-each-request).
 
 ### The limit of this solution
 
@@ -1375,7 +1375,7 @@ Then the job must be stored outside of the process: in a database table or in a 
 
 [Answer](#answers-to-lesson-12)
 
-## 13. The last helmet
+## 13. Race conditions: one helmet left
 
 There is one helmet left. Three customers press "Buy" at the same moment.
 
@@ -1503,7 +1503,7 @@ This checks and changes in one step. If no row was changed, the helmet is sold o
 
 [Answers](#answers-to-lesson-13)
 
-## 14. Not too many at once
+## 14. Limited concurrency: not too many at once
 
 At night, the shop prints 200 shipping labels. Each label is a call to the shipping company. We know `Task.WhenAll`, so we start all of them:
 
@@ -1622,7 +1622,7 @@ Caller number 21 waits for a free place, but for one second at most. After that,
 
 [Answer](#answers-to-lesson-14)
 
-## 15. When the processor is busy
+## 15. CPU-bound work: a busy processor
 
 So far, our code was waiting for somebody else. But some work is real calculation: making an image smaller, creating a PDF, encrypting a file. Does async help here?
 
@@ -1679,7 +1679,7 @@ app.MapGet("/cpu-run", async () => await Task.Run(() => Work()));
 
 [Answer](#answers-to-lesson-15)
 
-## 16. Long lists
+## 16. Async streams: lists piece by piece
 
 An export returns many orders. Reading them takes a while.
 
@@ -1748,7 +1748,7 @@ With Entity Framework Core, you get such a list from `db.Orders.AsNoTracking().A
 
 [Answer](#answers-to-lesson-16)
 
-## 17. How await works inside
+## 17. The state machine: how await works inside
 
 A method stops in the middle, and continues later on another thread. A normal method can't do that. So how does it work?
 
@@ -1840,7 +1840,7 @@ In .NET 11, the runtime itself can pause and continue methods. This is called [R
 
 [Answer](#answers-to-lesson-17)
 
-## 18. The classic deadlock
+## 18. Deadlock: each waits for the other
 
 In lesson 5, we said that `.Result` can freeze an application forever, but not in ASP.NET Core. Interviewers like to ask why. Now we know enough to answer.
 
@@ -2110,7 +2110,7 @@ It names the problem, the mechanism, the failure and the price. Try the same ord
 - During I/O, no thread waits at all.
 - `Task.Run` does use a thread, from the pool.
 - **Follow-up: which thread continues after `await`?** In ASP.NET Core, any thread of the pool, because there is no synchronization context.
-- See [lesson 3](#3-what-is-a-task).
+- See [lesson 3](#3-task-a-result-that-comes-later).
 
 **2. Why is `.Result` dangerous in ASP.NET Core, if it can't cause the classic deadlock?** *They test whether you know a rule, or its reason.*
 
@@ -2118,14 +2118,14 @@ It names the problem, the mechanism, the failure and the price. Try the same ord
 - Under load, all threads wait, and nobody can finish anything.
 - It hurts all pages, not only the one with the mistake.
 - **Follow-up: is it ever fine?** On a task that is surely finished, it doesn't block. `await` is still the better habit: `.Result` wraps errors in an `AggregateException`.
-- See [lesson 5](#5-dont-block-on-a-task).
+- See [lesson 5](#5-blocking-calls-why-result-hurts).
 
 **3. Two of three calls in `Task.WhenAll` fail. What happens?** *They test exact knowledge of errors.*
 
 - `WhenAll` waits for all three. The third isn't stopped.
 - `await` throws one exception. All of them are in the `Exception` of the task.
 - **Follow-up: how do you stop the others early?** Give all calls the token of one `CancellationTokenSource`. The failing call catches its own error, cancels the source, and throws again.
-- See [lesson 7](#7-when-a-call-fails).
+- See [lesson 7](#7-exceptions-when-a-call-fails).
 
 **4. Can I speed up a page by running its database queries together?** *They look for the limit of one `DbContext`, and for judgment.*
 
@@ -2133,21 +2133,21 @@ It names the problem, the mechanism, the failure and the price. Try the same ord
 - With a factory, each query gets its own, and its own connection.
 - First ask whether one better query is enough.
 - **Follow-up: what does it cost under load?** Two or three connections for each request. The connection pool can run empty, and the page becomes slower than before.
-- See [lesson 8](#8-one-dbcontext-one-query-at-a-time).
+- See [lesson 8](#8-dbcontext-one-query-at-a-time).
 
 **5. Does `Task.Run` help in a controller?** *They test the difference between waiting and calculating.*
 
 - For I/O, no: use the async method.
 - For calculation, it only moves the work to another thread of the same pool.
 - **Follow-up: and with an old library that blocks?** A pool thread is still blocked. Limit such calls.
-- See [lesson 15](#15-when-the-processor-is-busy).
+- See [lesson 15](#15-cpu-bound-work-a-busy-processor).
 
 **6. How do you protect shared data if you need `await` in the middle?** *They look for race conditions and for more than one server.*
 
 - `lock` doesn't allow `await` inside. `SemaphoreSlim` with `WaitAsync` does.
 - `Release` belongs in `finally`.
 - **Follow-up: you have three servers now.** The semaphore protects one process. Use one atomic update in the database.
-- See [lesson 13](#13-the-last-helmet).
+- See [lesson 13](#13-race-conditions-one-helmet-left).
 
 ### Scenarios
 
@@ -2157,7 +2157,7 @@ It names the problem, the mechanism, the failure and the price. Try the same ord
 - Look at the number of pool threads and its queue. If the count grows slowly, take the stacks and find the blocking line.
 - If the threads are normal, look at the duration of outgoing calls and the connection pools.
 - To survive today: more servers or a higher minimum of threads. The real fix: async for this path, and a load test that proves it.
-- See [lesson 5](#5-dont-block-on-a-task) and [chapter 19](#19-problems-from-production).
+- See [lesson 5](#5-blocking-calls-why-result-hurts) and [chapter 19](#19-problems-from-production).
 
 **2. The payment that ran twice.** *Staff.* Your shop calls the bank with a limit of 2 seconds and tries again after a timeout. Some customers paid twice. What went wrong, and what do you change?
 
@@ -2166,7 +2166,7 @@ It names the problem, the mechanism, the failure and the price. Try the same ord
 - Send an idempotency key that stays the same for all tries of one order, and save it before the first call.
 - If the result stays unknown, ask the bank for the state, and tell the customer "in progress", not "failed".
 - Don't cancel the payment call when the customer leaves.
-- See [lesson 10](#10-when-nobody-answers).
+- See [lesson 10](#10-timeouts-when-nobody-answers).
 
 **3. The big migration.** *Principal.* An application of ten years has 400 endpoints, and nearly all of them block. The management asks whether you should make everything async. What do you say?
 
@@ -2283,15 +2283,15 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### The core
 
-- **Asynchronous code** doesn't hold a thread while it waits. A single request doesn't get faster, but the same threads serve many more. ([Lesson 1](#1-a-thread-that-only-waits))
-- **A task** is an object that represents an operation, with its state and its result or error. It isn't a thread. During I/O, no thread waits. ([Lesson 3](#3-what-is-a-task))
-- **The call starts the work.** The method runs on the caller's thread until its first `await` on unfinished work. ([Lesson 2](#2-what-runs-first))
-- **`await`** pauses the method, and only if the operation isn't finished yet. Afterwards, any thread of the pool can continue. ([Lesson 4](#4-when-await-doesnt-wait))
-- **Inside**, the compiler builds a state machine that keeps the position and the variables. The rest of the method is the continuation. In .NET 11, the runtime can do this itself, as a preview feature for your code. ([Lesson 17](#17-how-await-works-inside))
+- **Asynchronous code** doesn't hold a thread while it waits. A single request doesn't get faster, but the same threads serve many more. ([Lesson 1](#1-why-async-exists-a-thread-that-only-waits))
+- **A task** is an object that represents an operation, with its state and its result or error. It isn't a thread. During I/O, no thread waits. ([Lesson 3](#3-task-a-result-that-comes-later))
+- **The call starts the work.** The method runs on the caller's thread until its first `await` on unfinished work. ([Lesson 2](#2-async-and-await-what-runs-first))
+- **`await`** pauses the method, and only if the operation isn't finished yet. Afterwards, any thread of the pool can continue. ([Lesson 4](#4-completed-tasks-when-await-doesnt-wait))
+- **Inside**, the compiler builds a state machine that keeps the position and the variables. The rest of the method is the continuation. In .NET 11, the runtime can do this itself, as a preview feature for your code. ([Lesson 17](#17-the-state-machine-how-await-works-inside))
 
 ### Easy to mix up
 
-These pairs come from lessons [3](#3-what-is-a-task), [6](#6-several-calls-at-the-same-time), [12](#12-work-after-the-response), [14](#14-not-too-many-at-once), [15](#15-when-the-processor-is-busy) and [18](#18-the-classic-deadlock).
+These pairs come from lessons [3](#3-task-a-result-that-comes-later), [6](#6-taskwhenall-several-calls-at-once), [12](#12-background-services-work-for-later), [14](#14-limited-concurrency-not-too-many-at-once), [15](#15-cpu-bound-work-a-busy-processor) and [18](#18-deadlock-each-waits-for-the-other).
 
 | This | Is not this |
 | --- | --- |
@@ -2304,30 +2304,30 @@ These pairs come from lessons [3](#3-what-is-a-task), [6](#6-several-calls-at-th
 
 ### Errors and cancellation
 
-- `await` on `Task.WhenAll` throws one exception. The others are in the `Exception` of its task. ([Lesson 7](#7-when-a-call-fails))
-- An exception in `async void` can't be caught by the caller, and normally ends the process. In a forgotten task, it disappears. ([Lesson 11](#11-dont-start-work-and-forget-it))
-- A cancellation token is only a request to stop. Pass it to every call. Don't pass it on after an important change has begun. ([Lesson 9](#9-the-customer-leaves))
-- After a timeout, you don't know whether the other side did the work. ([Lesson 10](#10-when-nobody-answers))
+- `await` on `Task.WhenAll` throws one exception. The others are in the `Exception` of its task. ([Lesson 7](#7-exceptions-when-a-call-fails))
+- An exception in `async void` can't be caught by the caller, and normally ends the process. In a forgotten task, it disappears. ([Lesson 11](#11-fire-and-forget-work-that-gets-lost))
+- A cancellation token is only a request to stop. Pass it to every call. Don't pass it on after an important change has begun. ([Lesson 9](#9-cancellation-the-customer-leaves))
+- After a timeout, you don't know whether the other side did the work. ([Lesson 10](#10-timeouts-when-nobody-answers))
 
 ### Rules, with their reason
 
-- **No `.Result` or `.Wait()` on an unfinished task.** One thread stands, and another is needed to finish the task. ([Lesson 5](#5-dont-block-on-a-task))
-- **One `DbContext`, one query at a time.** Two at once usually throw an `InvalidOperationException`, but not always. ([Lesson 8](#8-one-dbcontext-one-query-at-a-time))
-- **Several independent calls:** start all of them first, then `await Task.WhenAll`. ([Lesson 6](#6-several-calls-at-the-same-time))
-- **`ConfigureAwait(false)`** means: don't come back to the original context. Useful in libraries, not needed in ASP.NET Core applications. ([Lesson 18](#18-the-classic-deadlock))
-- **No `Task.Run` around code in an endpoint, just to await it.** It uses the same thread pool. ([Lesson 15](#15-when-the-processor-is-busy))
-- **`SemaphoreSlim` instead of `lock` when you need `await` inside,** with `Release` in `finally`. It protects one process only. ([Lesson 13](#13-the-last-helmet))
-- **A limit for many calls,** shared by all requests, and a time limit for each. `HttpClient` waits 100 seconds by default. ([Lesson 14](#14-not-too-many-at-once), [lesson 10](#10-when-nobody-answers))
-- **Work after the response** goes to a queue and a `BackgroundService`. In memory, it's lost at a restart. If it must not be lost, store it in a database table or a message queue. ([Lesson 12](#12-work-after-the-response))
+- **No `.Result` or `.Wait()` on an unfinished task.** One thread stands, and another is needed to finish the task. ([Lesson 5](#5-blocking-calls-why-result-hurts))
+- **One `DbContext`, one query at a time.** Two at once usually throw an `InvalidOperationException`, but not always. ([Lesson 8](#8-dbcontext-one-query-at-a-time))
+- **Several independent calls:** start all of them first, then `await Task.WhenAll`. ([Lesson 6](#6-taskwhenall-several-calls-at-once))
+- **`ConfigureAwait(false)`** means: don't come back to the original context. Useful in libraries, not needed in ASP.NET Core applications. ([Lesson 18](#18-deadlock-each-waits-for-the-other))
+- **No `Task.Run` around code in an endpoint, just to await it.** It uses the same thread pool. ([Lesson 15](#15-cpu-bound-work-a-busy-processor))
+- **`SemaphoreSlim` instead of `lock` when you need `await` inside,** with `Release` in `finally`. It protects one process only. ([Lesson 13](#13-race-conditions-one-helmet-left))
+- **A limit for many calls,** shared by all requests, and a time limit for each. `HttpClient` waits 100 seconds by default. ([Lesson 14](#14-limited-concurrency-not-too-many-at-once), [lesson 10](#10-timeouts-when-nobody-answers))
+- **Work after the response** goes to a queue and a `BackgroundService`. In memory, it's lost at a restart. If it must not be lost, store it in a database table or a message queue. ([Lesson 12](#12-background-services-work-for-later))
 
 ### What happens if ...
 
 - **... 200 requests block at once?** The pool adds threads slowly. All pages become slow, and the processor stays idle. Confirm it with `dotnet-counters` (threads grow slowly), then find the line with `dotnet-stack`. ([Experiment 4](#experiment-4-200-customers-and-result))
-- **... your time limit is over?** You get an `OperationCanceledException`. Check the customer's token to know who stopped, and return a default if the page works without the answer. ([Lesson 10](#10-when-nobody-answers))
+- **... your time limit is over?** You get an `OperationCanceledException`. Check the customer's token to know who stopped, and return a default if the page works without the answer. ([Lesson 10](#10-timeouts-when-nobody-answers))
 - **... the customer closes the browser?** The token is cancelled. Without a token in your code, the work goes on to the end. ([Experiment 6](#experiment-6-a-report-for-nobody))
 - **... two customers buy the last item, and there is an `await` between check and change?** Both can get it. ([Experiment 8](#experiment-8-three-customers-one-helmet))
-- **... an exception leaves `ExecuteAsync` of a `BackgroundService`?** By default, the application stops. ([Lesson 12](#12-work-after-the-response))
-- **... a streamed response fails in the middle?** The status 200 is already sent, so the customer gets a broken answer. ([Lesson 16](#16-long-lists))
+- **... an exception leaves `ExecuteAsync` of a `BackgroundService`?** By default, the application stops. ([Lesson 12](#12-background-services-work-for-later))
+- **... a streamed response fails in the middle?** The status 200 is already sent, so the customer gets a broken answer. ([Lesson 16](#16-async-streams-lists-piece-by-piece))
 
 ### One sentence for the interview
 

@@ -21,7 +21,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 
 | Topic | Covers | Learn | Interview | Quick recap | Print |
 | --- | --- | --- | --- | --- | --- |
-| System design | One story: a shop grows from one server to ten million visitors a day. Estimates, vertical and horizontal scaling, load balancers, health checks, replication, consistency, caching, CDN, queues, retries and idempotency, sharding, rate limits, API gateway, regions, leading a design conversation, five production problems, interview preparation | [Guide](topics/system-design/system-design.md) | [Questions](topics/system-design/system-design.md#24-preparing-for-the-interview) | [Brush up](topics/system-design/system-design.md#26-brush-up) | [PDF, 56 pages](pdf/System-Design.pdf) |
+| System design | One story: a shop grows from one server to ten million visitors a day. Estimates, vertical and horizontal scaling, load balancers, health checks, replication, consistency, caching, CDN, queues, retries and idempotency, sharding, rate limits, API gateway, regions, leading a design conversation, five production problems, interview preparation | [Guide](topics/system-design/system-design.md) | [Questions](topics/system-design/system-design.md#25-preparing-for-the-interview) | [Brush up](topics/system-design/system-design.md#27-brush-up) | [PDF, 56 pages](pdf/System-Design.pdf) |
 
 ### AWS
 

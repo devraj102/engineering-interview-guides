@@ -4,7 +4,7 @@
 
 Last updated: 24 December 2026
 
-This guide teaches the parts of Angular that every application uses: components, templates, dependency injection, routing, guards, HTTP, forms and tests. It starts with one button, and ends with decisions for a whole application. The example is a small online shop. You should be able to read simple TypeScript and HTML. If you last used Angular some years ago, [lesson 18](#18-older-code-that-you-will-meet) shows what replaced what.
+This guide teaches the parts of Angular that every application uses: components, templates, dependency injection, routing, guards, HTTP, forms and tests. It starts with one button, and ends with decisions for a whole application. The example is a small online shop. You should be able to read simple TypeScript and HTML. If you last used Angular some years ago, [lesson 18](#18-older-angular-code-you-will-still-meet) shows what replaced what.
 
 It describes Angular 22 (22.3, December 2026). RxJS and the inside of change detection are big topics of their own. This guide explains only as much of them as you need here.
 
@@ -16,33 +16,33 @@ Coming back before an interview? Go to [Brush up](#23-brush-up). It takes about 
 
 <!-- toc -->
 
-- [1. The first component](#1-the-first-component)
-- [2. Templates](#2-templates)
-- [3. Lists and track](#3-lists-and-track)
+- [1. Components: build the first one](#1-components-build-the-first-one)
+- [2. Templates: show data and react to clicks](#2-templates-show-data-and-react-to-clicks)
+- [3. Lists: @for and track](#3-lists-for-and-track)
   - [Experiment 1: the note that moves](#experiment-1-the-note-that-moves)
-- [4. Pipes and directives](#4-pipes-and-directives)
-- [5. Components talk to each other](#5-components-talk-to-each-other)
-- [6. When does the page change?](#6-when-does-the-page-change)
+- [4. Pipes and directives: format and change](#4-pipes-and-directives-format-and-change)
+- [5. Inputs and outputs: connect components](#5-inputs-and-outputs-connect-components)
+- [6. Change detection: when does the page change?](#6-change-detection-when-does-the-page-change)
   - [Experiment 2: the lock that is half there](#experiment-2-the-lock-that-is-half-there)
-- [7. The life of a component](#7-the-life-of-a-component)
+- [7. Lifecycle: from the first moment to the last](#7-lifecycle-from-the-first-moment-to-the-last)
   - [Experiment 3: a title that stays behind](#experiment-3-a-title-that-stays-behind)
-- [8. Services](#8-services)
-- [9. Which object do I get?](#9-which-object-do-i-get)
+- [8. Services: share data between components](#8-services-share-data-between-components)
+- [9. Dependency injection: which object do I get?](#9-dependency-injection-which-object-do-i-get)
   - [Experiment 4: the empty checkout](#experiment-4-the-empty-checkout)
-- [10. Routes](#10-routes)
+- [10. Routing: an address for each page](#10-routing-an-address-for-each-page)
   - [Experiment 5: the second product](#experiment-5-the-second-product)
-- [11. Guards](#11-guards)
-- [12. Load it later](#12-load-it-later)
+- [11. Guards: who may open a page?](#11-guards-who-may-open-a-page)
+- [12. Lazy loading: fetch code when it's needed](#12-lazy-loading-fetch-code-when-its-needed)
   - [Experiment 6: a "no", and still a download](#experiment-6-a-no-and-still-a-download)
-- [13. Talking to the server](#13-talking-to-the-server)
+- [13. HttpClient: talk to the server](#13-httpclient-talk-to-the-server)
   - [Experiment 7: the order that was never sent](#experiment-7-the-order-that-was-never-sent)
-- [14. The answer that comes too late](#14-the-answer-that-comes-too-late)
+- [14. Race conditions: answers that come too late](#14-race-conditions-answers-that-come-too-late)
   - [Experiment 8: the wrong product](#experiment-8-the-wrong-product)
-- [15. Interceptors](#15-interceptors)
-- [16. Forms](#16-forms)
+- [15. Interceptors: one place for all requests](#15-interceptors-one-place-for-all-requests)
+- [16. Forms: read and check what people type](#16-forms-read-and-check-what-people-type)
   - [Experiment 9: the missing country](#experiment-9-the-missing-country)
-- [17. Tests](#17-tests)
-- [18. Older code that you will meet](#18-older-code-that-you-will-meet)
+- [17. Testing: prove that a component works](#17-testing-prove-that-a-component-works)
+- [18. Older Angular: code you will still meet](#18-older-angular-code-you-will-still-meet)
 - [19. Problems from production](#19-problems-from-production)
   - [Problem 1: works by click, 404 by reload](#problem-1-works-by-click-404-by-reload)
   - [Problem 2: after the release, a link is dead](#problem-2-after-the-release-a-link-is-dead)
@@ -64,7 +64,7 @@ Coming back before an interview? Go to [Brush up](#23-brush-up). It takes about 
 
 <!-- /toc -->
 
-## 1. The first component
+## 1. Components: build the first one
 
 A shop page shows how many things are in the cart. A click on a button adds one.
 
@@ -128,7 +128,7 @@ The templates aren't read by the browser. Angular's compiler turns them into Jav
 
 [Answer](#answers-to-lesson-1)
 
-## 2. Templates
+## 2. Templates: show data and react to clicks
 
 A template is HTML with a few additions. Each one says in which direction the data goes:
 
@@ -216,7 +216,7 @@ You lose this protection if you call a method that starts with `bypassSecurityTr
 
 [Answer](#answers-to-lesson-2)
 
-## 3. Lists and `track`
+## 3. Lists: `@for` and `track`
 
 ```html
 @for (item of items(); track item.id) {
@@ -301,7 +301,7 @@ With `item.id`, Angular knows that the helmet is gone. It removes that row. The 
 
 [Answer](#answers-to-lesson-3)
 
-## 4. Pipes and directives
+## 4. Pipes and directives: format and change
 
 Two small tools keep components simple.
 
@@ -337,7 +337,7 @@ A pipe is **pure** by default. Angular calls it again only when it gets a new va
 
 [Answer](#answers-to-lesson-4)
 
-## 5. Components talk to each other
+## 5. Inputs and outputs: connect components
 
 The product card has a button "Buy". The cart lives in the page around it. How does the card tell the page?
 
@@ -423,7 +423,7 @@ Sometimes the parent wants to pass not a value, but HTML: `<app-panel><p>On its 
 
 [Answer](#answers-to-lesson-5)
 
-## 6. When does the page change?
+## 6. Change detection: when does the page change?
 
 In the spreadsheet, the result changes because the cell says: "I have a new value." What if we change something and nobody says it?
 
@@ -533,7 +533,7 @@ The reasons are: a signal that its template reads has changed, an input has a ne
 
 [Answer](#answers-to-lesson-6)
 
-## 7. The life of a component
+## 7. Lifecycle: from the first moment to the last
 
 A component is created, gets its inputs, is shown, and one day is destroyed. When may your code run?
 
@@ -645,7 +645,7 @@ Two more hooks: `ngOnChanges` runs each time an input gets a new value. `afterNe
 
 [Answer](#answers-to-lesson-7)
 
-## 8. Services
+## 8. Services: share data between components
 
 The header shows the number of items in the cart, and the product page adds items. Neither is the parent of the other. Who owns the cart?
 
@@ -683,7 +683,7 @@ This is **dependency injection**. The class says what it needs, and somebody els
 
 [Answer](#answers-to-lesson-8)
 
-## 9. Which object do I get?
+## 9. Dependency injection: which object do I get?
 
 "One object for the whole application" has an exception, and it has surprised many teams.
 
@@ -782,7 +782,7 @@ Now `inject(API_URL)` gives the text, and `inject(Prices)` gives a `WinterPrices
 [Answer](#answers-to-lesson-9)
 
 
-## 10. Routes
+## 10. Routing: an address for each page
 
 The shop has a list, a page for each product, and a checkout. A customer wants to send the link of a product to a friend.
 
@@ -844,7 +844,7 @@ page: Snapshot: 1
 page: Input: 2
 ```
 
-**Explain.** "ProductPage created" appears only once. The route is still `products/:id`, so the router keeps the component and changes only the parameter. The snapshot was read when the component was created, and nobody reads it again. It's the same story as `ngOnInit` in [lesson 7](#7-the-life-of-a-component).
+**Explain.** "ProductPage created" appears only once. The route is still `products/:id`, so the router keeps the component and changes only the parameter. The snapshot was read when the component was created, and nobody reads it again. It's the same story as `ngOnInit` in [lesson 7](#7-lifecycle-from-the-first-moment-to-the-last).
 
 **Apply.** If an address can change while the page stays open, use the input, or the stream `ActivatedRoute.paramMap`. A snapshot is right only for something that can't change on this page.
 
@@ -856,7 +856,7 @@ page: Input: 2
 
 [Answer](#answers-to-lesson-10)
 
-## 11. Guards
+## 11. Guards: who may open a page?
 
 Only signed-in customers may see their orders. A visitor should go to the login page, and afterwards come back to the orders.
 
@@ -918,7 +918,7 @@ With `canMatch`, a "no" means: go on and try the next route. So the same address
 
 [Answer](#answers-to-lesson-11)
 
-## 12. Load it later
+## 12. Lazy loading: fetch code when it's needed
 
 Most visitors look at products and leave. Why should they download the checkout?
 
@@ -1009,7 +1009,7 @@ console: canMatch says no
 
 [Answer](#answers-to-lesson-12)
 
-## 13. Talking to the server
+## 13. HttpClient: talk to the server
 
 `HttpClient` sends requests. It returns an **`Observable`**, a stream of values that will come. You need one fact about it today, and it's the one that everybody meets first.
 
@@ -1137,7 +1137,7 @@ Repeat a failed `GET` if you like, because asking twice does no harm. Never repe
 
 [Answer](#answers-to-lesson-13)
 
-## 14. The answer that comes too late
+## 14. Race conditions: answers that come too late
 
 A customer clicks on the helmet, and right after that on the lock.
 
@@ -1230,7 +1230,7 @@ For an order, cancelling would be wrong. The request may already have reached th
 
 [Answer](#answers-to-lesson-14)
 
-## 15. Interceptors
+## 15. Interceptors: one place for all requests
 
 Every request needs the customer's token. There are 80 calls in 20 services.
 
@@ -1291,7 +1291,7 @@ Good: the token, a correlation ID, logging, one reaction to 401. Bad: a red mess
 
 [Answer](#answers-to-lesson-15)
 
-## 16. Forms
+## 16. Forms: read and check what people type
 
 The checkout asks for an email address. We must check it, show a message at the right moment, and send it once.
 
@@ -1462,7 +1462,7 @@ This time there's one order. While the action is running, a second click does no
 
 [Answer](#answers-to-lesson-16)
 
-## 17. Tests
+## 17. Testing: prove that a component works
 
 What should a test of the product page check? Not that a method was called. It should check what the customer sees and what the server gets.
 
@@ -1570,7 +1570,7 @@ New projects use **Vitest**. Older ones use Karma with Jasmine, which is still s
 
 [Answer](#answers-to-lesson-17)
 
-## 18. Older code that you will meet
+## 18. Older Angular: code you will still meet
 
 This table says what you're looking at:
 
@@ -1671,7 +1671,7 @@ We tested the handler with a line in the console instead of the reload. The text
 
 **What you see.** A security check finds your customers' tokens in the log of a company that only delivers exchange rates.
 
-**The code.** An interceptor adds the token to every request. For a test, we let a careless one write it into the header `X-Careless`. The one from [lesson 15](#15-interceptors), which looks at the address, was active, too:
+**The code.** An interceptor adds the token to every request. For a test, we let a careless one write it into the header `X-Careless`. The one from [lesson 15](#15-interceptors-one-place-for-all-requests), which looks at the address, was active, too:
 
 ```text
 > click Ours
@@ -1713,7 +1713,7 @@ page: Loading ...
 
 **What happens.** The server answered with an error. This page knows only two states: "I have the list" and "I don't have it yet". The third one, "it failed", looks like the second.
 
-**The fix.** Give every page that loads something four states: loading, error, empty and data. `httpResource` has them ([lesson 13](#13-talking-to-the-server)). With `subscribe`, handle `error`. And you'll never hear of errors in a browser if you don't collect them. Provide your own `ErrorHandler`, and let it send them to your monitoring. Add `provideBrowserGlobalErrorListeners()`, as new projects do. Without it, our handler got an error from a click, but not this one from `subscribe`. *Source: [unhandled errors](https://angular.dev/best-practices/error-handling).*
+**The fix.** Give every page that loads something four states: loading, error, empty and data. `httpResource` has them ([lesson 13](#13-httpclient-talk-to-the-server)). With `subscribe`, handle `error`. And you'll never hear of errors in a browser if you don't collect them. Provide your own `ErrorHandler`, and let it send them to your monitoring. Add `provideBrowserGlobalErrorListeners()`, as new projects do. Without it, our handler got an error from a click, but not this one from `subscribe`. *Source: [unhandled errors](https://angular.dev/best-practices/error-handling).*
 
 ### From the sign to the cause
 
@@ -1790,7 +1790,7 @@ Practise these five until they come easily. The points are an outline, so use yo
 It names the purpose, the mechanism, the failure, the price and a use. Try the same order for the others.
 
 - **Follow-up: how is this different from ASP.NET Core?** There, a scope is usually one request, and you choose a lifetime at registration. In Angular, there are no requests. The place in the tree plays that role.
-- See [lesson 9](#9-which-object-do-i-get).
+- See [lesson 9](#9-dependency-injection-which-object-do-i-get).
 
 **How does change detection work: how does Angular know that it must update the page?**
 
@@ -1799,7 +1799,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - The failure: changing a list from the inside. The signal says nothing, and `computed` and children stay old.
 - Before that, Zone.js watched all timers, events and requests, and Angular checked much more than it had to. The price of the new way is discipline: a plain field tells nobody.
 - **Follow-up: why did the page itself show the new number?** The click was handled in it, so it was checked anyway. That hides the mistake.
-- See [lesson 6](#6-when-does-the-page-change).
+- See [lesson 6](#6-change-detection-when-does-the-page-change).
 
 **What happens between a click on a link and the new page?**
 
@@ -1808,7 +1808,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - Then the page's code is loaded, if it's lazy, and the component is created. If only a parameter changed, the old component stays.
 - The failure: code that runs only at creation shows the old product.
 - **Follow-up: does a guard stop the download?** `canActivate` stops a lazy page, but not a lazy file with routes. `canMatch` stops both. Preloading asks neither.
-- See [lesson 11](#11-guards) and [experiment 6](#experiment-6-a-no-and-still-a-download).
+- See [lesson 11](#11-guards-who-may-open-a-page) and [experiment 6](#experiment-6-a-no-and-still-a-download).
 
 **How do you load data for a page?**
 
@@ -1817,7 +1817,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - The failures: no `subscribe` and nothing is sent, two and it's sent twice, or a late answer overwrites a new one.
 - The type in `get<Product>` isn't checked at run time.
 - **Follow-up: where do you handle errors?** What's the same everywhere, such as 401, in an interceptor. What the page shows, in the page.
-- See [lesson 13](#13-talking-to-the-server) and [lesson 14](#14-the-answer-that-comes-too-late).
+- See [lesson 13](#13-httpclient-talk-to-the-server) and [lesson 14](#14-race-conditions-answers-that-come-too-late).
 
 **Reactive forms or signal forms?**
 
@@ -1827,7 +1827,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - The price of changing: two ways in one application. So use it for new areas, and don't rewrite.
 - **Follow-up: how do you show an error that only the server knows?** Reactive: `setErrors` on the field. Signal: return it from the action.
 - **Second follow-up: is a double order impossible now?** No. A request repeated after a timeout, or a customer who reloads and orders again, still gives two. The server needs an idempotency key, and the browser must keep it over a reload.
-- See [lesson 16](#16-forms).
+- See [lesson 16](#16-forms-read-and-check-what-people-type).
 
 ### Questions to practise
 
@@ -1836,7 +1836,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - In the constructor, the inputs aren't set yet. It's the place for `inject`.
 - `ngOnInit` runs once, after the first inputs. It doesn't run again when an input changes.
 - **Follow-up: so where do you load data that depends on an input?** In a resource that reads the input, so that it follows each change.
-- See [lesson 7](#7-the-life-of-a-component).
+- See [lesson 7](#7-lifecycle-from-the-first-moment-to-the-last).
 
 **2. Is a guard security?** *They want one clear word, and then the reason.*
 
@@ -1850,7 +1850,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - It tells Angular which row belongs to which item, so that rows can be kept.
 - With the index, the state of a row, such as text and focus, stays at the position when the items move.
 - **Follow-up: and by the object itself?** If the server sends new objects each time, no row is recognised, and all are built again.
-- See [lesson 3](#3-lists-and-track).
+- See [lesson 3](#3-lists-for-and-track).
 
 **4. Is Angular safe against XSS?** *They want the default and its limits.*
 
@@ -1864,14 +1864,14 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - For what every request needs: token, correlation ID, logging, one reaction to 401.
 - Not for messages, and not for things that only one page needs.
 - **Follow-up: how do you make an exception for one request?** Set a value in its `HttpContext`, and let the interceptor read it. *Source: [context tokens](https://angular.dev/guide/http/interceptors#request-and-response-metadata).*
-- See [lesson 15](#15-interceptors).
+- See [lesson 15](#15-interceptors-one-place-for-all-requests).
 
 **6. What do you test in an Angular application, and what not?** *They want to hear priorities, and not a percentage.*
 
 - Services with rules, components with decisions, guards and interceptors. Not that Angular can show a value.
 - From the outside: answer for the server, look at the page, click. A few end-to-end tests for the ways that earn money.
 - **Follow-up: your test is green, and the feature is broken. How?** It checked a call on a fake, and not the result. That's the question at the end of lesson 17.
-- See [lesson 17](#17-tests).
+- See [lesson 17](#17-testing-prove-that-a-component-works).
 
 ### Scenarios
 
@@ -1882,7 +1882,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - Make routes lazy, and use `@defer` for heavy parts of a page. Check that no normal `import` brings them back.
 - Set a size limit in the build, so that it stays fixed.
 - If a picture or text must appear sooner than JavaScript can run, think about server-side rendering, and name its price.
-- See [lesson 12](#12-load-it-later).
+- See [lesson 12](#12-lazy-loading-fetch-code-when-its-needed).
 
 **2. The wrong customer.** *Senior.* Support reports: "I clicked on customer B, and I saw the address of customer A." It happens rarely, and nobody can repeat it. Where do you look?
 
@@ -1891,7 +1891,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - Fix: a resource that depends on the ID, or `switchMap`.
 - Write a test in which the first answer comes last.
 - Say why it matters: this isn't a cosmetic error. Personal data was shown to the wrong place, and somebody may have changed the wrong customer.
-- See [lesson 14](#14-the-answer-that-comes-too-late) and [experiment 5](#experiment-5-the-second-product).
+- See [lesson 14](#14-race-conditions-answers-that-come-too-late) and [experiment 5](#experiment-5-the-second-product).
 
 **3. The old application.** *Staff.* You take over an application with Angular 14, 300 components, modules everywhere and few tests. The company wants "Angular 22 by summer". What do you propose?
 
@@ -1902,7 +1902,7 @@ It names the purpose, the mechanism, the failure, the price and a use. Try the s
 - After that, new code in the new style, and old code when you must touch it anyway.
 - **A good answer also says what you don't do:** stop all features for half a year and write everything again.
 - **Follow-up: which change is the most dangerous?** The way in which the page is updated. Code that relied on Zone.js stays quiet and shows old data. `ng update` keeps the old behaviour for existing components, so change it one by one, with tests.
-- See [lesson 18](#18-older-code-that-you-will-meet).
+- See [lesson 18](#18-older-angular-code-you-will-still-meet).
 
 **4. Four teams, one shop.** *Principal or architect.* Four teams work in one Angular application. Every release waits for the slowest team. The teams ask for micro frontends. How do you decide?
 
@@ -1942,7 +1942,7 @@ Each answer first gives the result, and then the reason.
 
 ### Answers to lesson 5
 
-5. Let the card call a service, such as `Cart` in [lesson 8](#8-services). The levels between don't need to know. For one level, an output is still the simplest.
+5. Let the card call a service, such as `Cart` in [lesson 8](#8-services-share-data-between-components). The levels between don't need to know. For one level, an output is still the simplest.
 
 ### Answers to lesson 6
 
@@ -2002,18 +2002,18 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### The core
 
-- **Component:** a class with a template. The class holds the state, and the template describes the page for it. ([Lesson 1](#1-the-first-component))
-- **Signal:** a value that tells its readers when it's replaced. That starts **change detection**, the check of what the page must show. **`computed`** calculates from signals and keeps the result until one changes. ([Lesson 6](#6-when-does-the-page-change))
-- **Bindings:** `[ ]` goes into the element, `( )` comes out, `{{ }}` shows text. ([Lesson 2](#2-templates))
-- **Input and output:** data goes down, events go up. `model` is both, for small controls. ([Lesson 5](#5-components-talk-to-each-other))
-- **Pipe and directive:** a pipe changes how a value is shown. A directive adds behaviour to an existing element. ([Lesson 4](#4-pipes-and-directives))
-- **Service:** a class without a page, for shared state and rules. `@Service()` gives one for the application. ([Lesson 8](#8-services))
-- **Injector:** finds or creates what a class asks for. It searches components, then the route, then root. The first provider wins. ([Lesson 9](#9-which-object-do-i-get))
+- **Component:** a class with a template. The class holds the state, and the template describes the page for it. ([Lesson 1](#1-components-build-the-first-one))
+- **Signal:** a value that tells its readers when it's replaced. That starts **change detection**, the check of what the page must show. **`computed`** calculates from signals and keeps the result until one changes. ([Lesson 6](#6-change-detection-when-does-the-page-change))
+- **Bindings:** `[ ]` goes into the element, `( )` comes out, `{{ }}` shows text. ([Lesson 2](#2-templates-show-data-and-react-to-clicks))
+- **Input and output:** data goes down, events go up. `model` is both, for small controls. ([Lesson 5](#5-inputs-and-outputs-connect-components))
+- **Pipe and directive:** a pipe changes how a value is shown. A directive adds behaviour to an existing element. ([Lesson 4](#4-pipes-and-directives-format-and-change))
+- **Service:** a class without a page, for shared state and rules. `@Service()` gives one for the application. ([Lesson 8](#8-services-share-data-between-components))
+- **Injector:** finds or creates what a class asks for. It searches components, then the route, then root. The first provider wins. ([Lesson 9](#9-dependency-injection-which-object-do-i-get))
 - **`InjectionToken`:** the key for something that isn't a class, such as a text. ([Lesson 9](#something-else-than-a-class))
-- **Route:** connects an address with a component. The first one that fits wins, so `**` is last. `routerLink` stays in the application, and `href` starts it again. ([Lesson 10](#10-routes))
-- **Lazy loading:** a route's code is downloaded when it's needed. The price is a wait at the first click. One normal `import` brings the code back into the first download. ([Lesson 12](#12-load-it-later))
-- **Guard:** a function that the router asks. It answers yes, no or another address, at once or later. ([Lesson 11](#11-guards))
-- **Interceptor:** a function that every `HttpClient` request and its answer pass through. ([Lesson 15](#15-interceptors))
+- **Route:** connects an address with a component. The first one that fits wins, so `**` is last. `routerLink` stays in the application, and `href` starts it again. ([Lesson 10](#10-routing-an-address-for-each-page))
+- **Lazy loading:** a route's code is downloaded when it's needed. The price is a wait at the first click. One normal `import` brings the code back into the first download. ([Lesson 12](#12-lazy-loading-fetch-code-when-its-needed))
+- **Guard:** a function that the router asks. It answers yes, no or another address, at once or later. ([Lesson 11](#11-guards-who-may-open-a-page))
+- **Interceptor:** a function that every `HttpClient` request and its answer pass through. ([Lesson 15](#15-interceptors-one-place-for-all-requests))
 
 ### What runs when
 
@@ -2021,17 +2021,17 @@ Everything on a few pages. Each point leads to its lesson.
 - **Only the parameter changes:** the router keeps the component. Snapshots and `ngOnInit` show the old one. ([Experiment 5](#experiment-5-the-second-product))
 - **Reasons to check an `OnPush` component:** a signal in its template changed, a new input value, an event in it or below it, `markForCheck`. ([Lesson 6](#a-plain-field-is-worse))
 - **Interceptors:** the request goes from first to last, and the answer from last to first. ([Lesson 15](#in-which-order))
-- **Several guards of one route** start at the same time. The first in the list that doesn't say yes decides. ([Lesson 11](#11-guards))
+- **Several guards of one route** start at the same time. The first in the list that doesn't say yes decides. ([Lesson 11](#11-guards-who-may-open-a-page))
 - **Who cleans up?** Angular destroys the component. You stop timers and subscriptions, with `DestroyRef` or `takeUntilDestroyed`. ([Lesson 7](#who-cleans-up))
 
 ### Easy to mix up
 
 | This | Is not this |
 | --- | --- |
-| `@if`: creates and destroys | `[hidden]`: only invisible ([lesson 2](#2-templates)) |
-| `providers` in root: one object | `providers` in a component: one for each instance ([lesson 9](#9-which-object-do-i-get)) |
+| `@if`: creates and destroys | `[hidden]`: only invisible ([lesson 2](#2-templates-show-data-and-react-to-clicks)) |
+| `providers` in root: one object | `providers` in a component: one for each instance ([lesson 9](#9-dependency-injection-which-object-do-i-get)) |
 | `canActivate`: a "no" stops the navigation | `canMatch`: a "no" tries the next route ([lesson 11](#other-kinds)) |
-| `HttpClient`: starts with `subscribe`, each time | `httpResource`: starts by itself, and follows its signals ([lesson 13](#13-talking-to-the-server)) |
+| `HttpClient`: starts with `subscribe`, each time | `httpResource`: starts by itself, and follows its signals ([lesson 13](#13-httpclient-talk-to-the-server)) |
 | `value`: without disabled fields | `getRawValue()`: with them ([experiment 9](#experiment-9-the-missing-country)) |
 | `touched`: was in the field and left it | `dirty`: changed the value ([lesson 16](#a-reactive-form)) |
 | `useValue`: this object | `useClass`: create one of this class ([lesson 9](#something-else-than-a-class)) |
@@ -2046,7 +2046,7 @@ Everything on a few pages. Each point leads to its lesson.
 - **Token only to addresses on your list.** An interceptor sees every `HttpClient` request. ([Problem 3](#problem-3-the-token-goes-to-a-stranger))
 - **Four states for each page that loads:** loading, error, empty, data. ([Problem 5](#problem-5-the-page-that-loads-forever))
 - **`get<Product>` checks nothing** at run time. ([Lesson 13](#the-type-is-a-promise-not-a-check))
-- **A test waits with `whenStable`** before it looks, because the page is updated a moment after the signal. Test what the customer sees, and not the calls. ([Lesson 17](#17-tests))
+- **A test waits with `whenStable`** before it looks, because the page is updated a moment after the signal. Test what the customer sees, and not the calls. ([Lesson 17](#17-testing-prove-that-a-component-works))
 - **Never repeat a `POST` blindly.** The first one may have arrived. ([Lesson 13](#when-it-fails))
 
 ### What changed lately
@@ -2056,7 +2056,7 @@ Everything on a few pages. Each point leads to its lesson.
 - **21:** no Zone.js by default, and Vitest in new projects.
 - **22:** `OnPush` by default, `@Service`, and signal forms and resources are stable. One major version a year from now on.
 
-More: [lesson 18](#18-older-code-that-you-will-meet).
+More: [lesson 18](#18-older-angular-code-you-will-still-meet).
 
 ### What happens if ...
 
@@ -2064,7 +2064,7 @@ More: [lesson 18](#18-older-code-that-you-will-meet).
 - **... you release while customers are in the shop?** Their page asks for old files, and talks to the new API. Keep the files for some days, reload once if one is missing, and let the API serve the previous version, too. ([Problem 2](#problem-2-after-the-release-a-link-is-dead))
 - **... the slow answer comes last?** It overwrites the new one, unless the old request is cancelled. ([Experiment 8](#experiment-8-the-wrong-product))
 - **... `canActivate` says no to a lazy area?** With `loadChildren`, the file with the routes is already loaded. With `loadComponent`, nothing is. ([Experiment 6](#experiment-6-a-no-and-still-a-download))
-- **... somebody clicks "Order" twice?** A reactive form sends twice, if you don't stop it. A signal form ignores the second submit while the first is running. The server must recognise the repetition in any case. ([Lesson 16](#16-forms), [problem 4](#problem-4-every-order-arrives-twice))
+- **... somebody clicks "Order" twice?** A reactive form sends twice, if you don't stop it. A signal form ignores the second submit while the first is running. The server must recognise the repetition in any case. ([Lesson 16](#16-forms-read-and-check-what-people-type), [problem 4](#problem-4-every-order-arrives-twice))
 
 ### Decisions
 

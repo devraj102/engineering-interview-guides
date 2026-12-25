@@ -20,29 +20,29 @@ The output under **Observe** comes from real runs on our own computer, not from 
 
 <!-- toc -->
 
-- [1. Why Lambda exists](#1-why-lambda-exists)
-- [2. Your first function](#2-your-first-function)
+- [1. Lambda: code without your own server](#1-lambda-code-without-your-own-server)
+- [2. The handler: your first function](#2-the-handler-your-first-function)
   - [Experiment 1: three orders, one constructor](#experiment-1-three-orders-one-constructor)
-- [3. The place where your code runs](#3-the-place-where-your-code-runs)
+- [3. Execution environment: where code runs](#3-execution-environment-where-code-runs)
   - [Experiment 2: Ben buys Anna's ring](#experiment-2-ben-buys-annas-ring)
   - [Experiment 3: the email that waits](#experiment-3-the-email-that-waits)
-- [4. Many orders at once](#4-many-orders-at-once)
+- [4. Concurrency: many orders at once](#4-concurrency-many-orders-at-once)
   - [Experiment 4: one after the other, then together](#experiment-4-one-after-the-other-then-together)
   - [Experiment 5: a limit of two](#experiment-5-a-limit-of-two)
-- [5. The slow first order](#5-the-slow-first-order)
-- [6. When the function stops halfway](#6-when-the-function-stops-halfway)
+- [5. Cold starts: why the first order is slow](#5-cold-starts-why-the-first-order-is-slow)
+- [6. Errors and timeouts: stopped halfway](#6-errors-and-timeouts-stopped-halfway)
   - [Experiment 6: the printer hangs](#experiment-6-the-printer-hangs)
-- [7. A front door: API Gateway](#7-a-front-door-api-gateway)
+- [7. API Gateway: a front door for Lambda](#7-api-gateway-a-front-door-for-lambda)
   - [Experiment 7: one function, two doors](#experiment-7-one-function-two-doors)
-- [8. The door doesn't wait forever](#8-the-door-doesnt-wait-forever)
+- [8. API Gateway timeouts: when work is slow](#8-api-gateway-timeouts-when-work-is-slow)
   - [Experiment 8: the impatient caller](#experiment-8-the-impatient-caller)
-- [9. Don't wait: three ways to call a function](#9-dont-wait-three-ways-to-call-a-function)
+- [9. Invocation types: three ways to call](#9-invocation-types-three-ways-to-call)
   - [Experiment 9: "got it" and three emails](#experiment-9-got-it-and-three-emails)
-- [10. The same order twice](#10-the-same-order-twice)
-- [11. Who may do what?](#11-who-may-do-what)
-- [12. Releasing without fear](#12-releasing-without-fear)
-- [13. Finding out what happened](#13-finding-out-what-happened)
-- [14. What does it cost?](#14-what-does-it-cost)
+- [10. Idempotency: the same order twice](#10-idempotency-the-same-order-twice)
+- [11. Security: who may do what?](#11-security-who-may-do-what)
+- [12. Deployments: versions and safe releases](#12-deployments-versions-and-safe-releases)
+- [13. Logs and metrics: find out what happened](#13-logs-and-metrics-find-out-what-happened)
+- [14. Cost: what do you pay for?](#14-cost-what-do-you-pay-for)
 - [15. Seven problems from production](#15-seven-problems-from-production)
   - [Problem 1: the database falls over during the sale](#problem-1-the-database-falls-over-during-the-sale)
   - [Problem 2: customers are charged twice](#problem-2-customers-are-charged-twice)
@@ -66,7 +66,7 @@ The output under **Observe** comes from real runs on our own computer, not from 
 
 <!-- /toc -->
 
-## 1. Why Lambda exists
+## 1. Lambda: code without your own server
 
 Our shop has one small server. It runs the order API day and night.
 
@@ -97,7 +97,7 @@ Most of this guide is about these four points.
 
 **Check yourself 2.** A colleague says, "With Lambda we no longer need to think about capacity." What did they forget? Think of what stands *behind* the code. ([Answers](#18-answers-to-the-check-questions))
 
-## 2. Your first function
+## 2. The handler: your first function
 
 What is the smallest piece of code that Lambda can run? It needs one method that Lambda can call:
 
@@ -202,7 +202,7 @@ Many people expect a fresh start for every call, because "Lambda is stateless". 
 
 **Check yourself 4.** `_count` was 3 at the end. Can the shop use this field to count the orders of the day? ([Answers](#18-answers-to-the-check-questions))
 
-## 3. The place where your code runs
+## 3. Execution environment: where code runs
 
 Lambda doesn't run your code "in the cloud". It runs it in a real place: a small, isolated virtual machine with a processor, memory, a disk and your files. AWS calls it an **execution environment**. In this guide we say *environment*.
 
@@ -348,7 +348,7 @@ The exact answer is this. **Lambda may keep your state, but it never promises to
 
 **Check yourself 7.** A log library collects lines in memory and sends them every ten seconds. What goes wrong in Lambda? ([Answers](#18-answers-to-the-check-questions))
 
-## 4. Many orders at once
+## 4. Concurrency: many orders at once
 
 One environment works on one order at a time. So what happens when three customers press "Buy" at the same moment?
 
@@ -496,7 +496,7 @@ There are three answers, and you may need more than one:
 
 **Check yourself 10.** Each environment opens a pool with ten connections. How many can one environment use at the same moment, if the handler makes one query after the other? ([Answers](#18-answers-to-the-check-questions))
 
-## 5. The slow first order
+## 5. Cold starts: why the first order is slow
 
 In experiment 4, two customers had to wait until a new environment was ready. This has a famous name: a **cold start**. An order that meets a ready environment gets a **warm start**.
 
@@ -560,7 +560,7 @@ Reserved is a wall. Provisioned is a set of benches that are already laid out.
 
 **Check yourself 12.** With 20 provisioned environments, a dashboard shows some slow first requests every evening. What would you look at first? ([Answers](#18-answers-to-the-check-questions))
 
-## 6. When the function stops halfway
+## 6. Errors and timeouts: stopped halfway
 
 Code can fail in two ways. It can throw an error, or it can simply not come back. The second one is worse.
 
@@ -700,7 +700,7 @@ Pass this cancellation token to every slow call: the database, the HTTP client, 
 
 **Check yourself 14.** The HTTP client inside the function has a limit of 100 seconds, the function has 10. The provider hangs. Which error does your code log? ([Answers](#18-answers-to-the-check-questions))
 
-## 7. A front door: API Gateway
+## 7. API Gateway: a front door for Lambda
 
 Our function works. But a browser can't use it. A call to Lambda needs AWS credentials and the AWS format, and we can't give either to our customers.
 
@@ -888,7 +888,7 @@ Yes. A function can have its own web address, a **function URL**. There is no ex
 
 **Check yourself 16.** A team moves from a REST API to an HTTP API to save money. Which question should they ask before they look at the price? ([Answers](#18-answers-to-the-check-questions))
 
-## 8. The door doesn't wait forever
+## 8. API Gateway timeouts: when work is slow
 
 The shop adds a yearly report. It takes 45 seconds. The function's timeout is set to 60, so all should be well. But customers see an error after half a minute.
 
@@ -996,7 +996,7 @@ For pictures and documents, don't send the file through the function at all. The
 
 **Check yourself 18.** In experiment 8, would it help to turn off the retries of the SDK? ([Answers](#18-answers-to-the-check-questions))
 
-## 9. Don't wait: three ways to call a function
+## 9. Invocation types: three ways to call
 
 After an order, the shop sends a receipt by email. The customer doesn't need to wait for that. Lambda has a second way of calling, made for this:
 
@@ -1106,7 +1106,7 @@ Two traps hide in the last column:
 
 **Check yourself 20.** During a sale, the account has no free places left. What happens to an order from API Gateway, to an event from SNS, and to a message in SQS? ([Answers](#18-answers-to-the-check-questions))
 
-## 10. The same order twice
+## 10. Idempotency: the same order twice
 
 Look back at what we have seen. The impatient caller charged a card three times. A retry sent three emails. A customer can press "Buy" twice. AWS adds one more: even without an error, an asynchronous event [can arrive more than once](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html).
 
@@ -1205,7 +1205,7 @@ You don't have to write all this yourself. [Powertools for AWS Lambda](https://d
 
 **Check yourself 22.** The first try is still running, and the second try arrives with the same key. What should the function answer? ([Answers](#18-answers-to-the-check-questions))
 
-## 11. Who may do what?
+## 11. Security: who may do what?
 
 Permissions in Lambda look confusing until you see that there are **three separate questions**. Most errors come from answering the wrong one.
 
@@ -1260,7 +1260,7 @@ And then a classic surprise follows: now it reaches the database, but **no longe
 
 **Check yourself 24.** A JWT authorizer protects `GET /orders/{id}`. What must the function still check? ([Answers](#18-answers-to-the-check-questions))
 
-## 12. Releasing without fear
+## 12. Deployments: versions and safe releases
 
 You could click through the AWS website and upload a file. Next month, nobody knows what was set, and the test system looks different from production. So describe everything in a file, keep it in Git, and let a tool build it. This is called **infrastructure as code**.
 
@@ -1357,7 +1357,7 @@ Three things to think of:
 
 **Check yourself 26.** Settings are changed directly on `$LATEST` in production, and "it doesn't work". The API calls the alias `live`. Why? ([Answers](#18-answers-to-the-check-questions))
 
-## 13. Finding out what happened
+## 13. Logs and metrics: find out what happened
 
 A customer calls: "I got an error at ten past three." You have no server to log in to, and the environment may be gone. What do you have?
 
@@ -1466,7 +1466,7 @@ For requests that pass through several functions and services, **tracing** shows
 
 **Check yourself 28.** `Duration` is 200 ms on average. Customers say that it sometimes takes three seconds. Where do you look? ([Answers](#18-answers-to-the-check-questions))
 
-## 14. What does it cost?
+## 14. Cost: what do you pay for?
 
 Lambda's bill has two parts: a small price for each call, and a price for the time multiplied by the memory. The unit is the **GB-second**: one gigabyte for one second.
 
@@ -1747,33 +1747,33 @@ The difference isn't a longer answer. It's the size of the decision. Take one pr
 
 Take one topic, set a timer for one minute, and speak. Then compare with the points.
 
-**1. What happens from the click to the answer?** (chapters [3](#3-the-place-where-your-code-runs), [7](#7-a-front-door-api-gateway))
+**1. What happens from the click to the answer?** (chapters [3](#3-execution-environment-where-code-runs), [7](#7-api-gateway-a-front-door-for-lambda))
 
 - API Gateway finds the route, checks the token and the limits, and calls Lambda directly
 - A free environment, or a new one with Init
 - The handler, the answer in the right format, then freezing
 - One failure: no free place, or the 30 seconds
 
-**2. What is a cold start, and what do you do about it?** (chapter [5](#5-the-slow-first-order))
+**2. What is a cold start, and what do you do about it?** (chapter [5](#5-cold-starts-why-the-first-order-is-slow))
 
 - It happens when no **free** environment exists, so also during growth
 - What it consists of, and which part is yours
 - First ask whether it matters. Then less code, more memory, compiling at build time, SnapStart, provisioned concurrency
 - The price of each step
 
-**3. Reserved or provisioned concurrency?** (chapters [4](#4-many-orders-at-once), [5](#5-the-slow-first-order))
+**3. Reserved or provisioned concurrency?** (chapters [4](#4-concurrency-many-orders-at-once), [5](#5-cold-starts-why-the-first-order-is-slow))
 
 - A wall on both sides, against environments that are ready
 - An example for each, and a different tool when the source is SQS
 - They cost differently, and can be used together
 
-**4. What happens when a function fails?** (chapters [6](#6-when-the-function-stops-halfway), [9](#9-dont-wait-three-ways-to-call-a-function))
+**4. What happens when a function fails?** (chapters [6](#6-errors-and-timeouts-stopped-halfway), [9](#9-invocation-types-three-ways-to-call))
 
 - "It depends on who called it", then the three ways
 - Who tries again, how often, and where the event ends
 - Why the code must be safe to repeat
 
-**5. How do you stop a customer from paying twice?** (chapters [8](#8-the-door-doesnt-wait-forever), [10](#10-the-same-order-twice))
+**5. How do you stop a customer from paying twice?** (chapters [8](#8-api-gateway-timeouts-when-work-is-slow), [10](#10-idempotency-the-same-order-twice))
 
 - "No answer" isn't "not done"
 - A key from the customer's side, looking and writing in one step
@@ -1783,7 +1783,7 @@ Take one topic, set a timer for one minute, and speak. Then compare with the poi
 
 Answer first. Then look.
 
-**1. "Is Lambda stateless?"** (chapter [3](#3-the-place-where-your-code-runs))
+**1. "Is Lambda stateless?"** (chapter [3](#3-execution-environment-where-code-runs))
 
 *What they evaluate:* Whether you know what survives between two requests, or only repeat the word.
 
@@ -1792,7 +1792,7 @@ Answer first. Then look.
 - Durable data goes outside
 - *Follow-up: how would you find such a bug? Two calls on the same object in a test, and the log stream in production.*
 
-**2. "Your function takes 40 seconds behind an API. What do you do?"** (chapter [8](#8-the-door-doesnt-wait-forever))
+**2. "Your function takes 40 seconds behind an API. What do you do?"** (chapter [8](#8-api-gateway-timeouts-when-work-is-slow))
 
 *What they evaluate:* Whether you see that the caller and the function have separate limits, and redesign the flow instead of raising a number.
 
@@ -1801,7 +1801,7 @@ Answer first. Then look.
 - 202 with an address to ask, and a queue or an asynchronous call
 - *Follow-up: the customer closes the browser. What now? The work goes on. The state is saved under the ID, so they can come back.*
 
-**3. "HTTP API or REST API?"** (chapter [7](#7-a-front-door-api-gateway))
+**3. "HTTP API or REST API?"** (chapter [7](#7-api-gateway-a-front-door-for-lambda))
 
 *What they evaluate:* Whether you choose from requirements, and know what a change breaks.
 
@@ -1811,7 +1811,7 @@ Answer first. Then look.
 - *Follow-up: do API keys protect your API? No. They count and share, but they aren't a login, and the limits aren't exact.*
 - *Follow-up: you need limits for each customer, but also the lower price? Then you build a shared counter. It costs one more call, it can fail, and a refused request has already started your function.*
 
-**4. "How do you protect a relational database behind Lambda?"** (chapter [4](#4-many-orders-at-once))
+**4. "How do you protect a relational database behind Lambda?"** (chapter [4](#4-concurrency-many-orders-at-once))
 
 *What they evaluate:* Whether you look at what stands behind the function, and can decide who has to wait.
 
@@ -1820,7 +1820,7 @@ Answer first. Then look.
 - *Follow-up: the limit is reached. What does the customer see? An error, and the developer guide doesn't give the exact status for an HTTP API, so test it. The real decision: refuse, queue, or offer less, such as the shop without recommendations.*
 - *Follow-up: the same function reads from SQS. Is your limit still right? No, limit the event source mapping (chapter 9).*
 
-**5. "How do you release a function safely?"** (chapter [12](#12-releasing-without-fear))
+**5. "How do you release a function safely?"** (chapter [12](#12-deployments-versions-and-safe-releases))
 
 *What they evaluate:* Whether you plan the way back before the release, for the code and for the data.
 
@@ -1829,7 +1829,7 @@ Answer first. Then look.
 - *Follow-up: the new version has already written data in a new format, and you go back. What happens? The old version must be able to read it. If it can't, you can only go forward, and you should know that before the release.*
 - *Follow-up: how many requests does your canary see? Chapter 13 has the calculation.*
 
-**6. "The bill has tripled. How do you find out why?"** (chapters [14](#14-what-does-it-cost), [15](#15-seven-problems-from-production))
+**6. "The bill has tripled. How do you find out why?"** (chapters [14](#14-cost-what-do-you-pay-for), [15](#15-seven-problems-from-production))
 
 *What they evaluate:* Whether you divide a problem and measure, or guess.
 
@@ -1845,7 +1845,7 @@ Answer first. Then look.
 - A number: requests per second multiplied by the duration, compared with containers
 - *Follow-up: the team loves Lambda. How do you convince them, or do you? Agree on the criteria first, then test one function with real traffic. Be ready to lose.*
 
-**8. "Who may read order 1001?"** (chapter [11](#11-who-may-do-what))
+**8. "Who may read order 1001?"** (chapter [11](#11-security-who-may-do-what))
 
 *What they evaluate:* Whether you separate knowing the customer from checking what belongs to them.
 
@@ -1971,9 +1971,9 @@ Read this chapter when you know the guide and need it back in about 15 minutes. 
 
 ### The function and its environment
 
-**What Lambda is** ([chapter 1](#1-why-lambda-exists)). You give AWS your code, and AWS runs it when an event arrives. You pay for the calls, and for the time multiplied by the memory. In return, you don't control where the code runs or how long that place exists. **Remember:** the servers are no longer your job. The limits of the database behind them still are.
+**What Lambda is** ([chapter 1](#1-lambda-code-without-your-own-server)). You give AWS your code, and AWS runs it when an event arrives. You pay for the calls, and for the time multiplied by the memory. In return, you don't control where the code runs or how long that place exists. **Remember:** the servers are no longer your job. The limits of the database behind them still are.
 
-**The names** ([chapter 2](#2-your-first-function)). The **handler** is the method that Lambda calls. The **event** is its input, always JSON. The **context** knows the ID of this run and the time that is left. One run is an **invocation**.
+**The names** ([chapter 2](#2-the-handler-your-first-function)). The **handler** is the method that Lambda calls. The **event** is its input, always JSON. The **context** knows the ID of this run and the time that is left. One run is an **invocation**.
 
 **The execution environment** ([chapter 3](#the-life-of-one-environment)). **Init** runs once: your code is loaded, .NET starts, and the constructor runs. Then the environment works on one request at a time, and it's frozen in between. Lambda alone decides when it disappears. **Remember:** clients and settings belong in fields. Data of one customer never does, because the next customer may meet the same object.
 
@@ -2007,7 +2007,7 @@ Read this chapter when you know the guide and need it back in about 15 minutes. 
 | Asynchronous, such as SNS or S3 | Lambda, two more times | In the failure destination. Without one, the event is thrown away. |
 | Event source mapping, such as SQS | The source gives the whole group again | For SQS, in the queue's dead-letter queue. For a stream, in a destination, if you set one. |
 
-**The same order twice** ([chapter 10](#10-the-same-order-twice)). An operation is **idempotent** if repeating it does the work only once. The sender creates a key and sends it with every try. The function saves it with **one** conditional write, because "look first, then write" lets two tries through. **Remember:** the function can die halfway. Save the order and "done" in one transaction, send the same key to the payment provider, and let the note "working" expire later than the function's timeout.
+**The same order twice** ([chapter 10](#10-idempotency-the-same-order-twice)). An operation is **idempotent** if repeating it does the work only once. The sender creates a key and sends it with every try. The function saves it with **one** conditional write, because "look first, then write" lets two tries through. **Remember:** the function can die halfway. Save the order and "done" in one transaction, send the same key to the payment provider, and let the note "working" expire later than the function's timeout.
 
 ### The API and its locks
 
@@ -2015,7 +2015,7 @@ Read this chapter when you know the guide and need it back in about 15 minutes. 
 
 **Two limits** ([chapter 7](#two-places-that-can-say-no)). API Gateway counts requests **per second**. Lambda counts requests **in progress**. **Remember:** if each request becomes slower, only Lambda notices.
 
-**Three locks** ([chapter 11](#11-who-may-do-what)). The **authorizer** checks who the customer is. The **resource-based policy** says who may call the function. The **execution role** says what the function may do. **Remember:** no authorizer knows whether order 1001 belongs to Anna. Your code must check that.
+**Three locks** ([chapter 11](#11-security-who-may-do-what)). The **authorizer** checks who the customer is. The **resource-based policy** says who may call the function. The **execution role** says what the function may do. **Remember:** no authorizer knows whether order 1001 belongs to Anna. Your code must check that.
 
 ### Running and deciding
 

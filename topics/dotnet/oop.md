@@ -21,30 +21,30 @@ Coming back before an interview? Go to [Brush up](#25-brush-up). It takes about 
 <!-- toc -->
 
 - [1. Classes and objects](#1-classes-and-objects)
-- [2. Encapsulation](#2-encapsulation)
-- [3. Access modifiers](#3-access-modifiers)
-- [4. Constructors](#4-constructors)
+- [2. Encapsulation: an object protects its data](#2-encapsulation-an-object-protects-its-data)
+- [3. Access modifiers: who may use this?](#3-access-modifiers-who-may-use-this)
+- [4. Constructors: objects that start out valid](#4-constructors-objects-that-start-out-valid)
   - [Experiment 1: the birth of an object](#experiment-1-the-birth-of-an-object)
-- [5. init and required](#5-init-and-required)
-- [6. Two kinds of variables](#6-two-kinds-of-variables)
+- [5. init and required: set once, never forget](#5-init-and-required-set-once-never-forget)
+- [6. Value and reference types: what is copied?](#6-value-and-reference-types-what-is-copied)
   - [Experiment 2: change the copy](#experiment-2-change-the-copy)
-- [7. Giving an object to a method](#7-giving-an-object-to-a-method)
+- [7. Parameters: give an object to a method](#7-parameters-give-an-object-to-a-method)
 - [8. Structs: when, and what to watch for](#8-structs-when-and-what-to-watch-for)
   - [Experiment 3: three visits](#experiment-3-three-visits)
-- [9. The same, or equal?](#9-the-same-or-equal)
-- [10. Objects as keys in a dictionary](#10-objects-as-keys-in-a-dictionary)
+- [9. Equality: same object or same content?](#9-equality-same-object-or-same-content)
+- [10. Hash codes: objects as keys in a dictionary](#10-hash-codes-objects-as-keys-in-a-dictionary)
   - [Experiment 4: a key that nobody finds](#experiment-4-a-key-that-nobody-finds)
   - [Experiment 5: a key that changes](#experiment-5-a-key-that-changes)
-- [11. Records](#11-records)
+- [11. Records: types that compare by content](#11-records-types-that-compare-by-content)
   - [Experiment 6: a copy that isn't complete](#experiment-6-a-copy-that-isnt-complete)
-- [12. Objects that never change](#12-objects-that-never-change)
+- [12. Immutability: objects that never change](#12-immutability-objects-that-never-change)
   - [Experiment 7: who sees the new item?](#experiment-7-who-sees-the-new-item)
-- [13. How long does an object live?](#13-how-long-does-an-object-live)
-- [14. Static members](#14-static-members)
-- [15. Inheritance](#15-inheritance)
-- [16. Polymorphism](#16-polymorphism)
+- [13. Object lifetime: when is an object removed?](#13-object-lifetime-when-is-an-object-removed)
+- [14. Static members: one for the whole class](#14-static-members-one-for-the-whole-class)
+- [15. Inheritance: build one class on another](#15-inheritance-build-one-class-on-another)
+- [16. Polymorphism: one call, different behaviour](#16-polymorphism-one-call-different-behaviour)
   - [Experiment 8: two methods, two answers](#experiment-8-two-methods-two-answers)
-- [17. Interfaces](#17-interfaces)
+- [17. Interfaces: one contract, several classes](#17-interfaces-one-contract-several-classes)
 - [18. Interface or abstract class?](#18-interface-or-abstract-class)
 - [19. Inheritance or composition?](#19-inheritance-or-composition)
   - [Experiment 9: the cart that counts twice](#experiment-9-the-cart-that-counts-twice)
@@ -129,7 +129,7 @@ An object has two sides:
 - **State:** what it remembers. Here, that's the list `_prices`.
 - **Behaviour:** what it can do. Here, that's `Add` and `Total`.
 
-There is a third thing: **identity**. Two carts with the same prices are still two carts. We'll need this in [lesson 9](#9-the-same-or-equal).
+There is a third thing: **identity**. Two carts with the same prices are still two carts. We'll need this in [lesson 9](#9-equality-same-object-or-same-content).
 
 ### The definition
 
@@ -146,7 +146,7 @@ There is a third thing: **identity**. Two carts with the same prices are still t
 
 [Answer](#answers-to-lesson-1)
 
-## 2. Encapsulation
+## 2. Encapsulation: an object protects its data
 
 The shop has one helmet left. Somebody sells three.
 
@@ -256,9 +256,9 @@ Many classes look like this: `public int Stock { get; set; }`. It's a property a
 
 [Answer](#answers-to-lesson-2)
 
-## 3. Access modifiers
+## 3. Access modifiers: who may use this?
 
-`private` and `public` are only two of the choices. All answer one question: **who may use this?** An **assembly** is the file that a project is compiled into, normally a `.dll`. A **derived class** builds on another class. We'll come to it in [lesson 15](#15-inheritance).
+`private` and `public` are only two of the choices. All answer one question: **who may use this?** An **assembly** is the file that a project is compiled into, normally a `.dll`. A **derived class** builds on another class. We'll come to it in [lesson 15](#15-inheritance-build-one-class-on-another).
 
 | Modifier | Who may use it |
 | --- | --- |
@@ -292,7 +292,7 @@ These modifiers protect your design, and not your secrets. Reflection, the part 
 
 [Answer](#answers-to-lesson-3)
 
-## 4. Constructors
+## 4. Constructors: objects that start out valid
 
 In lesson 2, we wrote `new Product(stock: 1)`. The code that ran there is the **constructor**. It has one job: when it's finished, the object is complete and its rules are true.
 
@@ -443,7 +443,7 @@ This is a **primary constructor**. All methods of the class can use `inner`. Be 
 
 [Answer](#answers-to-lesson-4)
 
-## 5. init and required
+## 5. init and required: set once, never forget
 
 An address has a street, a city and perhaps a note. We could write a constructor with three strings. Then a caller writes `new Address("Leeds", "Mill Road 4", "")`. Did you notice that the city and the street are swapped? The compiler didn't.
 
@@ -503,7 +503,7 @@ And it's the **compiler** that checks. Code that creates objects in other ways i
 | --- | --- |
 | Rules that connect several values | A constructor |
 | Many plain values, some optional | `required` and `init` |
-| Two or three plain values | A record, see [lesson 11](#11-records) |
+| Two or three plain values | A record, see [lesson 11](#11-records-types-that-compare-by-content) |
 
 ### Remember
 
@@ -516,7 +516,7 @@ And it's the **compiler** that checks. Code that creates objects in other ways i
 
 [Answer](#answers-to-lesson-5)
 
-## 6. Two kinds of variables
+## 6. Value and reference types: what is copied?
 
 Here is a question that decides many things in C#: what is **inside** a variable?
 
@@ -606,7 +606,7 @@ For classes, the heap is the normal place. But the runtime may choose another on
 
 [Answer](#answers-to-lesson-6)
 
-## 7. Giving an object to a method
+## 7. Parameters: give an object to a method
 
 What does a method get when we pass a cart to it? Many people answer: "Objects are passed by reference." It's nearly right, and that makes it dangerous.
 
@@ -896,7 +896,7 @@ The box has its own copy. The same happens when you store a struct in a variable
 
 [Answer](#answers-to-lesson-8)
 
-## 9. The same, or equal?
+## 9. Equality: same object or same content?
 
 Anna's helmet has the code `HELMET-1`. The warehouse list has a `HELMET-1`, too. Is it the same? It depends on the question. "Is it the **same object**?" is one question. "Do they have the **same content**?" is another. C# can answer both, and sometimes the same `==` answers a different one.
 
@@ -979,7 +979,7 @@ error CS0019: Operator '==' cannot be applied to operands of type 'Size' and
 
 [Answer](#answers-to-lesson-9)
 
-## 10. Objects as keys in a dictionary
+## 10. Hash codes: objects as keys in a dictionary
 
 We want to look up the stock with a `Sku` object. Two objects with the same code should find the same entry. So we override `Equals`, and compare the codes.
 
@@ -1161,7 +1161,7 @@ This is a **comparer**, an `IEqualityComparer<T>`. The dictionary asks it instea
 
 [Answers](#answers-to-lesson-10)
 
-## 11. Records
+## 11. Records: types that compare by content
 
 In the last lesson, we wrote three methods, only to say "compare the code". With five properties, we would have to remember every one of them, and the next developer who adds a sixth, too.
 
@@ -1245,7 +1245,7 @@ items of a: helmet, lock
 - **Equality:** the record asks each field for its own `Equals`. A `List` is a normal class, so it compares references. Two lists are two lists.
 - **Copy:** `with` copies all fields, and so it copies the note. Both orders now share one list. This is called a **shallow copy**.
 
-**Apply.** Records work best with simple values and with other records. If a record has a list, equality is probably not what you expect. We'll repair it in [lesson 12](#12-objects-that-never-change).
+**Apply.** Records work best with simple values and with other records. If a record has a list, equality is probably not what you expect. We'll repair it in [lesson 12](#12-immutability-objects-that-never-change).
 
 ### Record struct
 
@@ -1314,7 +1314,7 @@ A record can derive from another record, but not from a normal class. Two record
 
 [Answer](#answers-to-lesson-11)
 
-## 12. Objects that never change
+## 12. Immutability: objects that never change
 
 You give an order to a method that prints an invoice. Afterwards, one item is missing. The method "only wanted to sort something". How can you be sure that this never happens?
 
@@ -1505,7 +1505,7 @@ And some things really change. The stock of a product goes down with every sale.
 
 [Answer](#answers-to-lesson-12)
 
-## 13. How long does an object live?
+## 13. Object lifetime: when is an object removed?
 
 We write `new` many times, but never "delete". So who cleans up?
 
@@ -1586,7 +1586,7 @@ There is also the **finalizer**, `~Receipt()`. The garbage collector calls it be
 
 [Answer](#answers-to-lesson-13)
 
-## 14. Static members
+## 14. Static members: one for the whole class
 
 Each order needs a number: 1, 2, 3. Who remembers the last one? It can't be the order, because every order has its own state.
 
@@ -1685,7 +1685,7 @@ Ben's cart: helmet, lock
 
 Ben gets Anna's helmet. If both come at the same moment, a `List<string>` can also be damaged, because it isn't made for several threads. `++Created` has the same weakness: two threads can get the same number.
 
-There's a second price. Code that calls `Vat.Add` directly is tied to it. In a test, you can't put something else in its place. For a calculation, that's no problem. For something that sends mails or reads the clock, it is. Then use an object behind an interface ([lesson 17](#17-interfaces)).
+There's a second price. Code that calls `Vat.Add` directly is tied to it. In a test, you can't put something else in its place. For a calculation, that's no problem. For something that sends mails or reads the clock, it is. Then use an object behind an interface ([lesson 17](#17-interfaces-one-contract-several-classes)).
 
 ### Remember
 
@@ -1698,7 +1698,7 @@ There's a second price. Code that calls `Vat.Add` directly is tied to it. In a t
 
 [Answer](#answers-to-lesson-14)
 
-## 15. Inheritance
+## 15. Inheritance: build one class on another
 
 The shop delivers parcels. An express delivery is a delivery too, only with a different price. Must we copy the whole class?
 
@@ -1766,7 +1766,7 @@ Inheritance says: "An express delivery **is a** delivery." So everywhere where t
 
 [Answer](#answers-to-lesson-15)
 
-## 16. Polymorphism
+## 16. Polymorphism: one call, different behaviour
 
 A variable has the type `Delivery`. The object in it is an `ExpressDelivery`. We call a method. Whose version runs?
 
@@ -1879,7 +1879,7 @@ The object is an express delivery, but we get the normal label. Overloads are ch
 
 [Answer](#answers-to-lesson-16)
 
-## 17. Interfaces
+## 17. Interfaces: one contract, several classes
 
 The shop takes cards and gift cards. They have nothing in common inside. One calls a bank, the other changes a number in our database. A common base class would be empty. But the checkout wants to treat both in the same way.
 
@@ -2329,7 +2329,7 @@ Here are five problems as you would meet them: first the sign, then the cause.
 
 **What you see.** A cache in memory grows and grows. The same product is loaded again and again. In the debugger, you can see the entry in the dictionary, but `ContainsKey` says `false`.
 
-**What happens.** Either the key has `Equals` without `GetHashCode`, or the key was changed after it was added ([lesson 10](#10-objects-as-keys-in-a-dictionary)).
+**What happens.** Either the key has `Equals` without `GetHashCode`, or the key was changed after it was added ([lesson 10](#10-hash-codes-objects-as-keys-in-a-dictionary)).
 
 **How to confirm it.** Search the build output for `CS0659`. Then look at the class of the key: does a property that counts for equality have a `set`? As a test, print `key.GetHashCode()` when you add the entry and when you search for it.
 
@@ -2477,7 +2477,7 @@ You can also write `get` without `init`. Then `with` can't set the property at a
 
 **What you see.** Rarely, and only when many people are online, a customer sees a wrong name or a wrong cart. Nobody can repeat it.
 
-**What happens.** Something that belongs to one request is kept in a `static` field, or in an object that all requests share ([lesson 14](#14-static-members)).
+**What happens.** Something that belongs to one request is kept in a `static` field, or in an object that all requests share ([lesson 14](#14-static-members-one-for-the-whole-class)).
 
 **How to confirm it.** Search for `static` fields and properties that can change. Then send two requests at once, with different customers.
 
@@ -2599,7 +2599,7 @@ Practise these six until they come easily. The points are an outline, so use you
 It names the choice, the reason, the failure and the price. Try the same order for the others. The follow-ups are what usually comes next.
 
 - **Follow-up: your record needs a list and value equality. What now?** An immutable list isn't enough, because it compares by reference. Write `Equals` and `GetHashCode` for the elements, or use a simple key.
-- See [lesson 11](#11-records), [lesson 12](#immutable-doesnt-mean-equal) and [the decision tree](#class-struct-or-record).
+- See [lesson 11](#11-records-types-that-compare-by-content), [lesson 12](#immutable-doesnt-mean-equal) and [the decision tree](#class-struct-or-record).
 
 **Interface or abstract class?**
 
@@ -2629,7 +2629,7 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - You win: safe sharing between threads, safe keys, and objects that stay valid.
 - The price: more objects, so use a builder for many small steps.
 - **Follow-up: your constructor checks the value. Is the object always valid?** Not if the property has `init`. An object initializer and `with` set it after the constructor.
-- See [lesson 12](#12-objects-that-never-change).
+- See [lesson 12](#12-immutability-objects-that-never-change).
 
 **How do equality and hashing affect dictionary keys?**
 
@@ -2639,7 +2639,7 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - Use strings, numbers or immutable records without lists as keys.
 - **Follow-up: do you compare entities by ID?** Only with care. A new entity has no ID yet, and its hash code changes when it's saved. Using the ID as the key is simpler.
 - **Second follow-up: and if you can't change the class of the key?** Give the dictionary an `IEqualityComparer<T>`, such as `StringComparer.OrdinalIgnoreCase`.
-- See [lesson 10](#10-objects-as-keys-in-a-dictionary).
+- See [lesson 10](#10-hash-codes-objects-as-keys-in-a-dictionary).
 
 **What is runtime dispatch?**
 
@@ -2647,7 +2647,7 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - For a non-virtual method, a method hidden with `new`, and the choice between overloads, the type of the variable decides, at compile time.
 - Inside, the object leads to the method table of its type, where the right version is found.
 - The use: old code works with new types. The danger: if you forget `override` for a virtual method, you get only a warning, `CS0114`.
-- See [lesson 16](#16-polymorphism).
+- See [lesson 16](#16-polymorphism-one-call-different-behaviour).
 
 ### Questions to practise
 
@@ -2656,14 +2656,14 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - No. The reference is passed by value. The method gets a copy of it.
 - So the method can change the object, but it can't replace the caller's object.
 - **Follow-up: what does `ref` change?** The method gets the variable itself, and can replace the object.
-- See [lesson 7](#7-giving-an-object-to-a-method).
+- See [lesson 7](#7-parameters-give-an-object-to-a-method).
 
 **2. Are structs always on the stack?** *They test whether you repeat a sentence or understand it.*
 
 - No. A value is stored where its variable is. A struct field of a class is on the heap, inside the object.
 - What you can rely on is copying, and not the place.
 - **Follow-up: when does a struct cause an allocation?** When it's boxed: stored as `object` or as an interface.
-- See [lesson 6](#6-two-kinds-of-variables) and [lesson 8](#8-structs-when-and-what-to-watch-for).
+- See [lesson 6](#6-value-and-reference-types-what-is-copied) and [lesson 8](#8-structs-when-and-what-to-watch-for).
 
 **3. Is a record immutable?** *They look for exact knowledge.*
 
@@ -2672,21 +2672,21 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - Even with `init`, a list inside can change.
 - **Follow-up: what does `with` copy?** One level. References inside are shared.
 - **Second follow-up: is your check in the constructor still safe?** Not with `init`: `with` sets the property without it. Check in the property, or offer no `init`.
-- See [lesson 11](#11-records) and [problem 4](#problem-4-a-value-that-the-constructor-forbids).
+- See [lesson 11](#11-records-types-that-compare-by-content) and [problem 4](#problem-4-a-value-that-the-constructor-forbids).
 
 **4. `==` or `Equals`?** *They want to hear who decides, and when.*
 
 - `==` is chosen by the compiler from the types of the variables. `Equals` is virtual, so the object decides.
 - Two equal strings in variables of the type `object`: `==` can be false, `Equals` is true.
 - **Follow-up: and with `null`?** `a.Equals(b)` throws an exception if `a` is null. `Equals(a, b)` and `==` don't.
-- See [lesson 9](#9-the-same-or-equal).
+- See [lesson 9](#9-equality-same-object-or-same-content).
 
 **5. Why is it bad to call a virtual method in a constructor?** *They test the order of creation.*
 
 - The base constructor runs before the derived one.
 - The replaced method runs in an object whose own constructor hasn't run yet.
 - **Follow-up: what do you do instead?** Pass the finished value to the base constructor, or create the object first and call the method afterwards.
-- See [lesson 4](#4-constructors).
+- See [lesson 4](#4-constructors-objects-that-start-out-valid).
 
 **6. Why seal a class?** *They look for design, and not for speed.*
 
@@ -2732,7 +2732,7 @@ It names the choice, the reason, the failure and the price. Try the same order f
 - Name the price: callers must handle providers that can't refund.
 - **Follow-up: after the release, the checkout says that no provider supports refunds. Why?** All of them are wrapped, for example for logging, and the wrapper implements only the first interface. Update the wrappers first, or ask the inner object.
 - **Second follow-up: how do you get rid of an old method one day?** Add the new one, mark the old one with `[Obsolete]`, find out who still uses it, agree on a date, and remove it in a major version.
-- See [lesson 17](#17-interfaces) and [chapter 22](#22-decisions-about-design).
+- See [lesson 17](#17-interfaces-one-contract-several-classes) and [chapter 22](#22-decisions-about-design).
 
 ### From your own work
 
@@ -2756,7 +2756,7 @@ Each answer first gives the result, and then the reason.
 
 ### Answers to lesson 1
 
-1. It's 0. `new` made a new object with its own empty list. The old cart still exists for a moment, but nobody can reach it, so its memory will be taken back later ([lesson 13](#13-how-long-does-an-object-live)).
+1. It's 0. `new` made a new object with its own empty list. The old cart still exists for a moment, but nobody can reach it, so its memory will be taken back later ([lesson 13](#13-object-lifetime-when-is-an-object-removed)).
 
 ### Answers to lesson 2
 
@@ -2842,14 +2842,14 @@ Everything on a few pages. Each point leads to its lesson.
 ### The core
 
 - **Class and object:** a class describes state and behaviour. An object is one instance with its own state and its own identity. ([Lesson 1](#1-classes-and-objects))
-- **Encapsulation:** an object controls its own state, and others change it only through members that keep the rules. A public `get; set;` protects nothing. ([Lesson 2](#2-encapsulation))
-- **Inheritance:** a derived class takes over the members of its one base class. It should be true that it "is a" base class. ([Lesson 15](#15-inheritance))
-- **Polymorphism:** one call, different code, depending on the object. ([Lesson 16](#16-polymorphism))
-- **Interface:** a contract without state for its objects. A class can implement many. ([Lesson 17](#17-interfaces))
+- **Encapsulation:** an object controls its own state, and others change it only through members that keep the rules. A public `get; set;` protects nothing. ([Lesson 2](#2-encapsulation-an-object-protects-its-data))
+- **Inheritance:** a derived class takes over the members of its one base class. It should be true that it "is a" base class. ([Lesson 15](#15-inheritance-build-one-class-on-another))
+- **Polymorphism:** one call, different code, depending on the object. ([Lesson 16](#16-polymorphism-one-call-different-behaviour))
+- **Interface:** a contract without state for its objects. A class can implement many. ([Lesson 17](#17-interfaces-one-contract-several-classes))
 - **Abstract class:** an unfinished class with state, constructors and gaps that derived classes must fill. ([Lesson 18](#18-interface-or-abstract-class))
-- **Abstraction:** the caller sees what matters, and not how it's done. ([Lesson 17](#17-interfaces))
+- **Abstraction:** the caller sees what matters, and not how it's done. ([Lesson 17](#17-interfaces-one-contract-several-classes))
 - **Composition:** a class **has** other objects and uses their contracts. A decorator has the same interface as the object inside it. ([Lesson 19](#19-inheritance-or-composition))
-- **Immutability:** nobody can change the object, and a change gives a new one. It's safe to share between threads and safe as a key. The price is more objects. ([Lesson 12](#12-objects-that-never-change))
+- **Immutability:** nobody can change the object, and a change gives a new one. It's safe to share between threads and safe as a key. The price is more objects. ([Lesson 12](#12-immutability-objects-that-never-change))
 
 ### Which one, and why?
 
@@ -2874,7 +2874,7 @@ Everything on a few pages. Each point leads to its lesson.
 | `with` | No | Yes | Yes | Yes |
 | Use it for | Identity, services, changing state | Content: data, messages | Small values in large numbers | The same, with `==` and `ToString` |
 
-This table shows the defaults, if you don't write your own `Equals` or operators. More: [lesson 6](#6-two-kinds-of-variables), [lesson 8](#8-structs-when-and-what-to-watch-for), [lesson 9](#9-the-same-or-equal), [lesson 11](#11-records) and [the decision tree in chapter 22](#class-struct-or-record).
+This table shows the defaults, if you don't write your own `Equals` or operators. More: [lesson 6](#6-value-and-reference-types-what-is-copied), [lesson 8](#8-structs-when-and-what-to-watch-for), [lesson 9](#9-equality-same-object-or-same-content), [lesson 11](#11-records-types-that-compare-by-content) and [the decision tree in chapter 22](#class-struct-or-record).
 
 - **A struct fits** if it's one value, small (the guideline says under 16 bytes), immutable and rarely boxed, and if all zeros are a valid state. ([Lesson 8](#8-structs-when-and-what-to-watch-for))
 - **`default`, new arrays and `new Quantity()` skip your constructor** of a struct, so all fields are zero, `false` or `null`. ([Lesson 8](#a-struct-that-nobody-constructed))
@@ -2886,25 +2886,25 @@ This table shows the defaults, if you don't write your own `Equals` or operators
 
 | This | Is not this |
 | --- | --- |
-| A reference passed by value: the normal case, the object can be changed | `ref`: the variable itself is passed and can be replaced ([lesson 7](#7-giving-an-object-to-a-method)) |
-| `override`: replaces, the object decides | `new`: hides, the variable decides ([lesson 16](#16-polymorphism)) |
+| A reference passed by value: the normal case, the object can be changed | `ref`: the variable itself is passed and can be replaced ([lesson 7](#7-parameters-give-an-object-to-a-method)) |
+| `override`: replaces, the object decides | `new`: hides, the variable decides ([lesson 16](#16-polymorphism-one-call-different-behaviour)) |
 | Overriding: chosen at run time | Overloading: chosen by the compiler ([lesson 16](#a-trap-the-parameter-doesnt-count)) |
-| Abstraction: hides details from the caller | Encapsulation: protects the state ([lesson 17](#17-interfaces)) |
-| `==`: chosen by the types of the variables | `Equals`: chosen by the object ([lesson 9](#9-the-same-or-equal)) |
-| Read-only: **you** can't change it | Immutable: **nobody** can change it ([lesson 12](#12-objects-that-never-change)) |
-| `required`: must be set at creation | `init`: can be set only at creation ([lesson 5](#5-init-and-required)) |
-| `protected internal`: same assembly **or** derived | `private protected`: same assembly **and** derived ([lesson 3](#3-access-modifiers)) |
-| Garbage collector: memory, some time later | `Dispose`: files and connections, now ([lesson 13](#13-how-long-does-an-object-live)) |
+| Abstraction: hides details from the caller | Encapsulation: protects the state ([lesson 17](#17-interfaces-one-contract-several-classes)) |
+| `==`: chosen by the types of the variables | `Equals`: chosen by the object ([lesson 9](#9-equality-same-object-or-same-content)) |
+| Read-only: **you** can't change it | Immutable: **nobody** can change it ([lesson 12](#12-immutability-objects-that-never-change)) |
+| `required`: must be set at creation | `init`: can be set only at creation ([lesson 5](#5-init-and-required-set-once-never-forget)) |
+| `protected internal`: same assembly **or** derived | `private protected`: same assembly **and** derived ([lesson 3](#3-access-modifiers-who-may-use-this)) |
+| Garbage collector: memory, some time later | `Dispose`: files and connections, now ([lesson 13](#13-object-lifetime-when-is-an-object-removed)) |
 
 ### Rules, with their reason
 
-- **Equal objects need equal hash codes.** The hash code chooses the bucket, and `Equals` is asked only for entries with the same hash code. ([Lesson 10](#10-objects-as-keys-in-a-dictionary))
+- **Equal objects need equal hash codes.** The hash code chooses the bucket, and `Equals` is asked only for entries with the same hash code. ([Lesson 10](#10-hash-codes-objects-as-keys-in-a-dictionary))
 - **What counts for the hash code of a key must not change** while it's in the collection. Otherwise the entry can't be found, and it stays in memory. ([Experiment 5](#experiment-5-a-key-that-changes))
-- **No virtual calls in a constructor.** The base constructor runs before the derived one. ([Lesson 4](#4-constructors))
+- **No virtual calls in a constructor.** The base constructor runs before the derived one. ([Lesson 4](#4-constructors-objects-that-start-out-valid))
 - **The object initializer runs after all constructors,** so a constructor can't check its values. ([Experiment 1](#experiment-1-the-birth-of-an-object))
-- **Copy lists on the way in** if the object should be immutable. `readonly` protects only the reference. ([Lesson 12](#12-objects-that-never-change))
+- **Copy lists on the way in** if the object should be immutable. `readonly` protects only the reference. ([Lesson 12](#12-immutability-objects-that-never-change))
 - **No records as entities in Entity Framework Core.** It depends on reference equality. ([Lesson 11](#when-not-to-use-a-record))
-- **No static state that changes** in a web application. All requests share it. ([Lesson 14](#14-static-members))
+- **No static state that changes** in a web application. All requests share it. ([Lesson 14](#14-static-members-one-for-the-whole-class))
 - **`sealed` unless planned as a base class.** Opening later is easy, closing breaks others. ([Lesson 20](#20-sealed-and-nested-types))
 - **Nested types stay private.** They are details of one class. ([Lesson 20](#nested-only-i-need-this))
 
@@ -2916,7 +2916,7 @@ This table shows the defaults, if you don't write your own `Equals` or operators
 - **... you log a record?** All public properties are written, also a password. ([Problem 2](#problem-2-a-password-in-the-log))
 - **... `System.Text.Json` meets a private setter?** By default, it skips the property without an error. A positional record is read, but missing values become 0 or `null`. Only `required` reports them. ([Problem 3](#problem-3-the-data-arrives-empty))
 - **... a base class calls its own virtual method, and you override both?** Your code may run twice. ([Experiment 9](#experiment-9-the-cart-that-counts-twice))
-- **... you add a method to a public interface?** Everybody who implements it must change, unless it has a default version. ([Lesson 17](#17-interfaces))
+- **... you add a method to a public interface?** Everybody who implements it must change, unless it has a default version. ([Lesson 17](#17-interfaces-one-contract-several-classes))
 
 ### One sentence for the interview
 

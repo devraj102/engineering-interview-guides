@@ -19,45 +19,45 @@ All printed output comes from real runs. Before a result, take a moment to predi
 
 <!-- toc -->
 
-- [1. Hand over a method](#1-hand-over-a-method)
-- [2. A method without a name](#2-a-method-without-a-name)
-- [3. What does a lambda capture?](#3-what-does-a-lambda-capture)
+- [1. Delegates: hand over a method](#1-delegates-hand-over-a-method)
+- [2. Lambdas: a method without a name](#2-lambdas-a-method-without-a-name)
+- [3. Closures: what does a lambda capture?](#3-closures-what-does-a-lambda-capture)
   - [Experiment 1: the discount changes](#experiment-1-the-discount-changes)
   - [Experiment 2: three mails](#experiment-2-three-mails)
-- [4. What a lambda keeps alive](#4-what-a-lambda-keeps-alive)
+- [4. Closures: what a lambda keeps alive](#4-closures-what-a-lambda-keeps-alive)
   - [Experiment 3: one number, 100 megabytes](#experiment-3-one-number-100-megabytes)
-- [5. One delegate, several methods](#5-one-delegate-several-methods)
+- [5. Multicast delegates: several methods](#5-multicast-delegates-several-methods)
   - [Experiment 4: the second one fails](#experiment-4-the-second-one-fails)
-- [6. Events: only the owner may ring](#6-events-only-the-owner-may-ring)
-- [7. The subscriber that never leaves](#7-the-subscriber-that-never-leaves)
+- [6. Events: only the owner may raise them](#6-events-only-the-owner-may-raise-them)
+- [7. Event leaks: objects kept alive](#7-event-leaks-objects-kept-alive)
   - [Experiment 5: a closed page](#experiment-5-a-closed-page)
   - [Experiment 6: remove a lambda](#experiment-6-remove-a-lambda)
-- [8. Code as data: expression trees](#8-code-as-data-expression-trees)
+- [8. Expression trees: code as data](#8-expression-trees-code-as-data)
   - [Experiment 7: the same lambda, twice](#experiment-7-the-same-lambda-twice)
-- [9. Func or Expression in real code](#9-func-or-expression-in-real-code)
+- [9. Func or Expression: which for queries?](#9-func-or-expression-which-for-queries)
   - [Experiment 8: 10,000 products](#experiment-8-10000-products)
-- [10. One class for many types](#10-one-class-for-many-types)
+- [10. Generics: one class for many types](#10-generics-one-class-for-many-types)
   - [Experiment 9: who shares the counter?](#experiment-9-who-shares-the-counter)
-- [11. What may I do with T?](#11-what-may-i-do-with-t)
-- [12. Is a list of books a list of products?](#12-is-a-list-of-books-a-list-of-products)
+- [11. Generic constraints: what may I do with T?](#11-generic-constraints-what-may-i-do-with-t)
+- [12. Variance: is a book list a product list?](#12-variance-is-a-book-list-a-product-list)
   - [Experiment 10: a helmet among books](#experiment-10-a-helmet-among-books)
-- [13. Add a method to a type you don't own](#13-add-a-method-to-a-type-you-dont-own)
+- [13. Extension methods: extend any type](#13-extension-methods-extend-any-type)
   - [Experiment 11: three calls](#experiment-11-three-calls)
-- [14. Can this be null?](#14-can-this-be-null)
+- [14. Nullable reference types: can this be null?](#14-nullable-reference-types-can-this-be-null)
   - [Experiment 12: null from outside](#experiment-12-null-from-outside)
-- [15. Promises about null](#15-promises-about-null)
-- [16. Ask about the shape](#16-ask-about-the-shape)
+- [15. Nullable attributes: promises about null](#15-nullable-attributes-promises-about-null)
+- [16. Pattern matching: ask about the shape](#16-pattern-matching-ask-about-the-shape)
   - [Experiment 13: a new status](#experiment-13-a-new-status)
-- [17. When something goes wrong](#17-when-something-goes-wrong)
+- [17. Exceptions: when something goes wrong](#17-exceptions-when-something-goes-wrong)
   - [Experiment 14: an exception on its way](#experiment-14-an-exception-on-its-way)
   - [Experiment 15: throw or throw ex](#experiment-15-throw-or-throw-ex)
-- [18. Your own exceptions](#18-your-own-exceptions)
+- [18. Custom exceptions: when to write one](#18-custom-exceptions-when-to-write-one)
 - [19. Attributes and reflection](#19-attributes-and-reflection)
   - [Experiment 16: a note that nobody reads](#experiment-16-a-note-that-nobody-reads)
-- [20. One after another: yield return](#20-one-after-another-yield-return)
+- [20. Iterators: one by one with yield return](#20-iterators-one-by-one-with-yield-return)
   - [Experiment 17: who runs when?](#experiment-17-who-runs-when)
-- [21. Close it when you are done](#21-close-it-when-you-are-done)
-- [22. A window instead of a copy](#22-a-window-instead-of-a-copy)
+- [21. IDisposable and using: clean up safely](#21-idisposable-and-using-clean-up-safely)
+- [22. Span: a window instead of a copy](#22-span-a-window-instead-of-a-copy)
 - [23. dynamic: ask at run time](#23-dynamic-ask-at-run-time)
 - [24. Problems from production](#24-problems-from-production)
   - [Problem 1: memory that only grows](#problem-1-memory-that-only-grows)
@@ -81,7 +81,7 @@ All printed output comes from real runs. Before a result, take a moment to predi
 
 <!-- /toc -->
 
-## 1. Hand over a method
+## 1. Delegates: hand over a method
 
 The shop has a discount on Black Friday. In summer, there's another one.
 
@@ -195,7 +195,7 @@ Two delegate types with the same parameters are still two types. A `Func<int, in
 
 [Answers](#answers-to-lesson-1)
 
-## 2. A method without a name
+## 2. Lambdas: a method without a name
 
 A discount of five euros is needed in one place only. Must we write a method for it, and find a name?
 
@@ -238,7 +238,7 @@ Not exactly, and the difference matters in lesson 8. A lambda is a piece of **so
 
 [Answer](#answers-to-lesson-2)
 
-## 3. What does a lambda capture?
+## 3. Closures: what does a lambda capture?
 
 So far, our lambdas used only their own parameter. But a lambda can also use a variable of the method around it.
 
@@ -384,7 +384,7 @@ Now it prints `mail 1  mail 2  mail 3`.
 
 [Answers](#answers-to-lesson-3)
 
-## 4. What a lambda keeps alive
+## 4. Closures: what a lambda keeps alive
 
 A closure is an object, and it holds the captured variables. What if one of them is very big?
 
@@ -503,7 +503,7 @@ error CS8820: A static anonymous function cannot contain a reference to
 
 <!-- pending cross-reference: memory leaks and generations, Memory and garbage collection -->
 
-## 5. One delegate, several methods
+## 5. Multicast delegates: several methods
 
 When a customer places an order, three things must happen: a mail, less stock, and a label for the parcel. Can one delegate call all three?
 
@@ -589,7 +589,7 @@ A delegate never changes after it's created. `+=` makes a **new** one with the l
 
 [Answers](#answers-to-lesson-5)
 
-## 6. Events: only the owner may ring
+## 6. Events: only the owner may raise them
 
 Our shop now offers its delegate to everybody:
 
@@ -744,7 +744,7 @@ class MailModule
 }
 ```
 
-`Action<int>` returns nothing, so this is an `async void` method. The shop goes on at the first real `await`, and can't wait for the end. And if the mail fails later, no `try` in the shop can catch it. We tried it, also with a `try` around the call: the program ended with the exception. The async guide [shows the better ways](async-await.md#11-dont-start-work-and-forget-it).
+`Action<int>` returns nothing, so this is an `async void` method. The shop goes on at the first real `await`, and can't wait for the end. And if the mail fails later, no `try` in the shop can catch it. We tried it, also with a `try` around the call: the program ended with the exception. The async guide [shows the better ways](async-await.md#11-fire-and-forget-work-that-gets-lost).
 
 ### Remember
 
@@ -761,7 +761,7 @@ class MailModule
 
 <!-- pending cross-reference: events between services and lost messages, System Design -->
 
-## 7. The subscriber that never leaves
+## 7. Event leaks: objects kept alive
 
 A page shows new orders. It subscribes to the shop when it opens. Then the customer closes it, and nobody uses the page object any more.
 
@@ -903,7 +903,7 @@ Mail for order 1002
 
 [Answer](#answers-to-lesson-7)
 
-## 8. Code as data: expression trees
+## 8. Expression trees: code as data
 
 The customer looks for cheap products. We write `p => p.Price < 20`. The products are in a database, and a database doesn't understand C#. It wants `WHERE Price < 20`.
 
@@ -1046,7 +1046,7 @@ Look at the last two lines of the program. `Compile` goes the other way: it turn
 
 [Answers](#answers-to-lesson-8)
 
-## 9. Func or Expression in real code
+## 9. Func or Expression: which for queries?
 
 Both look the same when you write them. So what happens if you choose the wrong one?
 
@@ -1167,7 +1167,7 @@ We measured `filter.Compile()` for a small tree. One compilation with one call t
 
 [Answer](#answers-to-lesson-9)
 
-## 10. One class for many types
+## 10. Generics: one class for many types
 
 The shop needs a list of prices, a list of names and a list of orders. Must we write three list classes?
 
@@ -1290,7 +1290,7 @@ When a generic type is used for the first time, the runtime [creates machine cod
 
 [Answer](#answers-to-lesson-10)
 
-## 11. What may I do with T?
+## 11. Generic constraints: what may I do with T?
 
 We want one method that finds the cheapest item in a list. It should work for books and for helmets.
 
@@ -1418,7 +1418,7 @@ One method adds whole numbers and decimals. `INumber<T>` promises `T.Zero` and `
 
 [Answer](#answers-to-lesson-11)
 
-## 12. Is a list of books a list of products?
+## 12. Variance: is a book list a product list?
 
 Every book is a product. So a list of books should be a list of products. The compiler disagrees:
 
@@ -1598,7 +1598,7 @@ There's a fourth in practice. The compiler knows variance, but other tools may n
 
 [Answers](#answers-to-lesson-12)
 
-## 13. Add a method to a type you don't own
+## 13. Extension methods: extend any type
 
 Long titles must be shortened: `title.Shorten(11)`. But `string` belongs to .NET. We can't open it and add a method.
 
@@ -1740,7 +1740,7 @@ Don't put a database call into one. The caller can't replace it in a test, and d
 
 [Answers](#answers-to-lesson-13)
 
-## 14. Can this be null?
+## 14. Nullable reference types: can this be null?
 
 ```csharp
 class Mailer
@@ -1898,7 +1898,7 @@ So changing `string` to `string?` can change a database column. It isn't always 
 
 [Answers](#answers-to-lesson-14)
 
-## 15. Promises about null
+## 15. Nullable attributes: promises about null
 
 Sometimes `string` and `string?` aren't enough to say what a method promises.
 
@@ -2013,7 +2013,7 @@ Notice that you need both. The option finds the `null`, and `required` finds the
 
 [Answer](#answers-to-lesson-15)
 
-## 16. Ask about the shape
+## 16. Pattern matching: ask about the shape
 
 How much is the shipping? It depends on the country, on the total, and on whether it must be fast.
 
@@ -2217,11 +2217,11 @@ A `switch` that handles all kinds is then complete, without `_`. If somebody add
 
 **Check yourself 24.** In `Shipping`, you move `{ Total: >= 100 }` above `{ Express: true }`. Does it compile? What changes for the customer?
 
-**Check yourself 25.** When would you prefer a virtual method in `Payment` to a `switch` over its kinds? ([Virtual methods](oop.md#16-polymorphism) are explained in the OOP guide.)
+**Check yourself 25.** When would you prefer a virtual method in `Payment` to a `switch` over its kinds? ([Virtual methods](oop.md#16-polymorphism-one-call-different-behaviour) are explained in the OOP guide.)
 
 [Answers](#answers-to-lesson-16)
 
-## 17. When something goes wrong
+## 17. Exceptions: when something goes wrong
 
 `Pay` can't reach the bank. It can't solve the problem, and it can't return a sensible value. Somebody above it must decide. How does the error get there?
 
@@ -2391,7 +2391,7 @@ For a real error, that's fine. For something that happens all the time, it isn't
 
 [Answers](#answers-to-lesson-17)
 
-## 18. Your own exceptions
+## 18. Custom exceptions: when to write one
 
 The database says `CHECK constraint failed`. The checkout wants to offer the customer another helmet. Should it search the text for `CHECK`?
 
@@ -2588,7 +2588,7 @@ The modern alternative is a **source generator**. It reads the same notes while 
 
 [Answer](#answers-to-lesson-19)
 
-## 20. One after another: yield return
+## 20. Iterators: one by one with yield return
 
 We read orders from a big file. The caller may need only the first two. Must we read them all, and put them into a list?
 
@@ -2665,7 +2665,7 @@ class Program
 
 The compiler turns `B` into a small class. It remembers the position and the local variables, much like the closure in lesson 3 remembers its variables. Each `foreach` step calls its method `MoveNext`, which runs until the next `yield return`.
 
-If you know how `await` works, this is familiar. It's the same idea: [a method that pauses and continues](async-await.md#17-how-await-works-inside).
+If you know how `await` works, this is familiar. It's the same idea: [a method that pauses and continues](async-await.md#17-the-state-machine-how-await-works-inside).
 
 ### The definition
 
@@ -2702,7 +2702,7 @@ static IEnumerable<int> Read(int count)
 
 A `yield return` can't stand in a `try` block that has a `catch`. The compiler refuses it with `CS1626`.
 
-If the next value must be waited for, use `IAsyncEnumerable<T>` with `await foreach`. The async guide [has a lesson about it](async-await.md#16-long-lists).
+If the next value must be waited for, use `IAsyncEnumerable<T>` with `await foreach`. The async guide [has a lesson about it](async-await.md#16-async-streams-lists-piece-by-piece).
 
 ### Check your understanding
 
@@ -2712,7 +2712,7 @@ If the next value must be waited for, use `IAsyncEnumerable<T>` with `await fore
 
 <!-- pending cross-reference: deferred execution in LINQ, Collections and LINQ -->
 
-## 21. Close it when you are done
+## 21. IDisposable and using: clean up safely
 
 The garbage collector frees memory, at some time. But a file must be closed **now**, because another program wants to read it. A connection must go back **now**, because others are waiting for it.
 
@@ -2835,7 +2835,7 @@ If a class has only `DisposeAsync`, a normal `using` doesn't compile (`CS8418`).
 
 **Whoever creates it, closes it.** If you wrote `new`, use `using`. If somebody passed it to you, leave it open, unless the documentation says that it's now yours.
 
-Objects from a dependency injection container [belong to the container](dependency-injection.md#11-who-cleans-up).
+Objects from a dependency injection container [belong to the container](dependency-injection.md#11-disposal-who-cleans-up).
 
 You write `Dispose` yourself if your class **owns** something that is disposable, or if it subscribed to an event of somebody who lives longer (lesson 7).
 
@@ -2847,7 +2847,7 @@ You write `Dispose` yourself if your class **owns** something that is disposable
 
 <!-- pending cross-reference: finalizers and the garbage collector, Memory and garbage collection -->
 
-## 22. A window instead of a copy
+## 22. Span: a window instead of a copy
 
 Each line of a big file looks like this: `1001;Helmet;49`. We need the number at the beginning. `line.Substring(0, 4)` gives us a new string with a copy of four letters. For millions of lines, that's millions of small objects, which are thrown away at once.
 
@@ -3236,7 +3236,7 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - **Follow-up: a subscriber throws. What happens?** The rest isn't called, and the exception goes to the publisher.
 - **Follow-up: is an event asynchronous?** No. All run one after another on the thread that raises it.
 - **Follow-up: and with an `async` handler?** Then it's `async void`. The publisher doesn't wait for it, and can't catch its later errors.
-- See [lesson 6](#6-events-only-the-owner-may-ring).
+- See [lesson 6](#6-events-only-the-owner-may-raise-them).
 
 **2. What does a lambda capture?** *They test whether you know the mechanism, or only the loop puzzle.*
 
@@ -3244,7 +3244,7 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - If it uses a field, it captures `this`.
 - **Follow-up: `for` and `foreach`, what's the difference?** One variable for all rounds, or a new one in each round.
 - **Follow-up: two lambdas in one method, one with a big array?** Today, they share one object if the variables are in the same block. So the small one can keep the big array.
-- See [lesson 3](#3-what-does-a-lambda-capture) and [lesson 4](#4-what-a-lambda-keeps-alive).
+- See [lesson 3](#3-closures-what-does-a-lambda-capture) and [lesson 4](#4-closures-what-a-lambda-keeps-alive).
 
 **3. Expression tree versus delegate: when do you need which?** *They look for real work with a database.*
 
@@ -3253,28 +3253,28 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - **Follow-up: your method returns `IEnumerable<Order>`, and the caller adds a `Where`. Where does it run?** In memory, after all orders are loaded.
 - **Follow-up: how does a local variable get into the SQL?** The tree holds the captured variable. Entity Framework Core reads it, and sends a parameter.
 - **Follow-up: your filter calls a method of your own. What happens?** It compiles, because it's a valid tree. At run time, Entity Framework Core can't translate it, and throws. In the last `Select`, it would [run it in C#](https://learn.microsoft.com/en-us/ef/core/querying/client-eval) instead.
-- See [lesson 8](#8-code-as-data-expression-trees) and [lesson 9](#9-func-or-expression-in-real-code).
+- See [lesson 8](#8-expression-trees-code-as-data) and [lesson 9](#9-func-or-expression-which-for-queries).
 
 **4. Why can't I pass a `List<Book>` where a `List<Product>` is expected?** *They want the reason, and not the word "invariant".*
 
 - Because the method could add a helmet to it.
 - **Follow-up: and an array?** The compiler allows it. The write then fails at run time with an `ArrayTypeMismatchException`.
 - **Follow-up: how do you change the method so that it works?** If it only reads, take an `IEnumerable<Product>` or an `IReadOnlyList<Product>`. Both are covariant.
-- See [lesson 12](#12-is-a-list-of-books-a-list-of-products).
+- See [lesson 12](#12-variance-is-a-book-list-a-product-list).
 
 **5. When is a generic method better than a parameter with an interface?** *They look for judgment, not for a love of generics.*
 
 - When the type connects something, for example the parameter and the result.
 - When boxing of structs matters.
 - **Follow-up: when not?** If `T` appears only once, or if the code asks for the type of `T`.
-- See [lesson 11](#11-what-may-i-do-with-t).
+- See [lesson 11](#11-generic-constraints-what-may-i-do-with-t).
 
 **6. Your project has no nullable warnings. Is it safe from null?** *They test the border between compile time and run time.*
 
 - No. JSON, databases, old libraries, arrays, default structs and `!` can all bring in a `null`.
 - **Follow-up: what do you do about it?** Real checks at the border. Inside, trust the annotations.
 - **Follow-up: `int?` and `string?`, is it the same idea?** No. `int?` is a type of its own at run time.
-- See [lesson 14](#14-can-this-be-null).
+- See [lesson 14](#14-nullable-reference-types-can-this-be-null).
 
 **7. `throw` or `throw ex`? And what does a filter add?** *They check whether you have read stack traces.*
 
@@ -3282,33 +3282,33 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - A filter with `when` decides before `finally` blocks run. If it says no, the search simply goes on.
 - **Follow-up: when do you write your own exception class?** When somebody catches it and does something different.
 - **Follow-up: does `finally` always run?** Not if the process is killed, or ends with `Environment.Exit`. Without any handler, it isn't promised.
-- See [lesson 17](#17-when-something-goes-wrong) and [lesson 18](#18-your-own-exceptions).
+- See [lesson 17](#17-exceptions-when-something-goes-wrong) and [lesson 18](#18-custom-exceptions-when-to-write-one).
 
 **8. An iterator checks its argument in the first line. When does the caller get the error?** *They test delayed execution.*
 
 - At the first step of the loop, and not at the call.
 - **Follow-up: how do you change that?** A normal method checks, and returns the result of a private iterator.
-- See [lesson 20](#20-one-after-another-yield-return).
+- See [lesson 20](#20-iterators-one-by-one-with-yield-return).
 
 **9. An extension method and a method of the class have the same signature. Which one runs?** *They ask who decides: the compiler or the runtime.*
 
 - The one of the class. The compiler looks for an extension only if no method of the class fits the call.
 - **Follow-up: is an extension method polymorphic?** No. The type in the source code decides.
-- See [lesson 13](#13-add-a-method-to-a-type-you-dont-own).
+- See [lesson 13](#13-extension-methods-extend-any-type).
 
 **10. Would you write a `_` arm in a switch over an enum?** *They want to know who finds the gap: the compiler or the customer.*
 
 - Only if "all others" is really the meaning. A new value then gets this answer, silently.
 - Without it, the compiler warns with `CS8509`, and the program throws if nobody listened.
 - **Follow-up: when is a virtual method better than a switch?** When new kinds come often, and the operations stay the same.
-- See [lesson 16](#16-ask-about-the-shape).
+- See [lesson 16](#16-pattern-matching-ask-about-the-shape).
 
 **11. A product is out of stock. Exception or result?** *They look for a rule, and for its price.*
 
 - It's an expected outcome, and the caller must decide something. So a result fits well.
 - An exception is right if the work can't go on, and this method can't solve it. It's slow, but hard to overlook.
 - **Follow-up: where do you catch?** Where I can act. The rest goes to one place at the border, which logs it once.
-- See [lesson 18](#18-your-own-exceptions) and [chapter 25](#exception-or-result).
+- See [lesson 18](#18-custom-exceptions-when-to-write-one) and [chapter 25](#exception-or-result).
 
 ### Scenarios
 
@@ -3326,7 +3326,7 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - With `Expression<Func<T, bool>>`, the filter reaches the database. But then some filters fail at run time, because they can't be translated.
 - Ask what the class is for. If callers can write any filter, nobody knows which queries exist, and which indexes they need. A few methods with names may be the better design.
 - Suggest a test that looks at the SQL.
-- See [lesson 9](#9-func-or-expression-in-real-code).
+- See [lesson 9](#9-func-or-expression-which-for-queries).
 
 **3. The shared library.** *Staff.* Twenty teams use your NuGet package. You want to switch on nullable reference types, and add a new case to a public `enum`. What can break?
 
@@ -3337,7 +3337,7 @@ It names the mechanism, a failure and the price. Try the same for the others.
 - The new case hides in other people's switches. With `_`, it gets the general answer, without a message. Without `_`, the build warns, and a program that ignores the warning throws. Say so in the release notes.
 - **The decision:** two separate releases, so that nobody has to solve both at once. First the annotations, with one team that tries them. Then the new case.
 - An old program that receives an unknown value should stop this one order and report it. It shouldn't guess. So the programs that read the value are updated first, and the one that sends it comes last.
-- See [lesson 15](#15-promises-about-null) and [lesson 16](#16-ask-about-the-shape).
+- See [lesson 15](#15-nullable-attributes-promises-about-null) and [lesson 16](#16-pattern-matching-ask-about-the-shape).
 
 **4. Ten years without question marks.** *Staff.* An application with 40 projects and five teams has never used nullable reference types. The first try gave 9,000 warnings. What is your plan?
 
@@ -3480,19 +3480,19 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### Delegates, lambdas and events
 
-- **A delegate** is a type-safe object that refers to a method, and to the object on which to call it. So it keeps that object alive. ([Lesson 1](#1-hand-over-a-method))
-- **A lambda** is a function without a name. The compiler converts it to a delegate or to an expression tree, whichever is expected. ([Lesson 2](#2-a-method-without-a-name))
-- **It captures variables, not values.** The compiler moves them into an object that the method and the lambda share. A change is seen by both. ([Lesson 3](#3-what-does-a-lambda-capture))
+- **A delegate** is a type-safe object that refers to a method, and to the object on which to call it. So it keeps that object alive. ([Lesson 1](#1-delegates-hand-over-a-method))
+- **A lambda** is a function without a name. The compiler converts it to a delegate or to an expression tree, whichever is expected. ([Lesson 2](#2-lambdas-a-method-without-a-name))
+- **It captures variables, not values.** The compiler moves them into an object that the method and the lambda share. A change is seen by both. ([Lesson 3](#3-closures-what-does-a-lambda-capture))
 - **A `for` loop has one variable** for all rounds, and a `foreach` loop has a new one in each round. ([Experiment 2](#experiment-2-three-mails))
-- **A stored lambda holds its whole closure.** If it uses a field, it holds `this`. ([Lesson 4](#4-what-a-lambda-keeps-alive))
-- **A multicast delegate** calls several methods in order. An exception stops the rest. Only the last result is returned. ([Lesson 5](#5-one-delegate-several-methods))
-- **An event** lets others only add and remove. Only the declaring class can raise it. Inside, it's a private delegate field with `add` and `remove`. Without subscribers it's `null`, so raise it with `?.Invoke`. ([Lesson 6](#6-events-only-the-owner-may-ring))
+- **A stored lambda holds its whole closure.** If it uses a field, it holds `this`. ([Lesson 4](#4-closures-what-a-lambda-keeps-alive))
+- **A multicast delegate** calls several methods in order. An exception stops the rest. Only the last result is returned. ([Lesson 5](#5-multicast-delegates-several-methods))
+- **An event** lets others only add and remove. Only the declaring class can raise it. Inside, it's a private delegate field with `add` and `remove`. Without subscribers it's `null`, so raise it with `?.Invoke`. ([Lesson 6](#6-events-only-the-owner-may-raise-them))
 - **Raising an event is a normal call:** all subscribers run one after another on the same thread. An `async` handler is `async void`, so its later errors can't be caught by the publisher. ([Lesson 6](#if-a-listener-needs-time))
-- **The publisher holds the subscriber.** If the publisher lives longer and nobody unsubscribes, that's a leak. `-=` needs the same delegate, and is silent if it finds nothing. ([Lesson 7](#7-the-subscriber-that-never-leaves))
+- **The publisher holds the subscriber.** If the publisher lives longer and nobody unsubscribes, that's a leak. `-=` needs the same delegate, and is silent if it finds nothing. ([Lesson 7](#7-event-leaks-objects-kept-alive))
 
 ### Expression trees
 
-- **An expression tree** describes code as data. A library can read it, translate it, or compile it. ([Lesson 8](#8-code-as-data-expression-trees))
+- **An expression tree** describes code as data. A library can read it, translate it, or compile it. ([Lesson 8](#8-expression-trees-code-as-data))
 - **`Func` in front of a database query** loads the whole table. `Expression<Func<...>>` becomes a `WHERE`. ([Experiment 8](#experiment-8-10000-products))
 - **The source counts, too:** `Where` on an `IQueryable<T>` goes to the database, and on an `IEnumerable<T>` it runs in memory. ([Lesson 9](#the-same-mistake-without-a-func))
 - A tree can't hold everything: no statement body, no `?.`, no patterns. A call to your own method compiles, but Entity Framework Core usually can't translate it in a filter. ([Lesson 9](#what-a-tree-cant-hold))
@@ -3500,8 +3500,8 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### Generics and variance
 
-- **Generics:** one implementation, checked for each type, without casts and boxing. Each closed type has its own static fields. Each value type gets machine code of its own, and reference types share it. ([Lesson 10](#10-one-class-for-many-types))
-- **A constraint**, such as `where T : IHasPrice`, limits the caller, and in return allows the method to do more with `T`. Use a type parameter if it connects something. ([Lesson 11](#11-what-may-i-do-with-t))
+- **Generics:** one implementation, checked for each type, without casts and boxing. Each closed type has its own static fields. Each value type gets machine code of its own, and reference types share it. ([Lesson 10](#10-generics-one-class-for-many-types))
+- **A constraint**, such as `where T : IHasPrice`, limits the caller, and in return allows the method to do more with `T`. Use a type parameter if it connects something. ([Lesson 11](#11-generic-constraints-what-may-i-do-with-t))
 - **`out`, covariance:** `T` only as a result. `IEnumerable<Book>` works as `IEnumerable<Product>`. ([Lesson 12](#reading-is-safe))
 - **`in`, contravariance:** `T` only as a parameter. `Action<Product>` works as `Action<Book>`. ([Lesson 12](#the-other-direction))
 - Both work only for interfaces and delegates, and only with reference types. `List<T>` is invariant, because somebody could add a wrong object. ([Lesson 12](#three-limits))
@@ -3509,11 +3509,11 @@ Everything on a few pages. Each point leads to its lesson.
 
 ### Null, patterns and extension methods
 
-- **Nullable reference types** are annotations and warnings at compile time. No other type, no check at run time. `int?` is different: it's `Nullable<int>`. ([Lesson 14](#14-can-this-be-null))
+- **Nullable reference types** are annotations and warnings at compile time. No other type, no check at run time. `int?` is different: it's `Nullable<int>`. ([Lesson 14](#14-nullable-reference-types-can-this-be-null))
 - **`null` still comes in** through JSON, databases, old libraries, new arrays, default structs and `!`. Check at the border with `ThrowIfNull`, `required` and `RespectNullableAnnotations`, which misses a `null` inside a list. ([Lesson 15](#at-the-border-check-for-real))
-- **`[NotNullWhen(true)]`** and its relatives tell the compiler what a method promises. ([Lesson 15](#15-promises-about-null))
-- **A switch expression** takes the first arm that matches. If none does, it throws. The arm `_` also takes values that don't exist yet, so the compiler can't warn you. ([Lesson 16](#16-ask-about-the-shape))
-- **An extension method** is a static method with nicer spelling. The compiler chooses it by the declared type, and a method of the class wins if it fits the call. ([Lesson 13](#13-add-a-method-to-a-type-you-dont-own))
+- **`[NotNullWhen(true)]`** and its relatives tell the compiler what a method promises. ([Lesson 15](#15-nullable-attributes-promises-about-null))
+- **A switch expression** takes the first arm that matches. If none does, it throws. The arm `_` also takes values that don't exist yet, so the compiler can't warn you. ([Lesson 16](#16-pattern-matching-ask-about-the-shape))
+- **An extension method** is a static method with nicer spelling. The compiler chooses it by the declared type, and a method of the class wins if it fits the call. ([Lesson 13](#13-extension-methods-extend-any-type))
 
 ### Exceptions and cleaning up
 
@@ -3521,15 +3521,15 @@ Everything on a few pages. Each point leads to its lesson.
 - **`throw;`** keeps the stack trace. `throw ex;` starts it again. ([Experiment 15](#experiment-15-throw-or-throw-ex))
 - **`finally` doesn't always run:** not if the process is killed, or ends with `Environment.Exit`. ([Lesson 17](#does-finally-always-run))
 - **Throwing is expensive,** so it isn't for everyday results. Catch where you can act, and the rest in one place at the border. ([Lesson 18](#where-to-catch))
-- **Your own exception class** is worth it if somebody catches it and acts differently. Give it data, and keep the inner exception. ([Lesson 18](#18-your-own-exceptions))
-- **`using`** becomes `try` and `finally`. The last one opened is closed first. If `Dispose` throws, it hides the first error. ([Lesson 21](#21-close-it-when-you-are-done))
+- **Your own exception class** is worth it if somebody catches it and acts differently. Give it data, and keep the inner exception. ([Lesson 18](#18-custom-exceptions-when-to-write-one))
+- **`using`** becomes `try` and `finally`. The last one opened is closed first. If `Dispose` throws, it hides the first error. ([Lesson 21](#21-idisposable-and-using-clean-up-safely))
 - **Whoever creates it, closes it.** If closing must wait for something, use `await using`. ([Lesson 21](#who-closes-it))
 
 ### Good to know
 
 - **An attribute** is only a note. Somebody must read it, usually with reflection. ([Lesson 19](#19-attributes-and-reflection))
-- **An iterator** runs only while somebody asks. Its checks come late, and each loop starts it again. ([Lesson 20](#20-one-after-another-yield-return))
-- **`Span<T>`** is a window onto memory, without a copy. It can't be a field of a class, be captured, or be kept over an `await`. `Memory<T>` can. ([Lesson 22](#22-a-window-instead-of-a-copy))
+- **An iterator** runs only while somebody asks. Its checks come late, and each loop starts it again. ([Lesson 20](#20-iterators-one-by-one-with-yield-return))
+- **`Span<T>`** is a window onto memory, without a copy. It can't be a field of a class, be captured, or be kept over an `await`. `Memory<T>` can. ([Lesson 22](#22-span-a-window-instead-of-a-copy))
 - **`dynamic`** moves the check to run time. A typing mistake becomes a `RuntimeBinderException`, and extension methods aren't found. ([Lesson 23](#23-dynamic-ask-at-run-time))
 
 ### Which one do I choose?
@@ -3549,7 +3549,7 @@ The reasons are in [chapter 25](#25-decisions-about-design).
 
 ### Easy to mix up
 
-These pairs come from lessons [3](#3-what-does-a-lambda-capture), [6](#delegate-or-event), [8](#side-by-side), [12](#12-is-a-list-of-books-a-list-of-products), [14](#string-is-not-like-int) and [23](#three-words-that-sound-alike).
+These pairs come from lessons [3](#3-closures-what-does-a-lambda-capture), [6](#delegate-or-event), [8](#side-by-side), [12](#12-variance-is-a-book-list-a-product-list), [14](#string-is-not-like-int) and [23](#three-words-that-sound-alike).
 
 | This | Is not this |
 | --- | --- |
