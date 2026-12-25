@@ -21,6 +21,12 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | --- | --- | --- | --- |
 | Interview book | 57 questions with 183 follow-ups: joins, NULL, grouping, subqueries, common table expressions, window functions, gaps and islands, changing data safely, temp tables, stored procedures, functions, errors and transactions, triggers, queries to write yourself, scenarios, and a chapter for the last day. All examples run on a [small shop database](topics/sql-server/queries/shop.sql) | [Book](topics/sql-server/queries/sql-server-queries-interview.md) | [PDF](topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf) |
 
+### SQL Server: indexes and query tuning
+
+| Book | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Interview book | 51 questions with 127 follow-ups: how an index works, clustered indexes and keys, covering indexes, column order, conditions that can't use an index, filtered indexes, execution plans, statistics, parameter sniffing, the cost of an index, finding and tuning a slow query step by step, plans to diagnose, scenarios, and a chapter for the last day. All plans come from a [shop with a million orders](topics/sql-server/indexes/shop-large.sql) | [Book](topics/sql-server/indexes/sql-server-indexes-interview.md) | [PDF](topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf) |
+
 An interview book is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
 
 More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) groups all topics by subject, marks the ones to read first with a ⭐, and shows which ones are finished.
@@ -106,7 +112,7 @@ Create the RAG guide.
 For an interview book, open this repository in Claude Code, for example in VS Code, and ask:
 
 ```text
-Make me interview ready for SQL indexes.
+Make me interview ready for EF Core.
 ```
 
 Claude then follows [`skills/interview-ready/SKILL.md`](skills/interview-ready/SKILL.md): it collects interview questions from many websites, finds the concepts behind them, and explains them with their follow-up questions. To choose a skill yourself, type `/interview-ready` or `/topic-guide-writer`, and then the topic.
