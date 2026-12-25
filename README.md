@@ -33,6 +33,12 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | --- | --- | --- | --- |
 | Interview book | 51 questions with 127 follow-ups: how an index works, clustered indexes and keys, covering indexes, column order, conditions that can't use an index, filtered indexes, execution plans, statistics, parameter sniffing, the cost of an index, finding and tuning a slow query step by step, plans to diagnose, scenarios, and a chapter for the last day. All plans come from a [shop with a million orders](topics/sql-server/indexes/shop-large.sql) | [Book](topics/sql-server/indexes/sql-server-indexes-interview.md) | [PDF](topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf) |
 
+### SQL Server: transactions and locking
+
+| Book | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Interview book | 57 questions with 139 follow-ups, mostly for senior engineers and architects: isolation levels and what goes wrong without them, locks and escalation, row versions, optimistic and pessimistic locking, blocking, deadlocks, long transactions, EF Core and retries, hot rows and queues, optimized locking, consistency over several services, decisions for a whole system, cases to diagnose, scenarios, and a chapter for the last day. The examples show several sessions side by side, in a [shop with many visitors](topics/sql-server/transactions/shop-concurrency.sql) | [Book](topics/sql-server/transactions/sql-server-transactions-interview.md) | [PDF](topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf) |
+
 An interview book is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
 
 More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) groups all topics by subject, marks the ones to read first with a ⭐, and shows which ones are finished.

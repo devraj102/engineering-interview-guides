@@ -36,7 +36,7 @@ The numbers don't decide the ⭐ alone. Ads name broad skills and leave out basi
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ⭐ [SQL Server: queries and stored procedures](topics/sql-server/queries/sql-server-queries-interview.md) | Joins, grouping, subqueries, CTEs, `EXISTS`, NULL, window functions, ranking, running totals, stored procedures, functions, temp tables and table variables, triggers, cursors, error handling | 53* | 17* | Interviews ask for queries written on the spot | ✅ |
 | 2 | ⭐ [SQL Server: indexes and query tuning](topics/sql-server/indexes/sql-server-indexes-interview.md) | Clustered and non-clustered indexes, column order, execution plans, statistics, parameter sniffing, tuning step by step | 23 | 7 | The usual follow-up to every SQL question | ✅ |
-| 3 | SQL Server: transactions and locking | ACID, isolation levels, blocking, deadlocks, row versioning, optimistic concurrency | 53* | 17* | Needed for EF Core, the outbox and booking systems | ⬜ |
+| 3 | [SQL Server: transactions and locking](topics/sql-server/transactions/sql-server-transactions-interview.md) | ACID, isolation levels, blocking, deadlocks, row versioning, optimistic concurrency | 53* | 17* | Needed for EF Core, the outbox and booking systems | ✅ |
 
 ## 2. ASP.NET Core
 

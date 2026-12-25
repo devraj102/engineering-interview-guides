@@ -59,6 +59,14 @@ Be honest in the counting:
 - Don't get around a login or a paywall.
 - **Never copy an answer from a site.** Many are wrong or outdated. Write each answer fresh, from checked facts.
 
+### The level
+
+Unless the user names another level, write for somebody with more than ten years of experience, who is asked questions for senior, staff and principal engineers and architects.
+
+- **Collect mostly at that level.** Search for these titles by name, and for the questions behind them: diagnosing a fault in production, trade-offs, decisions and their cost, failures, and the effect on the whole system. Beginner lists still count, because every interview can start with the basics.
+- **Teach the basics, but briefly.** The book must be complete for a reader who has forgotten them. Give them a short explanation and a short answer, and most of the space to the higher levels.
+- **Be honest about the sources.** Lists for staff engineers and architects are rare. Note for each source which level it names, and say in the book how many there were and which follow-ups were written without a source.
+
 ## 2. Turn questions into chapters
 
 Put questions that ask the same thing in other words together. Keep the data in a small file and count with a script, so that the numbers in the book are right.
