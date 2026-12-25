@@ -35,7 +35,7 @@ The owner moved away from three earlier styles, and it helps to know why:
 
 ### Curriculum boundaries
 
-Each guide is a book of its own inside a larger library, and each belongs to one subject, such as System Design, AWS, .NET or SQL. If the repository has a `CURRICULUM.md`, read it first. It shows the topics by priority and by subject, what each one covers, and the home of shared concepts. If it's missing, or your topic isn't in it, decide with the rules below and go on.
+Each guide is a book of its own inside a larger library, and each belongs to one subject, such as System Design, AWS, .NET or SQL. If the repository has a `CURRICULUM.md`, read it first. It shows the topics by subject, which ones to read first, what each one covers, and the home of shared concepts. If it's missing, or your topic isn't in it, decide with the rules below and go on.
 
 **Decide the subject, then the question it asks.** Explaining a concept and implementing it are different jobs. The transactional outbox shows the difference:
 

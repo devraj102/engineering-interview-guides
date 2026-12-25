@@ -7,3 +7,15 @@
 .compact .toc.two { font-size: 8.2pt; line-height: 1.32; }
 .compact th, .compact td { padding: 1.3mm 2.5mm; }
 .compact figure svg { max-height: 78mm; }
+
+/* Main questions with their review boxes, and the page number of each answer */
+.star { width: 3mm; height: 3mm; fill: var(--accent); vertical-align: -0.3mm; margin-right: 0.6mm; }
+.main-question { font: 8.4pt Inter, sans-serif; color: var(--quiet); margin: -0.6mm 0 2mm; break-after: avoid; }
+.main-question strong { color: var(--accent); }
+.tick { white-space: nowrap; margin-left: 4mm; }
+.tick i { display: inline-block; width: 2.9mm; height: 2.9mm; border: 0.8pt solid var(--quiet); border-radius: 0.5mm; margin-right: 1.2mm; vertical-align: -0.4mm; }
+.page-no { font: 8.4pt Inter, sans-serif; color: var(--quiet); white-space: nowrap; margin-left: 2.5mm; }
+.first-try ul { list-style: none; padding: 0; }
+.first-try li { padding: 1.8mm 0; margin: 0; border-bottom: 0.5pt solid var(--rule); }
+.first-try li a { font-weight: 600; color: var(--ink); }
+.first-try li .tick { margin: 0 6mm 0 0; font: 8.4pt Inter, sans-serif; color: var(--quiet); }

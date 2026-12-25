@@ -49,7 +49,7 @@ function headings(source) {
   for (const line of source.split('\n')) {
     if (line.startsWith('```')) inCode = !inCode;
     const m = !inCode && line.match(/^(##|###) (.+)$/);
-    if (m) list.push({ level: m[1].length, title: m[2].replace(/[`*]/g, '').trim(), slug: slugify(m[2].replace(/[`*]/g, '')) });
+    if (m) list.push({ level: m[1].length, title: m[2].replace(/\(\*\)|[`*]/g, s => (s === '(*)' ? s : '')).trim(), slug: slugify(m[2].replace(/[`*]/g, '')) });
   }
   return list;
 }
@@ -132,11 +132,19 @@ function toHtml(book, source, pages) {
     // Keep the sentence before a fill-in table on the same page as the table
     .replace(/<p>((?:(?!<\/p>)[\s\S])*)<\/p>(?=\s*<table class="worksheet")/g, '<p class="lead-in">$1</p>');
 
+  // Review boxes, stars and page numbers of an interview book. Drawn here, because the book's fonts lack the signs.
+  const pageOf = Object.fromEntries(headings(text).map(h => [h.slug, pages[key(h.title)]]));
+  html = html.replace(/<p><em>Main question\.([\s\S]*?)<\/em><\/p>/g, '<p class="main-question"><strong>★ Main question</strong>$1</p>')
+    .replace(/☐ ([\w]+(?: \d)?)/g, '<span class="tick"><i></i>$1</span>')
+    .replace(/★/g, '<svg class="star" viewBox="0 0 24 24"><path d="M12 1l3.4 7.3 7.9.9-5.9 5.4 1.6 7.9L12 18.6 5 22.5l1.6-7.9L.7 9.2l7.9-.9z"/></svg>');
+  const withPages = part => part.replace(/(<a href="#([^"]+)">[\s\S]*?<\/a>)/g, (all, a, slug) => `${a}<span class="page-no">page ${pageOf[slug] ?? ''}</span>`);
+
   // Wrap each section so the first and last ones can have their own style
   const parts = html.split(/(?=<h2 )/).map(part => {
     const id = part.match(/^<h2 id="([^"]+)"/)?.[1] ?? '';
+    if (id === 'try-these-first' || id === 'all-the-questions') part = withPages(part);
     if (/(^|-)sources$/.test(id)) part = part.replace(/<a href="(https?:\/\/)([^"]+)"/g, '<a href="$1$2" data-url="$2"');
-    return `<section class="${id === 'cheat-sheet' ? 'cheat' : id === 'words-and-short-forms' ? 'words' : /(^|-)sources$/.test(id) ? 'sources' : ''}">${part}</section>`;
+    return `<section class="${id === 'cheat-sheet' ? 'cheat' : id === 'words-and-short-forms' ? 'words' : id === 'try-these-first' ? 'first-try' : /(^|-)sources$/.test(id) ? 'sources' : ''}">${part}</section>`;
   });
 
   const entries = tocEntries(text, book).map(h =>

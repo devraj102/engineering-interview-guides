@@ -89,7 +89,7 @@ For a topic without code, such as system design, calculate the numbers with a sm
 ### The parts
 
 1. **How to use this book.** How many sources and questions were read, a table with the concepts that came up most and their chapters, a warning not to take the counts as a promise, how a chapter works, and what to read first if time is short.
-2. **The chapters,** built as described below.
+2. **The chapters,** built as described below. Mark the questions that come up most, or that decide the most, as main questions. A page "Try these first" before part 1 lists them, so that the reader can find the weak points before reading.
 3. **Quick answers** to rarer questions.
 4. **Practise.** Pieces of code to read, "what does it print?" or "how long does it take?", with the answers at the end of the chapter. Then scenarios from work with an interviewer who keeps asking, and a code review with several faults.
 5. **The last day before the interview.** A map of the topic with gaps to fill in, the full map after it, sentences to finish, an answer of half a minute to "Tell me about X", and what to do when you don't know an answer.
@@ -260,10 +260,12 @@ Save the book as `topics/<area>/<topic>/<topic>-interview.md`, with its pictures
 | Line | What the script makes of it |
 | --- | --- |
 | `?? A question?` | A numbered question heading |
+| `??* A question?` | The same for a main question, with a star and boxes for the reviews after 1, 3 and 7 days |
 | `?> A follow-up?` | A follow-up of the question above |
 | `@@code path@@` | The program in this file |
 | `@@out path@@` | The saved output in this file |
-| `<!-- questions -->` and `<!-- /questions -->` | The list of all questions, between the two markers |
+| `<!-- questions -->` and `<!-- /questions -->` | The list of all questions, between the two markers. If the book has main questions, each one links to its answer, and the PDF shows its page |
+| `<!-- main -->` and `<!-- /main -->` | The main questions only, each with boxes for easy, unsure and stuck |
 
 Then run it with the language of the programs:
 

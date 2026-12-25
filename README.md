@@ -15,9 +15,15 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | Learning guide | What runs first, tasks and threads, blocking and starvation, several calls, errors, `DbContext`, cancellation, time limits and retries, background work, race conditions, limits, streams, how it works inside, deadlocks, testing, six production problems, design decisions | [Guide](topics/dotnet/async-await/async-await.md), [rules at a glance](topics/dotnet/async-await/async-await.md#21-the-rules-at-a-glance) | [PDF](topics/dotnet/async-await/Async-Await-Guide.pdf) |
 | Interview book | 44 questions with 119 follow-ups: blocking and starvation, deadlocks, tasks and threads, exceptions, cancellation, race conditions, background work, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/async-await/async-await-interview.md) | [PDF](topics/dotnet/async-await/Async-Await-Interview-Book.pdf) |
 
+### SQL Server: queries and stored procedures
+
+| Book | Covers | Read | Print |
+| --- | --- | --- | --- |
+| Interview book | 57 questions with 183 follow-ups: joins, NULL, grouping, subqueries, common table expressions, window functions, gaps and islands, changing data safely, temp tables, stored procedures, functions, errors and transactions, triggers, queries to write yourself, scenarios, and a chapter for the last day. All examples run on a [small shop database](topics/sql-server/queries/shop.sql) | [Book](topics/sql-server/queries/sql-server-queries-interview.md) | [PDF](topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf) |
+
 An interview book is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
 
-More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) lists all topics in order of priority, and shows which ones are finished.
+More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) groups all topics by subject, marks the ones to read first with a ⭐, and shows which ones are finished.
 
 ## What is in a learning guide
 
@@ -54,7 +60,7 @@ books.json       List of books, series title and author
 skills/          Writing instructions for Claude: one skill for guides, one for interview books
 .claude/skills/  Short files that lead Claude Code to these skills
 .claude/agents/  Two reviewers that Claude Code can start
-CURRICULUM.md    All topics by priority, finished and planned
+CURRICULUM.md    All topics by subject, with the ones to read first
 CONTRIBUTING.md  How to suggest or send a change
 CLAUDE.md        Project rules and status for Claude Code
 build-pdf.cmd    One-click build for Windows
