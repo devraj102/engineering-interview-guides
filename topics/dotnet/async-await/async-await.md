@@ -1251,7 +1251,7 @@ This line looks harmless:
 await Task.WhenAll(orders.CountAsync(stop), customers.CountAsync(stop));
 ```
 
-`orders` and `customers` are two different services, and each uses "its own" context. But `AddDbContext` registers the context as **scoped** by default, which means one object for each request. Both services were created for the same request, so both hold **the same** `DbContext`, and the exception is back. The guide about [dependency injection](../dependency-injection.md#6-scopes-one-set-of-objects-for-each-request) explains scopes in detail.
+`orders` and `customers` are two different services, and each uses "its own" context. But `AddDbContext` registers the context as **scoped** by default, which means one object for each request. Both services were created for the same request, so both hold **the same** `DbContext`, and the exception is back.
 
 A forgotten `await` leads to the same place. The first query is still running when the next line starts another one.
 

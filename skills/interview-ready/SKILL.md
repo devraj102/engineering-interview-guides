@@ -253,7 +253,7 @@ What the builder knows:
 
 Keep a follow-up question alone in its paragraph, and the answer in the next one. Write `&lt;` for `<` in a question. Keep code lines within 84 characters, and don't leave a table cell empty. Draw pictures as SVG with a white background and the Inter font, with dark blue `#1f4e79` for the important part and red `#b3261e` for danger. In two SVG files of one book, never use the same marker `id`.
 
-Save the book as `topics/<area>/<topic>/<topic>-interview.md`, with its pictures in `images/` beside it. The learning guide of the same topic, from `topic-guide-writer`, has its place in the same folder. If the topic's older guide is still a file directly in `topics/<area>/`, leave it there. Give the pictures names that no other guide uses.
+Save the book as `topics/<area>/<topic>/<topic>-interview.md`, with its pictures in `images/` beside it. The learning guide of the same topic, from `topic-guide-writer`, has its place in the same folder. Give the pictures names that no other guide uses. If the repository has a `CURRICULUM.md`, read what the topic covers there and which concepts have their home in another book. When the book is finished, set its status in that file, link it there, and add it to the README.
 
 **Numbers and the question list come from a script,** so that they always match. Write these lines, each on its own:
 

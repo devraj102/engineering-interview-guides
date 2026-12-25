@@ -15,7 +15,7 @@ Write one complete learning guide about one topic. The reader is an engineer who
 
 **How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
-**The model for the whole format** is `topics/dotnet/async-await/async-await.md` in the repository. Read its chapters 1, 4, 9 and 11 before writing anything. They show how one picture carries many rules, how an experiment is built, how deep an explanation goes, and how a chapter ends. For the clarity of the language, also look at chapters 4 and 11 of the interview book beside it. The guides that aren't in a folder of their own yet are older. They still contain an interview chapter and a "Brush up", so don't copy their structure.
+**The model for the whole format** is `topics/dotnet/async-await/async-await.md` in the repository. Read its chapters 1, 4, 9 and 11 before writing anything. They show how one picture carries many rules, how an experiment is built, how deep an explanation goes, and how a chapter ends. For the clarity of the language, also look at chapters 4 and 11 of the interview book beside it.
 
 **A model for teaching isn't a source of facts.** Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
 
@@ -35,7 +35,7 @@ The owner moved away from three earlier styles, and it helps to know why:
 
 ### Curriculum boundaries
 
-Each guide is a book of its own inside a larger library, and each belongs to one subject, such as System Design, AWS, .NET or SQL. If the repository has a `CURRICULUM.md`, read it first. It shows the borders of the subjects, the home of shared concepts and the planned guides. If it's missing, or your topic isn't in it, decide with the rules below and go on.
+Each guide is a book of its own inside a larger library, and each belongs to one subject, such as System Design, AWS, .NET or SQL. If the repository has a `CURRICULUM.md`, read it first. It shows the topics by priority and by subject, what each one covers, and the home of shared concepts. If it's missing, or your topic isn't in it, decide with the rules below and go on.
 
 **Decide the subject, then the question it asks.** Explaining a concept and implementing it are different jobs. The transactional outbox shows the difference:
 
@@ -72,7 +72,7 @@ When you write a guide, search for such comments about its concepts. List the pl
 
 1. The user's computer: `D:\engineering-interview-guides`, if a computer is linked. Take the current files from there, because it may be newer than GitHub.
 2. Otherwise clone `https://github.com/devraj102/engineering-interview-guides`. It uses the SHA-256 object format, so an ordinary clone is fine, but don't re-initialise it.
-3. If neither has the dependency injection guide or the build script, tell the user what is missing and go on with the instructions here.
+3. If neither has the async and await guide or the build script, tell the user what is missing and go on with the instructions here.
 
 Check which guides already exist, and whether the folder of this topic already holds an interview book. If it does, use the same everyday picture, the same terms and the same tested examples, so that a reader can move between the two. If you find a mistake in that book, tell the user, and correct it there as well when the task covers it.
 
@@ -90,7 +90,7 @@ The order matters. Prose written before the experiments tends to describe what s
 
 Then look at `CURRICULUM.md`. If a missing concept has its own guide there, finished or planned, give it two or three lines at most. A comparison with other sources finds what is missing in this topic. It isn't a reason to bring in the neighbouring topics.
 
-**Run.** Build small programs for every experiment and every example whose result you print. Save the real output, and insert code and output into the document with a script, so nothing is retyped. Watch for surprises. In the dependency injection guide, the best teaching moments came from results nobody expected.
+**Run.** Build small programs for every experiment and every example whose result you print. Save the real output, and insert code and output into the document with a script, so nothing is retyped. Watch for surprises. In the async and await guide, the best teaching moments came from results nobody expected.
 
 Check what is installed, and prefer the real tool with its normal packages. Ask before you install software on the user's computer. When something can't be run that way, use the closest honest substitute and name it in Sources:
 
@@ -466,7 +466,7 @@ topics/<area>/<topic>/
   <Name>-Interview-Book.pdf       for example Async-Await-Interview-Book.pdf
 ```
 
-The guides that existed before December 2026 are still files directly in `topics/<area>/`, with their PDF in `pdf/`. Leave them where they are, unless the owner asks you to move or rewrite one. The build handles both layouts. When you do move one, use `git mv`, and correct every link to it: search the whole repository for its file name.
+The guides in an older layout were deleted in December 2026, and only Git still has them. Don't restore one or use it as a model unless the owner asks. When you move or rename a file, use `git mv`, and correct every link to it: search the whole repository for its file name.
 
 Add the guide to `books.json`:
 
@@ -510,7 +510,7 @@ Then let someone with fresh eyes look at it. This skill asks for these reviewers
 - `technical-document-reviewer` from `.claude/agents`, for facts, code, experiments and explanations. Give it the folder with the programs and results. Tell it: "This is a pure learning guide made with `skills/topic-guide-writer/SKILL.md`. It has no interview chapter by the owner's decision, and the chapter 'The rules at a glance' takes the place of Brush up."
 - A general agent for the learner's review below. Start both at the same time.
 
-Don't use `interview-readiness-reviewer` for a learning guide. It belongs to the interview books and the older guides.
+Don't use `interview-readiness-reviewer` for a learning guide. It belongs to the interview books.
 
 The agents can't run Git. For a change to an existing guide, save the diff in `build/preview/`, which Git ignores, and give them the path. Don't tell them what you expect them to find. Check each finding yourself, at its source or by running the code, because a reviewer can be wrong. Correct what is confirmed, and close the gaps. After corrections that change what the guide teaches, ask once more about those passages only. The review is finished when no confirmed mistake is left. Suggestions of taste may stay open.
 

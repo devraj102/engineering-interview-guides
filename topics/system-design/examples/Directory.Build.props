@@ -1,8 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- the repository uses SHA-256 commit IDs -->
-    <EnableSourceLink>false</EnableSourceLink>
-    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
-    <PublishAot>false</PublishAot>
-  </PropertyGroup>
-</Project>

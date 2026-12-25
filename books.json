@@ -2,22 +2,8 @@
   "series": "Engineering interview guides",
   "author": "Devinder Yadav",
   "books": [
-    { "file": "topics/dotnet/dependency-injection.md", "pdf": "pdf/Dependency-Injection.pdf", "contents": ["Experiment", "Problem"],
-      "online": ["What interviewers are", "Say it in", "Questions to practise", "Scenarios for", "Points for", "Lifetimes on", "Quick scenarios", "The exact terms"], "compact": true },
     { "file": "topics/dotnet/async-await/async-await.md", "pdf": "topics/dotnet/async-await/Async-Await-Guide.pdf",
       "contents": ["Experiment", "Problem"], "compact": true, "layout": "interview" },
-    { "file": "topics/dotnet/oop.md", "pdf": "pdf/Object-Oriented-Programming.pdf", "contents": ["Experiment", "Problem"],
-      "online": ["What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/dotnet/csharp-language-features.md", "pdf": "pdf/CSharp-Language-Features.pdf", "contents": ["Experiment"],
-      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/angular/angular-fundamentals.md", "pdf": "pdf/Angular-Fundamentals.pdf", "contents": ["Experiment"],
-      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/typescript/typescript-fundamentals.md", "pdf": "pdf/TypeScript-Fundamentals.pdf", "contents": ["Experiment"],
-      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/system-design/system-design.md", "pdf": "pdf/System-Design.pdf", "contents": [],
-      "online": ["Case", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "The way of thinking", "The story in", "Numbers", "Each part", "Definitions", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"],
-      "online": ["What separates", "Explain it aloud", "Questions, with", "Scenarios", "Defaults and limits", "Easy to get wrong", "Quick scenarios"], "compact": true },
     { "file": "topics/dotnet/async-await/async-await-interview.md", "pdf": "topics/dotnet/async-await/Async-Await-Interview-Book.pdf",
       "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" }
   ]

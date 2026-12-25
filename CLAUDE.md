@@ -11,7 +11,7 @@ A public repository of learning guides and interview books for software engineer
 
 Both skills stay separate. For an interview book, `skills/interview-ready/SKILL.md` describes the whole workflow, and the approved model is `topics/dotnet/async-await/async-await-interview.md`. The rules under "Rules that always hold" count for both. Every book passes all the reviews of its skill before it is delivered, even if nobody asks for them.
 
-Both books of a topic stand side by side in one folder, `topics/<area>/<topic>/`, with their pictures and PDFs. They share the everyday picture, the terms and the tested examples, and each is complete without the other. Only async and await has this layout so far. The older guides stay where they are until the owner has judged that pair. Never plan, target or mention a number of pages. The short files in `.claude/skills/` only lead Claude Code to the skills.
+Both books of a topic stand side by side in one folder, `topics/<area>/<topic>/`, with their pictures and PDFs. They share the everyday picture, the terms and the tested examples, and each is complete without the other. Never plan, target or mention a number of pages. The short files in `.claude/skills/` only lead Claude Code to the skills.
 
 The rest of this file is about learning guides.
 
@@ -20,9 +20,8 @@ The rest of this file is about learning guides.
 Before writing or changing any guide:
 
 1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic. Read this file even if a skill with the same name is installed: the installed copy may be older, and the one in this repository counts.
-2. `topics/dotnet/async-await/async-await.md`, chapters 1, 4, 9 and 11: the model for structure, depth and language. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree, follow the skill.
-3. `topics/dotnet/dependency-injection.md`, chapters 5, 6 and 8: how deep an explanation goes and how an experiment is built. Its interview chapter and Brush up belong to the older structure.
-4. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
+2. `topics/dotnet/async-await/async-await.md`, chapters 1, 4, 9 and 11: the model for structure, depth and language, and for how an experiment is built. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree, follow the skill.
+3. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
 
 ## The quality we agreed on
 
@@ -37,7 +36,7 @@ Before writing or changing any guide:
 - **One topic per file.** "SQS" is a topic. "AWS" is an area with its own folder.
 - **Complete on its own, inside clear borders.** Every guide can be understood without another one. It goes deep only where its subject is the home of a concept, as `CURRICULUM.md` shows, and doesn't repeat what another guide teaches in full.
 
-Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. Never use them as a model.
+Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. All other older guides followed on 25 December 2026, because the owner starts again with the new method. Never use them as a model.
 
 ## Rules that always hold
 
@@ -88,16 +87,9 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 
 | Guide | Style |
 | --- | --- |
-| `topics/dotnet/dependency-injection.md` | Approved |
-| `topics/aws/lambda-api-gateway.md` | Same method |
 | `topics/dotnet/async-await/async-await.md` | Learning guide in the new structure, waiting for the owner's review |
 | `topics/dotnet/async-await/async-await-interview.md` | Interview book, approved format |
-| `topics/dotnet/oop.md` | Small lessons, waiting for the owner's review |
-| `topics/dotnet/csharp-language-features.md` | Small lessons, waiting for the owner's review |
-| `topics/angular/angular-fundamentals.md` | Small lessons, waiting for the owner's review |
-| `topics/typescript/typescript-fundamentals.md` | Small lessons, waiting for the owner's review |
-| `topics/system-design/system-design.md` | One growing story, waiting for the owner's review |
 
-`CURRICULUM.md` shows what is finished and what is planned. Follow its list "Next to write", one topic at a time. When a guide starts or is finished, update its status there, and take it off that list. In the README, link its interview book and its PDFs too.
+`CURRICULUM.md` lists all topics by priority, for interview books and learning guides alike. When the owner names no topic, the next one is the first number that isn't finished. When a book is finished, set its status there, link it, and add it to the README with its PDF.
 
 More detailed points for many topics are in `private/backups/engineering-interview-preparation-roadmap.md`, if it exists on this computer. It is the owner's older plan: use its points as a checklist, but `CURRICULUM.md` decides which guides exist and in which order.
