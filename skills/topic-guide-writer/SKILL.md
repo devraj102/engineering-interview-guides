@@ -175,6 +175,32 @@ Few sections need all eight. Leave out a step that adds nothing, and never print
 - Keep the teaching chapters focused on building understanding. Don't interrupt them with dense revision tables, spoken answers or compact interview notes. Those belong in the interview chapter and in Brush up, near the end of the same guide.
 - The text can progress from foundations to architect-level understanding without labelling sections "beginner" or "advanced". Level and priority codes belong in the interview chapter.
 
+### The chapter name says what the reader will learn
+
+A reader who sees only the contents list must know what each chapter teaches. Put the proper term first, then what it does or which problem it solves:
+
+| Weak | Good |
+| --- | --- |
+| The last helmet | Race conditions: two customers buy the last item |
+| Distances inside a computer | Latency: how long memory, disk and network take |
+| Why put something in front | Load balancer: spread traffic over several servers |
+
+Mysteries, jokes and quotes belong in the text, not in the heading. The test: could someone find the chapter by searching for the term?
+
+### One story that grows
+
+For a topic where parts build on each other, such as system design, don't write a list of concepts that each use the same example. **Let one system grow, and let every chapter begin where the last one broke.** Each chapter goes round the same circle:
+
+1. Where the system is now, with its numbers.
+2. What breaks or gets slow, and how we find out which part it is.
+3. The options, with the simplest first, and why it isn't enough any more.
+4. **One** new part, how it works, and what it costs.
+5. The new problem that this part brings. It opens the next chapter.
+
+Never introduce a part that nothing in the story needs yet. Keep the numbers consistent from the first chapter to the last, and calculate them with a program. Show the picture of the system again when it changes, with the new part marked. Definitions come together at the end, in Brush up. If two planned guides are halves of one story, write one guide.
+
+The owner rejected two system design guides in December 2026 because they were correct lists of concepts without this thread.
+
 ### Build the mental model before the rules
 
 A correct definition isn't an explanation. "Transient services are created every time they are requested" is true, and it still misleads people, because they think *requested* means *used*. The reader should be able to **see the mechanism run** before you ask them to remember a rule about it.
@@ -301,7 +327,7 @@ The topic decides how many. There is no target, and a few that change how the re
 
 If you can't say what the reader would believe wrongly without it, leave it out. When something can't be run, explain it from the documentation and say so. Don't dress it up as an experiment.
 
-Use these labels, because the PDF builder styles them. They are for experiments only. An ordinary example is explained in normal prose:
+Use these labels, because the PDF builder styles them. They are for experiments only. An ordinary example is explained in normal prose. In a guide that tells one growing story, the full set of labels interrupts it: keep **Predict.** and the real output, and explain the rest in prose. Long programs go into an `examples` folder beside the guide, with a link:
 
 ```markdown
 ### Experiment 4: two consumers, two scopes

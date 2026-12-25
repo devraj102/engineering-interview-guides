@@ -100,9 +100,10 @@ function toHtml(book, source, pages) {
   text = text.replace(/<details>\s*<summary>See what happened<\/summary>([\s\S]*?)<\/details>/g, '<p class="label">What happened</p>\n$1');
   text = splitAnswers(text);
 
-  let html = md.render(text)
-    // A link to another guide can't be followed on paper, so keep only its words
-    .replace(/<a href="[^":]+\.md(?:#[^"]*)?">([\s\S]*?)<\/a>/g, '<em>$1</em>')
+  // A link to another guide or program can't be followed on paper, so keep only its words
+  const render = markdown => md.render(markdown).replace(/<a href="[^":]+\.(?:md|cs)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, '<em>$1</em>');
+
+  let html = render(text)
     // Draw SVG files directly in the page so they use the book's fonts and stay sharp
     .replace(/<img src="([^"]+\.svg)"[^>]*>/g, (all, src) => {
       const file = path.join(root, path.dirname(book.file), src);
@@ -138,7 +139,7 @@ function toHtml(book, source, pages) {
 
   const entries = tocEntries(text, book).map(h =>
     `<li class="l${h.level}"><a href="#${h.slug}" data-title="${escape(h.title)}"><span class="dots"></span><span class="num">${pages[key(h.title)] ?? ''}</span></a></li>`).join('\n');
-  const contents = `<section><h2 id="contents">Contents</h2>${md.render(intro)}<ul class="toc${tocEntries(text, book).length > 46 || book.contents || /^\|/m.test(intro) ? ' two' : ''}">${entries}</ul></section>`;
+  const contents = `<section><h2 id="contents">Contents</h2>${render(intro)}<ul class="toc${tocEntries(text, book).length > 46 || book.contents || /^\|/m.test(intro) ? ' two' : ''}">${entries}</ul></section>`;
   // The contents page follows the cheat sheet when that comes first. Otherwise it opens the book.
   const first = parts.findIndex(p => p.startsWith('<section') && p.includes('<h2'));
   const at = parts[first].includes('id="cheat-sheet"') ? first + 1 : first;

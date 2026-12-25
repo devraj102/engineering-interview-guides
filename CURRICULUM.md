@@ -16,10 +16,9 @@ The order mixes the subjects, so that the most important topics of each one come
 2. Indexes and query performance
 3. IAM
 4. Middleware
-5. Caching
-6. Amazon SQS
-7. Memory and garbage collection
-8. Language models and prompting
+5. Amazon SQS
+6. Memory and garbage collection
+7. Language models and prompting
 
 ## All guides
 
@@ -51,26 +50,22 @@ Inside each subject, the guides are in learning order.
 
 ### System Design
 
-**First the building blocks:**
+**First the building blocks.** The first guide is one story, and the home of all of them:
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| [System design fundamentals](topics/system-design/system-design-fundamentals.md) | Requirements, latency, throughput, availability, estimates, scaling up and out, stateless services, how to lead a design conversation | None | High | ✅ |
-| [Load balancers, reverse proxies and API gateways](topics/system-design/load-balancers-and-gateways.md) | What each one does, layer 4 and layer 7, health checks, DNS, CDN, what belongs in a gateway | Amazon API Gateway | High | ✅ |
-| Rate limiting | Token bucket, windows, where to limit, one limit for many servers | Load balancers and gateways, Caching | High | ⬜ |
-| Caching | Where to cache, expiry, eviction, stale data, stampedes, Redis | Scaling the database | High | ⬜ |
-| Scaling the database | SQL or NoSQL, replication, read replicas, partitioning, sharding, consistent hashing, hot keys | DynamoDB, Consistency | High | ⬜ |
+| [System design: from one server to millions of visitors](topics/system-design/system-design.md) | One growing shop: estimates, latency, availability, scaling up and out, load balancing, health checks, replication, consistency, caching, CDN, queues, idempotency, sharding, rate limits, gateways, regions, leading a design conversation | All other System Design guides go deeper from here | High | ✅ |
 | APIs and real-time communication | REST, gRPC, GraphQL, polling, WebSockets, server-sent events, webhooks | Messaging | Medium | ⬜ |
 
 **Then several services together:**
 
 | Guide | Primary concepts | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Consistency in distributed systems | CAP and PACELC, strong and eventual consistency, quorums, leaders, distributed locks | Scaling the database | High | ⬜ |
+| Consistency in distributed systems | CAP and PACELC, strong and eventual consistency, quorums, leaders, distributed locks | System design | High | ⬜ |
 | Messaging and event-driven architecture | Queues and publish/subscribe, delivery guarantees, ordering, retries, dead letters, backpressure, idempotency | SQS, SNS, EventBridge | High | ⬜ |
 | Transactional outbox and inbox | Dual writes, outbox, inbox, duplicates, ordering, clean-up | Messaging, Transactions and locking | High | ⬜ |
 | Sagas | Work across several services, orchestration and choreography, undoing steps, two-phase commit | Outbox and inbox, Step Functions | Medium | ⬜ |
-| Resilience | Timeouts, retries, circuit breakers, bulkheads, overload, graceful degradation | Messaging, Rate limiting | High | ⬜ |
+| Resilience | Timeouts, retries, circuit breakers, bulkheads, overload, graceful degradation | Messaging, System design | High | ⬜ |
 | Microservices | Borders, ownership of data, the modular monolith, splitting an old system, when not to split | Messaging, Sagas | High | ⬜ |
 | CQRS and event sourcing | Separate models for reading and writing, events as the source of truth, the price | Microservices, Messaging | Medium | ⬜ |
 | Observability and safe releases | Logs, metrics, traces, service levels, alerts, deployments, rollback, changing a schema safely | CloudWatch | Medium | ⬜ |
@@ -79,10 +74,10 @@ Inside each subject, the guides are in learning order.
 
 | Guide | What it practises | Related guides | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Design a URL shortener | Estimates, unique IDs, many reads, caching, sharding | Caching, Scaling the database | High | ⬜ |
+| Design a URL shortener | Estimates, unique IDs, many reads, caching, sharding | System design | High | ⬜ |
 | Design a payment system | Idempotency, exact states, failures halfway, checking the books | Outbox and inbox, Sagas | High | ⬜ |
 | Design a ticket booking system | Many people want the same seat, locks, reservations that expire | Transactions and locking, Consistency | Medium | ⬜ |
-| Design a news feed | Fan-out when writing or reading, very popular accounts, ranking | Caching, Messaging | Medium | ⬜ |
+| Design a news feed | Fan-out when writing or reading, very popular accounts, ranking | System design, Messaging | Medium | ⬜ |
 | Design a chat system | Open connections, ordering, delivery to several devices, who is online | APIs and real-time communication | Medium | ⬜ |
 
 ### AWS
@@ -92,15 +87,15 @@ Inside each subject, the guides are in learning order.
 | IAM | Identities, policies, roles, trust, how a decision is made, access across accounts | None | High | ⬜ |
 | VPC | Subnets, routing, security groups, NAT, endpoints, private connections | IAM | High | ⬜ |
 | [Lambda](topics/aws/lambda-api-gateway.md) | Environments, concurrency, cold starts, invocation types, retries, releases | SQS, API Gateway | High | ✅ one guide with API Gateway for now |
-| [API Gateway](topics/aws/lambda-api-gateway.md) | REST and HTTP APIs, authorization, throttling, CORS, timeouts, stages | Lambda, Load balancers and gateways | High | ✅ one guide with Lambda for now |
+| [API Gateway](topics/aws/lambda-api-gateway.md) | REST and HTTP APIs, authorization, throttling, CORS, timeouts, stages | Lambda, System design | High | ✅ one guide with Lambda for now |
 | Amazon S3 | Objects and keys, access, versions, lifecycle, events, multipart uploads, presigned URLs, large files | IAM, Lambda | High | ⬜ |
 | Amazon SQS | Queues, visibility timeout, dead-letter queues, FIFO, workers | SNS, Messaging | High | ⬜ |
 | Amazon SNS | Topics, fan-out, filters, failed deliveries | SQS, EventBridge | High | ⬜ |
 | Amazon EventBridge | Event buses, patterns, schedules, archive and replay, choosing between SNS, SQS and EventBridge | SNS, Messaging | Medium | ⬜ |
 | Step Functions | State machines, Standard and Express, retry and catch, Map, compensation | Lambda, Sagas | Medium | ⬜ |
-| DynamoDB | Keys, access patterns, indexes, conditional writes, streams, capacity | Scaling the database | High | ⬜ |
-| RDS and Aurora | Failover, read replicas, backups, connections, choosing between them | Scaling the database | Medium | ⬜ |
-| EC2, load balancing and Auto Scaling | Instances, load balancer types, scaling rules, when a server is the right answer | VPC, Load balancers and gateways | Medium | ⬜ |
+| DynamoDB | Keys, access patterns, indexes, conditional writes, streams, capacity | System design | High | ⬜ |
+| RDS and Aurora | Failover, read replicas, backups, connections, choosing between them | System design | Medium | ⬜ |
+| EC2, load balancing and Auto Scaling | Instances, load balancer types, scaling rules, when a server is the right answer | VPC, System design | Medium | ⬜ |
 | ECS and Fargate | Images, tasks and services, scaling, deployments, containers or Lambda | EC2, Lambda | Medium | ⬜ |
 | CloudWatch | Logs, metrics, alarms, dashboards, following one request | Observability | Medium | ⬜ |
 | KMS and Secrets Manager | Keys, envelope encryption, secrets, rotation, Parameter Store | IAM | Medium | ⬜ |

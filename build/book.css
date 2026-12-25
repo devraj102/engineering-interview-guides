@@ -171,7 +171,7 @@ figcaption { font: 8.5pt Inter, sans-serif; color: var(--quiet); margin-top: 1.5
 
 .toc.two { columns: 2; column-gap: 10mm; font-size: 8.8pt; }
 .toc.two li { break-inside: avoid; }
-.toc.two .l2 { break-after: avoid; }
+.toc.two .l2:has(+ .l3) { break-after: avoid; }
 
 /* Self-test */
 .answers { break-before: page; }

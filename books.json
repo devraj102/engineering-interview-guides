@@ -14,10 +14,8 @@
       "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
     { "file": "topics/typescript/typescript-fundamentals.md", "pdf": "pdf/TypeScript-Fundamentals.pdf", "contents": ["Experiment"],
       "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/system-design/system-design-fundamentals.md", "pdf": "pdf/System-Design-Fundamentals.pdf", "contents": ["Experiment"],
-      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
-    { "file": "topics/system-design/load-balancers-and-gateways.md", "pdf": "pdf/Load-Balancers-API-Gateways.pdf", "contents": ["Experiment"],
-      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "Easy to mix up", "What happens if"], "compact": true },
+    { "file": "topics/system-design/system-design.md", "pdf": "pdf/System-Design.pdf", "contents": [],
+      "online": ["Problem", "What separates", "Say it in", "Questions to practise", "Scenarios", "From the sign", "In the interview", "The story in", "Definitions", "Easy to mix up", "What happens if"], "compact": true },
     { "file": "topics/aws/lambda-api-gateway.md", "pdf": "pdf/AWS-Lambda-API-Gateway.pdf", "contents": ["Experiment", "Problem"],
       "online": ["What separates", "Explain it aloud", "Questions, with", "Scenarios", "Defaults and limits", "Easy to get wrong", "Quick scenarios"], "compact": true }
   ]

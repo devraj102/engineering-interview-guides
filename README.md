@@ -21,8 +21,7 @@ Each guide teaches a single topic completely, from the first idea to architectur
 
 | Topic | Covers | Learn | Interview | Quick recap | Print |
 | --- | --- | --- | --- | --- | --- |
-| System design fundamentals | Small lessons: requirements, estimates, percentiles, waiting and Little's law, many calls, availability and recovery, scaling up and out, stateless servers, the building blocks, leading a design conversation, four production problems, interview preparation | [Guide](topics/system-design/system-design-fundamentals.md) | [Questions](topics/system-design/system-design-fundamentals.md#14-preparing-for-the-interview) | [Brush up](topics/system-design/system-design-fundamentals.md#16-brush-up) | [PDF, 32 pages](pdf/System-Design-Fundamentals.pdf) |
-| Load balancers, reverse proxies and API gateways | Small lessons: reverse proxies, layer 4 and layer 7, balancing rules, health checks and their traps, draining, client addresses and trusted headers, time limits, DNS, CDN, what belongs in a gateway, five production problems, interview preparation | [Guide](topics/system-design/load-balancers-and-gateways.md) | [Questions](topics/system-design/load-balancers-and-gateways.md#16-preparing-for-the-interview) | [Brush up](topics/system-design/load-balancers-and-gateways.md#18-brush-up) | [PDF, 30 pages](pdf/Load-Balancers-API-Gateways.pdf) |
+| System design | One story: a shop grows from one server to ten million visitors a day. Estimates, vertical and horizontal scaling, load balancers, health checks, replication, consistency, caching, CDN, queues, retries and idempotency, sharding, rate limits, API gateway, regions, leading a design conversation, five production problems, interview preparation | [Guide](topics/system-design/system-design.md) | [Questions](topics/system-design/system-design.md#24-preparing-for-the-interview) | [Brush up](topics/system-design/system-design.md#26-brush-up) | [PDF, 56 pages](pdf/System-Design.pdf) |
 
 ### AWS
 
