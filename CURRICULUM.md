@@ -34,19 +34,19 @@ The numbers don't decide the ⭐ alone. Ads name broad skills and leave out basi
 
 | # | Book | What it covers | Ads | Interviews | Why it is here | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ⭐ [SQL Server: queries and stored procedures](topics/sql-server/queries/sql-server-queries-interview.md) | Joins, grouping, subqueries, CTEs, `EXISTS`, NULL, window functions, ranking, running totals, stored procedures, functions, temp tables and table variables, triggers, cursors, error handling | 53* | 17* | Interviews ask for queries written on the spot | ✅ |
-| 2 | ⭐ [SQL Server: indexes and query tuning](topics/sql-server/indexes/sql-server-indexes-interview.md) | Clustered and non-clustered indexes, column order, execution plans, statistics, parameter sniffing, tuning step by step | 23 | 7 | The usual follow-up to every SQL question | ✅ |
-| 3 | [SQL Server: transactions and locking](topics/sql-server/transactions/sql-server-transactions-interview.md) | ACID, isolation levels, blocking, deadlocks, row versioning, optimistic concurrency | 53* | 17* | Needed for EF Core, the outbox and booking systems | ✅ |
+| 1 | ⭐ SQL Server: queries and stored procedures | Joins, grouping, subqueries, CTEs, `EXISTS`, NULL, window functions, ranking, running totals, stored procedures, functions, temp tables and table variables, triggers, cursors, error handling | 53* | 17* | Interviews ask for queries written on the spot | ⬜ |
+| 2 | ⭐ SQL Server: indexes and query tuning | Clustered and non-clustered indexes, column order, execution plans, statistics, parameter sniffing, tuning step by step | 23 | 7 | The usual follow-up to every SQL question | ⬜ |
+| 3 | SQL Server: transactions and locking | ACID, isolation levels, blocking, deadlocks, row versioning, optimistic concurrency | 53* | 17* | Needed for EF Core, the outbox and booking systems | ⬜ |
 
 ## 2. ASP.NET Core
 
 | # | Book | What it covers | Ads | Interviews | Why it is here | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4 | ⭐ [Dependency injection](topics/dotnet/dependency-injection/dependency-injection-interview.md) | Lifetimes, scopes, captive dependencies, `DbContext` in background work, disposal, options | 1 | 15* | Ads hardly name it, but interviewers ask it early | ✅ |
-| 5 | ⭐ [The ASP.NET Core pipeline: middleware and filters](topics/dotnet/middleware/middleware-interview.md) | Order, short-circuiting, exception handling, filters, routing, correlation IDs | – | 15* | Asked together with dependency injection | ✅ |
+| 4 | ⭐ Dependency injection | Lifetimes, scopes, captive dependencies, `DbContext` in background work, disposal, options | 1 | 15* | Ads hardly name it, but interviewers ask it early | ⬜ |
+| 5 | ⭐ The ASP.NET Core pipeline: middleware and filters | Order, short-circuiting, exception handling, filters, routing, correlation IDs | – | 15* | Asked together with dependency injection | ⬜ |
 | 6 | ⭐ Web API design | REST, status codes, validation, versioning, paging, idempotent requests, error format, OpenAPI, and when to choose gRPC, GraphQL, SignalR or webhooks | Web API 57, gRPC and others 4 | 8 | The most common skill in the ads after C# | ⬜ |
 | 7 | ⭐ EF Core | Tracking, query translation, loading and N+1, paging, transactions, concurrency, migrations, query cost | 15 | 10 | Nearly every .NET project uses it, and it builds on SQL | ⬜ |
-| 8 | ⭐ [Async and await in ASP.NET Core](topics/dotnet/async-await/async-await-interview.md) | Tasks, the thread pool, cancellation, deadlocks, starvation, shared data, background work | 3 | 5 | Explains slow servers under load, a favourite of senior interviewers | ✅ |
+| 8 | ⭐ Async and await in ASP.NET Core | Tasks, the thread pool, cancellation, deadlocks, starvation, shared data, background work | 3 | 5 | Explains slow servers under load, a favourite of senior interviewers | ⬜ |
 | 9 | Authentication and API security | Cookies, JWT, OAuth 2.0, OpenID Connect, roles, claims, policies, token renewal, OWASP, injection, XSS, CSRF, CORS, secrets, encryption, tenant isolation | Tokens 18, security 36 | – | Security is in half of the ads, and tokens are the common question | ⬜ |
 | 10 | Testing .NET applications | Unit and integration tests, test doubles, testing an API with its database, what not to test | 26 | – | In a third of the ads, often as part of a coding round | ⬜ |
 

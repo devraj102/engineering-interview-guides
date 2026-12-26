@@ -4,50 +4,13 @@ Books for software engineers. They explain how things work, what goes wrong in p
 
 Each book is one Markdown file with a matching A4 book in PDF, ready to print.
 
-A topic can have two books. The **learning guide** teaches it from the first problem to production. The **interview book** prepares you for the questions about it. Both stand side by side in the folder of the topic, as in [`topics/dotnet/async-await`](topics/dotnet/async-await).
+A topic can have two books. The **learning guide** teaches it from the first problem to production. The **interview book** prepares you for the questions about it. Both stand side by side in the topic's folder (for example, `topics/dotnet/async-await`).
 
 ## Topics
 
-### Async and await in ASP.NET Core
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Learning guide | What runs first, tasks and threads, blocking and starvation, several calls, errors, `DbContext`, cancellation, time limits and retries, background work, race conditions, limits, streams, how it works inside, deadlocks, testing, six production problems, design decisions | [Guide](topics/dotnet/async-await/async-await.md), [rules at a glance](topics/dotnet/async-await/async-await.md#21-the-rules-at-a-glance) | [PDF](topics/dotnet/async-await/Async-Await-Guide.pdf) |
-| Interview book | 44 questions with 119 follow-ups: blocking and starvation, deadlocks, tasks and threads, exceptions, cancellation, race conditions, background work, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/async-await/async-await-interview.md) | [PDF](topics/dotnet/async-await/Async-Await-Interview-Book.pdf) |
-
-### Dependency injection in ASP.NET Core
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Interview book | 63 questions with 150 follow-ups: why injection exists, lifetimes, scopes, singletons that hold a `DbContext`, background work, disposal and memory leaks, several implementations and keyed services, options, middleware and `HttpClient`, the service locator, testing, design for many teams, code to read, scenarios, and a chapter for the last day | [Book](topics/dotnet/dependency-injection/dependency-injection-interview.md) | [PDF](topics/dotnet/dependency-injection/Dependency-Injection-Interview-Book.pdf) |
-
-### The ASP.NET Core pipeline: middleware and filters
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Interview book | 65 questions with 117 follow-ups, mostly for senior engineers and architects: how the pipeline works, the order and what appears without being written, routing, middleware of your own, a response that has started, bodies, errors in one place, MVC and endpoint filters, what belongs where, traces and metrics, proxies, rate limits, timeouts, CORS, testing and cost, decisions for many teams, cases to diagnose, scenarios, and a chapter for the last day. The programs use [a small helper](topics/dotnet/middleware/Try.cs) | [Book](topics/dotnet/middleware/middleware-interview.md) | [PDF](topics/dotnet/middleware/Middleware-Interview-Book.pdf) |
-
-### SQL Server: queries and stored procedures
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Interview book | 57 questions with 183 follow-ups: joins, NULL, grouping, subqueries, common table expressions, window functions, gaps and islands, changing data safely, temp tables, stored procedures, functions, errors and transactions, triggers, queries to write yourself, scenarios, and a chapter for the last day. All examples run on a [small shop database](topics/sql-server/queries/shop.sql) | [Book](topics/sql-server/queries/sql-server-queries-interview.md) | [PDF](topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf) |
-
-### SQL Server: indexes and query tuning
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Interview book | 51 questions with 127 follow-ups: how an index works, clustered indexes and keys, covering indexes, column order, conditions that can't use an index, filtered indexes, execution plans, statistics, parameter sniffing, the cost of an index, finding and tuning a slow query step by step, plans to diagnose, scenarios, and a chapter for the last day. All plans come from a [shop with a million orders](topics/sql-server/indexes/shop-large.sql) | [Book](topics/sql-server/indexes/sql-server-indexes-interview.md) | [PDF](topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf) |
-
-### SQL Server: transactions and locking
-
-| Book | Covers | Read | Print |
-| --- | --- | --- | --- |
-| Interview book | 57 questions with 139 follow-ups, mostly for senior engineers and architects: isolation levels and what goes wrong without them, locks and escalation, row versions, optimistic and pessimistic locking, blocking, deadlocks, long transactions, EF Core and retries, hot rows and queues, optimized locking, consistency over several services, decisions for a whole system, cases to diagnose, scenarios, and a chapter for the last day. The examples show several sessions side by side, in a [shop with many visitors](topics/sql-server/transactions/shop-concurrency.sql) | [Book](topics/sql-server/transactions/sql-server-transactions-interview.md) | [PDF](topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf) |
+No books are created yet. [`CURRICULUM.md`](CURRICULUM.md) groups all planned topics by subject and marks the ones to read first with a ⭐.
 
 An interview book is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
-
-More topics follow, one at a time. [`CURRICULUM.md`](CURRICULUM.md) groups all topics by subject, marks the ones to read first with a ⭐, and shows which ones are finished.
 
 ## What is in a learning guide
 

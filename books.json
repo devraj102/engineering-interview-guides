@@ -1,20 +1,5 @@
 {
   "series": "Engineering interview guides",
   "author": "Devinder Yadav",
-  "books": [
-    { "file": "topics/dotnet/async-await/async-await.md", "pdf": "topics/dotnet/async-await/Async-Await-Guide.pdf",
-      "contents": ["Experiment", "Problem"], "compact": true, "layout": "interview" },
-    { "file": "topics/dotnet/async-await/async-await-interview.md", "pdf": "topics/dotnet/async-await/Async-Await-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" },
-    { "file": "topics/dotnet/dependency-injection/dependency-injection-interview.md", "pdf": "topics/dotnet/dependency-injection/Dependency-Injection-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" },
-    { "file": "topics/dotnet/middleware/middleware-interview.md", "pdf": "topics/dotnet/middleware/Middleware-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" },
-    { "file": "topics/sql-server/queries/sql-server-queries-interview.md", "pdf": "topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" },
-    { "file": "topics/sql-server/indexes/sql-server-indexes-interview.md", "pdf": "topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" },
-    { "file": "topics/sql-server/transactions/sql-server-transactions-interview.md", "pdf": "topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf",
-      "contents": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "compact": true, "layout": "interview" }
-  ]
+  "books": []
 }
