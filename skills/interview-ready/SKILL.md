@@ -109,8 +109,8 @@ Leave out an element that doesn't suit the topic, such as code reading for a top
 ### A chapter
 
 1. In italics, in how many sources the concept was asked.
-2. **The problem in one everyday picture.** Choose one picture for the whole book, one that can explain many of its rules, and stay with it. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. Say where the picture stops being true. If the topic's folder already holds a learning guide, use its picture, its terms and its tested examples, so that the two books belong together. The interview book must still be complete without the guide.
-3. **The smallest example** that shows the problem, a question to predict the result, and the real output. Then explain what happened, step by step.
+2. **The problem and mental model.** Explain what problem the concept solves using a clear, familiar analogy only when it genuinely helps (such as a restaurant for async and await). Stay with one analogy across the book where it fits, say where it stops being true, and don't force a new metaphor into every chapter. When direct technical terms are clearer, use them. If the topic's folder already holds a learning guide, use its picture, its terms and its tested examples, so that the two books belong together. The interview book must still be complete without the guide.
+3. **Syntax and the smallest example.** Show the syntax signature first when a feature has parameters or clauses worth remembering. Use the smallest example that demonstrates every keyword named in the question, a question to predict the result, and the real output. Then explain what happened step by step. Use bullet points for lists, rules, pros/cons and multi-part reasons, and use a comparison table whenever comparing two or more options (such as stored procedures vs functions, or function types). Don't bury those inside dense paragraphs.
 4. **Remember:** one or two sentences to keep.
 5. **The interview:** numbered questions, each with its chain of follow-ups.
 
@@ -128,7 +128,7 @@ Each numbered question gets an answer to **say aloud** in about half a minute: d
 - **What changed** in the newer version?
 - **What would you do** in production, now?
 
-Choose the ones that a good interviewer would really ask here. Stop when the next step no longer helps to explain the concept. Don't ask the same follow-up everywhere, and don't add one only to make the chain longer. Include the tempting wrong answer when there is one.
+Choose the ones that a good interviewer would really ask **about this same concept**. Stop when the next step no longer helps to explain the concept. Don't jump sideways to an unrelated topic just to extend a chain (for example, don't put a percentage-of-total trick under `LAG`/`LEAD`, or an indexing question under function types). Don't ask the same follow-up everywhere, and don't add one only to make the chain longer. Include the tempting wrong answer when there is one.
 
 This is the approved level of depth. The whole approved book is `topics/dotnet/async-await/async-await-interview.md` in the repository. Read its chapters 4 and 11 before you write, as a model for the format and the depth, and not as a source of facts:
 
@@ -147,12 +147,15 @@ This is the approved level of depth. The whole approved book is `topics/dotnet/a
 
 ### The language
 
-The reader may not have English as a first language, and will repeat these sentences aloud.
+The reader may not have English as a first language, and will repeat these sentences aloud in interviews. Write natural, standard technical English, the way experienced engineers actually talk to each other.
 
-- Simple words, short connected sentences, one new idea at a time. Use "because", "so" and "but" to show how thoughts belong together.
-- The problem first, then the definition. Explain each term where it first appears, with the full name before the short form.
+- **Clear and natural, not stiff or translated.** Use normal technical terms and everyday verbs (for example, "forever" not "for ever", "rolls back the transaction" not "rubs everything out", "stops responding" not "stands still"). Test every "Say this:" answer aloud: if you wouldn't say that sentence in a real interview, rewrite it.
+- **Structure for scanning.** Use bullet points for lists, rules, pros/cons, and multi-item reasons (such as "four reasons scalar functions are slow"). Use tables for side-by-side comparisons (such as stored procedure vs function, or types of functions). Keep prose for short explanations and cause-and-effect stories.
+- **Show every term you ask about.** If a question asks "What do X and Y do?", the example must show both X and Y, and introduce their syntax/parameters before expecting the reader to follow follow-up tweaks.
+- **Use analogies sparingly.** An analogy helps only if it makes a hard idea faster to grasp. Never invent a new metaphor per chapter ("clerk", "drawer", "pencil and ink") that forces the reader to translate back into normal SQL or C# terms.
+- Simple words, clear connected sentences, one new idea at a time. Explain each term where it first appears, with the full name before the short form.
 - Correct before simple. Name the condition: "may need another thread" is right where "needs another thread" is wrong. Look twice at "always", "never" and "guaranteed".
-- No em dashes, no filler, no praise of the topic, no textbook tone.
+- No em dashes, no filler, no praise of the topic, no dry textbook tone.
 - Don't write as if the reader or the owner of the book had run your tests. "In a test, ..." is fine.
 
 ## 5. Review before the PDF

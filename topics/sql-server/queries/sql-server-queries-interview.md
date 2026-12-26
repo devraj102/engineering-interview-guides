@@ -1546,7 +1546,22 @@ I either write the full frame, or I turn the sort around and use `FIRST_VALUE`.
 
 ### 27. What do LAG and LEAD do?
 
-**Say this:** `LAG` reads a value from an earlier row and `LEAD` from a later one, in the order I give. I use them for the change since the day before, or for the time until the next event. They save a self join.
+**Say this:** `LAG` gets a value from a **previous row**, and `LEAD` gets a value from a **next row**, based on the `ORDER BY` inside `OVER (...)`. I use them to compare adjacent rows, such as day-over-day change or the time until the next event, without writing a self join.
+
+```sql
+LAG (column, offset, default)  OVER (PARTITION BY ... ORDER BY ...)
+LEAD(column, offset, default)  OVER (PARTITION BY ... ORDER BY ...)
+```
+
+- `offset` defaults to `1` (rows back/forward); `default` defaults to `NULL` (when no neighbor exists).
+- `PARTITION BY` is optional and restarts the lookup per group (e.g., per customer).
+
+| Function | Reads | First row | Last row | Common use |
+| --- | --- | --- | --- | --- |
+| `LAG` | Previous row | `NULL` | Prior row | Day-over-day change, previous event |
+| `LEAD` | Next row | Next row | `NULL` | Gap until next order or event |
+
+Comparing each day's total sales with the previous row in `Days`:
 
 ```sql
 WITH Days AS (
@@ -1572,15 +1587,27 @@ OrderDate    Total  DayBefore   Change
 2026-01-13  180.00      60.00   120.00
 ```
 
-**"The first value is NULL. How do you change that?"**
+`LEAD` works in the opposite direction on the same syntax. Replacing `LAG(Total)` with `LEAD(Total)` would read the **next** row's `Total` instead (for `2026-01-05`, that is `40.00` from `2026-01-06`; for the last row `2026-01-13`, there is no next row, so it returns `NULL`). Question 30 shows a full `LEAD` query with its SQL Server output to find missing order dates.
 
-With the third argument: `LAG(Total, 1, 0)`. But I think about it first. With 0, the first day would show a growth of 200, although there is nothing to compare with. NULL is more honest here.
+**"The first value from LAG is NULL. How do you change that?"**
 
-**"January 7 has no orders. What does 'the day before' mean for January 8?"**
+Pass the third argument as the default, for example `LAG(Total, 1, 0)`. Before doing that, check whether `0` makes business sense: if day 1 shows `0` as the previous day's total, `Total - 0` looks like a growth of `200`, even though there is nothing to compare against. For percentage or change reports, keeping `NULL` is usually more accurate.
 
-`LAG` takes the row before, and that's January 6. If the business means the calendar day, I need a row for each day first, as in the moving average. This is a good question to ask aloud, because the query runs well and answers the wrong question.
+**"January 7 has no orders. What does LAG return for January 8?"**
 
-**"Show each product's share of all sales."**
+It returns `2026-01-06` (`40.00`), not `0`, because `LAG` moves by **row count**, not by calendar date. If the requirement means "the previous calendar day", you first need one row per calendar day (with `0` for days that have no orders), just like the moving average example in Question 26. Always clarify this in an interview, because the query runs without error while answering the wrong question.
+
+**"Can you use a frame like ROWS BETWEEN with LAG or LEAD?"**
+
+No. `LAG` and `LEAD` always read a single row at the given `offset`. They do not accept a `ROWS` or `RANGE` frame clause.
+
+**"Why does ORDER BY still need to be unique with LAG and LEAD?"**
+
+If two rows tie on the `ORDER BY` column, SQL Server can put them in either order, so which row counts as "previous" or "next" becomes unpredictable. Adding a tie-breaker column such as `OrderId` makes the result deterministic.
+
+### Extra pattern: percentage of the total
+
+Another common window-function interview question is showing each group's share of the overall total in a single query. It does not use `LAG` or `LEAD`, but uses `OVER ()` with empty parentheses:
 
 ```sql
 SELECT p.Name, SUM(l.Quantity * l.Price) AS Sales,
@@ -1601,7 +1628,8 @@ Lock    180.00  24.0
 Bell     60.00   8.0
 ```
 
-`SUM(...) OVER ()` with empty brackets looks at all rows of the result. The inner `SUM` belongs to `GROUP BY`, and the outer one adds up the group totals. That's allowed because window functions are calculated after grouping.
+- The inner `SUM(l.Quantity * l.Price)` runs during `GROUP BY` and produces one total per product.
+- The outer `SUM(...) OVER ()` runs after grouping and adds all product totals together, without collapsing the rows.
 
 ## 9. Gaps and islands
 
@@ -2205,7 +2233,7 @@ No. Filling them costs writing and reading, and the optimizer can no longer push
 
 *Stored procedures or dynamic SQL came up in 16 of the 32 sources*
 
-Some orders come every day. Instead of a new slip each time, there's a **written instruction in the drawer**: "Add an order: check the customer, find the number, file the card." You only call its name and give the details.
+A **stored procedure** is a named batch of SQL statements saved inside the database. Instead of sending the same five queries from the application every time, you call the procedure by name and pass its parameters.
 
 ```sql
 CREATE OR ALTER PROCEDURE AddOrder
@@ -2236,59 +2264,74 @@ Status  OrderId
      0      109
 ```
 
-A procedure can answer in three ways, and interviewers like to ask about all of them:
+A stored procedure can return data in three ways:
 
-| Way | For what |
+| Way | Used for |
 | --- | --- |
-| A result set, from `SELECT` | Rows for the caller |
-| An `OUTPUT` parameter | Single values, such as the new ID |
-| `RETURN` | One whole number, by custom a status with 0 for success |
+| Result set (`SELECT`) | Returning one or more tables of rows to the caller |
+| `OUTPUT` parameter | Returning single values, such as a newly created ID |
+| `RETURN` code | Returning one integer status code (by convention, `0` means success) |
 
-`SET NOCOUNT ON` stops the message "1 row affected" after each statement. The messages cost network traffic, and some older data access code took them for results.
+`SET NOCOUNT ON` stops SQL Server from sending the `"1 row affected"` message after each statement. Those extra messages add network traffic and can confuse older data-access libraries.
 
-**Remember:** A procedure is a named program in the database that may change data. A function is a calculation that may not.
+**Remember:** A stored procedure is a saved routine that can modify data, manage transactions, and handle errors. A function is a calculation meant to be used inside a query and cannot modify table data.
 
 ### 38. What is the difference between a stored procedure and a function?
 
 *Main question. Reviewed: ☐ day 1 ☐ day 3 ☐ day 7*
 
-**Say this:** A function returns a value or a table, and I can use it inside a query. It can't change data in tables. A procedure is called with `EXEC`, can change data, use transactions and error handling, and return several results. So a function is for a calculation in a query, and a procedure is for a piece of work.
+**Say this:** A stored procedure is called with `EXEC` and is meant for a unit of work: it can modify data, manage transactions, handle errors, and return multiple result sets. A function is called inside a query, returns a single value or a table, and cannot modify persistent tables.
 
-**"Why can't a function change data?"**
+| Feature | Stored procedure | Function (UDF) |
+| --- | --- | --- |
+| How it is called | `EXEC MyProc` | Inside `SELECT`, `WHERE`, `FROM`, or `APPLY` |
+| Return value | Zero, one, or many result sets, plus `OUTPUT` parameters and integer `RETURN` | Always returns a value or a table |
+| Can modify table data (`INSERT`/`UPDATE`/`DELETE`) | Yes | No (only local table variables inside the function) |
+| Transactions & `TRY ... CATCH` | Supported | Not supported |
+| Can call the other | Can call functions and other procedures | Cannot call regular stored procedures |
 
-Because it's part of a query, and the optimizer decides how often it runs and in which order. If it changed data, the result would depend on the plan. SQL Server refuses `INSERT` into a real table in a function with error 443. Only a table variable inside the function may be changed.
+**"Why can't a function modify table data?"**
 
-**"Can a function call a procedure?"**
+Because a function runs inside a query, and the query optimizer decides how many times and in what order it executes. If the function changed table data, the outcome would depend on the execution plan. SQL Server rejects `INSERT`, `UPDATE`, or `DELETE` on a regular table inside a function with error 443. Only a local table variable declared inside the function can be modified.
 
-No. It can only call other functions and some extended procedures. A procedure can use functions.
+**"Can a function call a stored procedure?"**
 
-**"Can you join the result of a procedure?"**
+No. A function can only call other functions and certain extended stored procedures. A stored procedure can call both functions and other procedures.
 
-Not directly. I can write it into a temp table with `INSERT INTO #T EXEC MyProcedure`, and join that. If I need it often, an inline table-valued function is the better form, because it can stand in `FROM`.
+**"Can you join the result of a stored procedure in a query?"**
 
-**"Are procedures faster than queries from the application?"**
+Not directly, because a stored procedure cannot sit in a `FROM` clause. If you need to join its output, you can capture it into a temp table using `INSERT INTO #T EXEC MyProcedure`, then join `#T`. If you need that often, an inline table-valued function is cleaner because you can join it directly.
 
-Not by themselves. A parameterised query from EF Core or `SqlCommand` also gets a plan that is stored and used again. A procedure can be faster because it saves round trips: five statements need one call.
+**"Are stored procedures faster than queries from the application?"**
+
+Not automatically. Parameterized queries from EF Core or `SqlCommand` also reuse cached execution plans. Where a stored procedure can be faster is **fewer network round trips**: five statements run in one database call instead of five separate calls.
 
 ### 39. Should business logic live in stored procedures?
 
-**Say this:** I keep most of it in the application, because there it's easier to test, to version and to scale. I put logic into the database when it works on a lot of data, when several steps must happen close to the data, or when several applications need exactly the same rule. In any case, constraints belong in the database, because they protect the data from everybody.
+**Say this:** I keep most business logic in the application because it is easier to version, unit test, and scale. I move logic into stored procedures when it processes large sets of data close to the database, when several steps must stay atomic inside the database, or when multiple applications share the exact same database contract. Data integrity constraints always belong in the database.
 
-**"What are the arguments for procedures?"**
+**"What are the arguments for stored procedures?"**
 
-Less data travels over the network. The application can get the right to execute a procedure without rights on the tables. A database specialist can improve a query without a release of the application. And a set-based statement next to the data beats a loop in C# that loads everything.
+- Less data crosses the network when heavy filtering and aggregation happen on the database server.
+- Permissions are easier to lock down: the application can get `EXECUTE` permission without direct rights on the base tables.
+- A database engineer can tune a query inside the procedure without redeploying the application.
+- A set-based SQL statement beats loading thousands of rows into C# to loop over them.
 
-**"And against them?"**
+**"And what are the arguments against them?"**
 
-Two places hold the logic, so a change needs both to fit together. Debugging and unit tests are harder. The database server is usually the most difficult part to scale, so calculations there cost the most. And you're tied to one product.
+- Business logic gets split across two places (application code and SQL), so changes must stay in sync.
+- Unit testing, debugging, and code reviews are harder than in C#.
+- The database server is usually the hardest tier to scale horizontally, so CPU-heavy logic there is expensive.
+- Logic written in T-SQL locks you more tightly to SQL Server.
 
-**"You inherit 800 procedures. Do you move them all into C#?"**
+**"You inherit 800 stored procedures. Do you move them all into C#?"**
 
-No. I'd ask which ones change often and which cause trouble. First I put them all under version control and add tests around the important ones. New logic goes into the application. An old procedure moves when I have to change it anyway and the move pays off. A procedure that works and never changes costs little.
+No. I start by putting all of them under version control and adding tests around the critical paths. New business logic goes into the application. Existing procedures only migrate when they change often, cause production problems, or block scaling. A stable procedure that rarely changes costs very little to leave alone.
 
-**"How do you deploy a new version of a procedure without stopping the application?"**
+**"How do you deploy a procedure change without downtime?"**
 
-`CREATE OR ALTER` replaces it in one step and keeps the permissions. For some time, old and new application servers run side by side, so the change must work for both: I add a new parameter with a default value and remove old ones only in a later release.
+- Use `CREATE OR ALTER PROCEDURE` so it updates in one step while keeping existing permissions.
+- Keep it backward-compatible while old and new application instances run side by side: add new parameters with default values first, and remove old parameters only in a later release.
 
 ### 40. How do you keep dynamic SQL safe?
 
@@ -2444,23 +2487,31 @@ It depends on the version, and I'd look at the SQL that is really sent. EF Core 
 
 *Asked in 14 of the 32 sources*
 
-A function with a good name makes a query pleasant to read: `WithTax(Amount)`. The price is easy to miss. The clerk may have to stop at **every card**, open the drawer, read the instruction and calculate.
+A user-defined function (UDF) makes a query cleaner to read, such as `WithTax(Amount)`, but the hidden performance cost can be severe if SQL Server cannot inline it and has to execute it row by row.
 
-In a test, `Amount * 1.19` was added up for a million orders, five times for each version:
+In a test adding `Amount * 1.19` across a million orders (five runs per version):
 
 | Version | Time |
 | --- | --- |
-| The calculation written directly in the query | 0.30 to 0.39 seconds |
-| A scalar function that SQL Server could inline | 0.35 to 0.38 seconds |
-| The same function, not inlined | 5.8 to 6.3 seconds |
+| Inline expression written directly in the query | 0.30 to 0.39 seconds |
+| Scalar UDF that SQL Server could inline | 0.35 to 0.38 seconds |
+| Scalar UDF that SQL Server could **not** inline | 5.8 to 6.3 seconds |
 
-Since SQL Server 2019, the server can copy the content of many scalar functions into the query. This is called **inlining**. When it isn't possible, the old price is back, and nothing in the query shows it.
+Since SQL Server 2019, the engine can automatically **inline** many scalar UDFs directly into the main query. When a function violates one of the inlining rules, it quietly falls back to slow row-by-row execution.
 
-**Remember:** A scalar function in a query can run once per row. An inline table-valued function is always dissolved into the query.
+**Remember:** A scalar UDF can fall back to running once per row. An inline table-valued function is always expanded into the query like a view.
 
 ### 43. Which types of functions are there, and which one do you prefer?
 
-**Say this:** A scalar function returns one value. An inline table-valued function holds a single `SELECT` and returns a table. A multi-statement function fills a table variable step by step. I prefer the inline table-valued one, because the optimizer opens it like a view and can optimise the whole query together.
+**Say this:** SQL Server has three types of user-defined functions: scalar functions, inline table-valued functions, and multi-statement table-valued functions. I prefer inline table-valued functions because the optimizer expands them directly into the main query and optimizes everything together.
+
+| Type | What it returns | How the body works | Optimizer behavior | Typical performance |
+| --- | --- | --- | --- | --- |
+| **Scalar UDF** | A single value | `BEGIN ... END` block | Inlined when eligible (SQL Server 2019+); otherwise executed row by row | Fast if inlined; very slow if not |
+| **Inline TVF** | A table | One single `RETURN (SELECT ...)` statement | Expanded into the outer query like a view | Usually best; supports predicate pushdown and parallelism |
+| **Multi-statement TVF** | A table | Fills a table variable step by step in `BEGIN ... END` | Black box: optimizer cannot push filters inside | Often slower on large datasets |
+
+Example of an inline table-valued function used with `CROSS APPLY`:
 
 ```sql
 CREATE OR ALTER FUNCTION OrdersOf (@CustomerId int)
@@ -2486,37 +2537,52 @@ Asha      106   60.00
 Dana      107  150.00
 ```
 
-**"Why are scalar functions slow?"**
+**"Why are scalar functions slow when they are not inlined?"**
 
-If they aren't inlined, there are four reasons, according to the [documentation](https://learn.microsoft.com/sql/relational-databases/user-defined-functions/scalar-udf-inlining): the function is called for each row, the optimizer doesn't see its real cost, each statement in it is run by itself, and the whole query can't use several processors.
+According to the [Microsoft documentation](https://learn.microsoft.com/sql/relational-databases/user-defined-functions/scalar-udf-inlining), there are four reasons:
 
-**"SQL Server 2019 fixed that, right?"**
+- The function is invoked once per row instead of set-based.
+- The query optimizer has no accurate cost estimate for the function's internal work.
+- Each statement inside the function executes separately without cross-statement optimization.
+- The outer query is prevented from running in parallel across multiple CPU cores.
 
-For many functions, but not for all. The database needs compatibility level 150 or higher, and the function must follow a list of rules. For example, `GETDATE()`, table variables, CTEs and `STRING_AGG` in the function prevent it. The column `is_inlineable` in `sys.sql_modules` tells me whether a function is allowed, but not whether it really happened. I look at the plan for that.
+**"Didn't SQL Server 2019 solve this with scalar UDF inlining?"**
 
-**"What is the problem with the multi-statement function?"**
+It helps many simple functions, but not all of them:
 
-The optimizer can't look inside. For a long time, it assumed a fixed number of rows, such as 100, whatever the function returned. Since SQL Server 2017, it can [run the function first and use the real number](https://learn.microsoft.com/sql/relational-databases/performance/intelligent-query-processing-details) in many `SELECT` queries. It still can't push my filter into the function.
+- The database needs compatibility level 150 or higher.
+- Common constructs block inlining, such as `GETDATE()`, table variables, CTEs, and `STRING_AGG`.
+- Checking `is_inlineable` in `sys.sql_modules` only tells you whether the function is **eligible**, not whether SQL Server actually inlined it. Always verify in the execution plan.
 
-**"Is WHERE YEAR(OrderDate) = 2026 also a function problem?"**
+**"What is the problem with multi-statement table-valued functions?"**
 
-A different one. The built-in function is fast, but it's wrapped around the column, so an index on `OrderDate` can't be used to jump to the right place. `OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'` can use it. A condition that can use an index in this way is called *SARGable*.
+- The optimizer cannot see inside the function body, so it cannot push `WHERE` filters down into it.
+- Historically, it guessed a fixed row count (such as 100 rows), which caused bad join choices.
+- Since SQL Server 2017, [interleaved execution](https://learn.microsoft.com/sql/relational-databases/performance/intelligent-query-processing-details) lets SQL Server run the function first in many `SELECT` queries to get the actual row count, though filters still cannot be pushed inside.
+
+### Extra note: wrapping a column in a built-in function in WHERE
+
+Even fast built-in functions can hurt performance when wrapped around an indexed column, such as `WHERE YEAR(OrderDate) = 2026`. That is a different issue from UDF overhead: it stops SQL Server from seeking an index on `OrderDate`. Rewrite it as a range check (`OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'`), which is called a **SARGable** predicate.
 
 ### 44. What is a view, and is it faster than the query inside it?
 
-**Say this:** A view is a saved query with a name. A normal view stores no data, and SQL Server puts its text into my query, so it's not faster. I use views to hide complicated joins, to give reports a stable form while the tables change, and to show some users only certain columns or rows.
+**Say this:** A view is a saved `SELECT` query with a name. A regular view stores no data and simply expands into the query that uses it, so it is not faster. I use views to simplify complex joins, keep a stable shape for reports when base tables change, and restrict which columns or rows certain users can see.
 
 **"What about an indexed view?"**
 
-A view with a unique clustered index stores its result, and SQL Server keeps it up to date with every change of the tables. Reading a sum over millions of rows becomes very fast. On Standard edition, the query needs `WITH (NOEXPAND)`, or the server may read the tables instead. The price is slower writing, and in a busy table many sessions may want to change the same total and wait for each other. The view must also follow strict rules, for example no `LEFT JOIN` and no `MAX`.
+An indexed view (one with a unique clustered index) physically stores its result, and SQL Server keeps it updated whenever the base tables change:
 
-**"Can you change data through a view?"**
+- **Benefit:** Reads and aggregations across millions of rows can be very fast.
+- **Standard edition gotcha:** You must add `WITH (NOEXPAND)` in the query, or the optimizer may still read the base tables.
+- **Trade-offs:** Writes become slower, hot summary rows can create lock contention, and strict rules apply (for example, no `LEFT JOIN` and no `MAX`).
 
-Yes, if a change touches the columns of only one table and SQL Server can find the row. With `WITH CHECK OPTION`, it refuses a change that would make the row disappear from the view. Without it, I could use a view of customers in Delhi to move somebody to Paris, and the row would vanish from my view.
+**"Can you modify data through a view?"**
 
-**"Our views call views that call views. Is that a problem?"**
+Yes, as long as the change affects columns in only one base table and SQL Server can unambiguously identify the rows. Adding `WITH CHECK OPTION` stops an `INSERT` or `UPDATE` that would make the row disappear from the view (for example, updating a customer's city from `Delhi` to `Paris` inside a Delhi-only view).
 
-It can be. A query that needs two columns may read twelve tables, because somebody joined them five levels down. The optimizer removes unnecessary joins only when keys and constraints prove that they don't matter. I look at the plan, and for important queries I go directly to the tables.
+**"Our views are nested five levels deep. Is that a problem?"**
+
+Usually yes. A query asking for two columns can end up scanning twelve tables because lower views joined them unnecessarily. The optimizer only drops unused joins when keys and constraints prove they cannot change the row count. For performance-critical queries, check the execution plan and query the base tables directly.
 
 ## 14. Errors and transactions in T-SQL
 
@@ -3605,7 +3671,7 @@ Print these pages and use them without the book. Answer aloud, and put a mark be
 
 **[26. How do ROWS and RANGE differ?](#26-how-do-rows-and-range-differ)** <br>How much slower? · Why is RANGE slower at all? · Can I write RANGE BETWEEN 7 PRECEDING for the last seven days? · Why is the first average 200 and not empty? · LAST_VALUE returns the current row. Is that a bug?
 
-**[27. What do LAG and LEAD do?](#27-what-do-lag-and-lead-do)** <br>The first value is NULL. How do you change that? · January 7 has no orders. What does 'the day before' mean for January 8? · Show each product's share of all sales.
+**[27. What do LAG and LEAD do?](#27-what-do-lag-and-lead-do)** <br>The first value from LAG is NULL. How do you change that? · January 7 has no orders. What does LAG return for January 8? · Can you use a frame like ROWS BETWEEN with LAG or LEAD? · Why does ORDER BY still need to be unique with LAG and LEAD?
 
 #### 9. Gaps and islands
 
@@ -3635,9 +3701,9 @@ Print these pages and use them without the book. Answer aloud, and put a mark be
 
 #### 12. Stored procedures
 
-★ **[38. What is the difference between a stored procedure and a function?](#38-what-is-the-difference-between-a-stored-procedure-and-a-function)** <br>Why can't a function change data? · Can a function call a procedure? · Can you join the result of a procedure? · Are procedures faster than queries from the application?
+★ **[38. What is the difference between a stored procedure and a function?](#38-what-is-the-difference-between-a-stored-procedure-and-a-function)** <br>Why can't a function modify table data? · Can a function call a stored procedure? · Can you join the result of a stored procedure in a query? · Are stored procedures faster than queries from the application?
 
-**[39. Should business logic live in stored procedures?](#39-should-business-logic-live-in-stored-procedures)** <br>What are the arguments for procedures? · And against them? · You inherit 800 procedures. Do you move them all into C#? · How do you deploy a new version of a procedure without stopping the application?
+**[39. Should business logic live in stored procedures?](#39-should-business-logic-live-in-stored-procedures)** <br>What are the arguments for stored procedures? · And what are the arguments against them? · You inherit 800 stored procedures. Do you move them all into C#? · How do you deploy a procedure change without downtime?
 
 ★ **[40. How do you keep dynamic SQL safe?](#40-how-do-you-keep-dynamic-sql-safe)** <br>A stored procedure protects against SQL injection. True? · Then replacing one quote with two is enough? · Does sp_executesql have another advantage? · Which rights does the dynamic part run with?
 
@@ -3647,9 +3713,9 @@ Print these pages and use them without the book. Answer aloud, and put a mark be
 
 #### 13. Functions and views
 
-**[43. Which types of functions are there, and which one do you prefer?](#43-which-types-of-functions-are-there-and-which-one-do-you-prefer)** <br>Why are scalar functions slow? · SQL Server 2019 fixed that, right? · What is the problem with the multi-statement function? · Is WHERE YEAR(OrderDate) = 2026 also a function problem?
+**[43. Which types of functions are there, and which one do you prefer?](#43-which-types-of-functions-are-there-and-which-one-do-you-prefer)** <br>Why are scalar functions slow when they are not inlined? · Didn't SQL Server 2019 solve this with scalar UDF inlining? · What is the problem with multi-statement table-valued functions?
 
-**[44. What is a view, and is it faster than the query inside it?](#44-what-is-a-view-and-is-it-faster-than-the-query-inside-it)** <br>What about an indexed view? · Can you change data through a view? · Our views call views that call views. Is that a problem?
+**[44. What is a view, and is it faster than the query inside it?](#44-what-is-a-view-and-is-it-faster-than-the-query-inside-it)** <br>What about an indexed view? · Can you modify data through a view? · Our views are nested five levels deep. Is that a problem?
 
 #### 14. Errors and transactions in T-SQL
 

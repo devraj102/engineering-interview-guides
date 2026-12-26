@@ -429,14 +429,15 @@ Links to the pages you used, then three honest paragraphs: how the experiments w
 
 These are the rules for sentences and layout. The voice and the order of an explanation are in section 4.
 
-- Write clear, natural English for readers whose first language may not be English. Short and medium-length sentences, common words, active voice.
+- Write clear, natural, standard technical English, the way experienced engineers explain things to colleagues. Use normal verbs and terms (avoid awkward literal phrasing like "for ever", "rubs everything out", or "stands still"). Short and medium-length sentences, common words, active voice.
 - Ask the reader a question where it makes them think. A question before every paragraph becomes a habit, and tires them.
 - Avoid too many headings, and paragraphs of a single sentence one after another. Connected thoughts belong together.
 - No generic openings ("In today's modern software development world") and no generic endings ("This is a very important concept").
 - Be sparing with stock phrases: "Let's dive into", "It is important to note that", "In simple terms", "As we can see", "At its core", "In the world of software development".
 - Explain a term where it first appears. Write the full name first, then the short form in brackets.
-- Prose explains. Lists are for steps and for things to scan. If a section is mostly bullets, it probably isn't teaching.
+- Use prose for explanations and cause-and-effect. Use **bullet points** for steps, rules, pros/cons, and multi-item reasons, and **tables** for side-by-side comparisons. Never bury a list of 3+ distinct items inside a single run-on paragraph.
 - Say what a comparison is for before showing the table.
+- Use analogies only when they genuinely clarify a concept. Don't force a new metaphor into every chapter or make readers translate everyday props back into standard technical terms.
 - Avoid dogma. Show when the usual rule is wrong. "A singleton that holds a transient service isn't always a bug" taught more than the rule.
 - No em dashes, no filler, no praise of the topic. Don't explain the same thing again in other words. A short reminder at the end of a long section is fine.
 - Length follows the learning objective and complexity of the topic, and there is no number of pages to reach or to stay below. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
