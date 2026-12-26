@@ -126,7 +126,7 @@ These points come from research on learning, read in December 2026:
 
 ### The parts
 
-1. **Before you start.** The situation that connects the chapters, a few sentences on how to use the book, and one script that creates all the data for the examples, so that the reader can run every query or program directly.
+1. **Before you start.** The situation that connects the chapters, a few sentences on how to use the book, and how to get the data for the examples. If the examples need data, all of it is in one file next to the book, such as `setup.sql`, which can be run again at any time. A database script creates its own database if it doesn't exist, works only there, and stops if it can't. The book doesn't print this file. It links to it with its GitHub address, because a local link doesn't work in the PDF, and it lists the tables with their columns, because the reader needs the names to write queries. The tests of the book use the same file.
 2. **The chapters,** built as described below. One chapter joins the topics that belong together, such as `GROUP BY`, `ROW_NUMBER`, `RANK` and `DENSE_RANK`.
 3. **Answers.** The solutions of all "Questions to try", in the order of the chapters. The theory stays short because of this, and the reader can practise without seeing the solution.
 4. **More questions, in short.** The rest of the collected questions, each with an answer of one to three sentences. If there are many, they go here and not into the chapters.

@@ -45,7 +45,7 @@ An interview book is built from questions collected on many websites, with short
 ## Folders
 
 ```text
-topics/<area>/<topic>/  Guide, interview book, pictures and both PDFs
+topics/<area>/<topic>/  Guide, interview book, pictures, both PDFs, and a setup file if the examples need data
 build/           Build script and page styles
 books.json       List of books, series title and author
 skills/          Writing instructions for Claude: one skill for guides, one for interview books

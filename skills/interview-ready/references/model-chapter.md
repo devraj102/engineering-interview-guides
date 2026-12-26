@@ -4,7 +4,7 @@ This is the approved model for the language and the amount of explanation in eve
 
 ## GROUP BY, ROW_NUMBER, RANK and DENSE_RANK
 
-Run this once in an empty test database. All queries below use these tables.
+Run this once in an empty test database. All queries below use these tables. They are printed only because this file stands alone: a book puts them into its setup file and links to it.
 
 ```sql
 CREATE TABLE Orders (OrderId int PRIMARY KEY, CustomerId int NOT NULL,

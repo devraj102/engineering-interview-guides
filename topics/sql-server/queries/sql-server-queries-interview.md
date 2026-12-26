@@ -94,58 +94,19 @@ We work for a small online shop. The support team, the marketing team and the ma
 
 **How to practise:** at the end of a chapter, write the queries yourself first. Then click the question to see the answer. Come back after a few days, and do it again without the book. Trying to remember helps much more than reading twice.
 
-**The data:** `Customers` have `Orders`, and each order has one or more `OrderLines` with `Products`. Dan has no orders, and we don't know Cara's city, so it is `NULL`. `ReferredBy` is the customer who recommended the shop. `Employees` have a `ManagerId`, which is the ID of another employee. `Subscribers` and `Logins` are small lists. A `PRIMARY KEY` is the column, or the columns, that identify a row, so it can't repeat. A `CHECK` is a rule that every row must follow.
+**The data:** run [setup.sql](https://github.com/devraj102/engineering-interview-guides/blob/main/topics/sql-server/queries/setup.sql) on a test server, for example with the free SQL Server Developer or Express edition. It creates the database `InterviewShop` if it doesn't exist, and these tables with their data. Run it again before each chapter, and you have fresh data. Run your queries in `InterviewShop`, too.
 
-Create an empty test database, for example with the free SQL Server Developer or Express edition, and run this script in it. First it creates the tables. **It deletes its own tables if they exist,** so you can run it again in a new connection whenever you want fresh data. Do this before each chapter:
+| Table | Columns | Good to know |
+| --- | --- | --- |
+| `Customers` | `CustomerId`, `Name`, `City`, `ReferredBy` | Ann, Bob, Cara and Dan. Dan has no orders, and we don't know Cara's city, so it is `NULL`. `ReferredBy` is the customer who recommended the shop. |
+| `Orders` | `OrderId`, `CustomerId`, `OrderDate`, `Amount` | Six orders from January 2026 |
+| `OrderLines` | `OrderId`, `ProductId`, `Quantity` | The products of each order |
+| `Products` | `ProductId`, `Name`, `Price`, `Stock` | A `CHECK`, which is a rule that every row must follow, stops the stock from going below 0. |
+| `Employees` | `EmployeeId`, `Name`, `Department`, `Salary`, `ManagerId` | `ManagerId` is the ID of another employee. |
+| `Subscribers` | `SubscriberId`, `Email` | One email address appears twice. |
+| `Logins` | `CustomerId`, `LoginDate` | One row for each day on which a customer logged in |
 
-```sql
-DROP TABLE IF EXISTS OrderLines, Orders, Products, Customers;
-DROP TABLE IF EXISTS Employees, Subscribers, Logins, PriceLog;
-DROP PROCEDURE IF EXISTS dbo.GetOrdersByIds;
-DROP TYPE IF EXISTS dbo.IdList;
-
-CREATE TABLE Customers (CustomerId int PRIMARY KEY, Name varchar(20) NOT NULL,
-                        City varchar(20) NULL, ReferredBy int NULL);
-CREATE TABLE Products (ProductId int PRIMARY KEY, Name varchar(20) NOT NULL,
-                       Price int NOT NULL, Stock int NOT NULL,
-                       CONSTRAINT StockNotNegative CHECK (Stock >= 0));
-CREATE TABLE Orders (OrderId int PRIMARY KEY, CustomerId int NOT NULL,
-                     OrderDate date NOT NULL, Amount int NOT NULL);
-CREATE TABLE OrderLines (OrderId int NOT NULL, ProductId int NOT NULL,
-                         Quantity int NOT NULL, PRIMARY KEY (OrderId, ProductId));
-CREATE TABLE Employees (EmployeeId int PRIMARY KEY, Name varchar(20) NOT NULL,
-                        Department varchar(20) NOT NULL, Salary int NOT NULL,
-                        ManagerId int NULL);
-CREATE TABLE Subscribers (SubscriberId int PRIMARY KEY, Email varchar(50) NOT NULL);
-CREATE TABLE Logins (CustomerId int NOT NULL, LoginDate date NOT NULL);
-```
-
-Then it adds the rows:
-
-```sql
-INSERT INTO Customers VALUES
-    (1, 'Ann', 'Berlin', NULL), (2, 'Bob', 'Paris', 1),
-    (3, 'Cara', NULL, 1),       (4, 'Dan', 'Berlin', 2);
-INSERT INTO Products VALUES
-    (1, 'Keyboard', 40, 10), (2, 'Mouse', 20, 5),
-    (3, 'Monitor', 150, 2),  (4, 'Cable', 10, 50);
-INSERT INTO Orders VALUES
-    (101, 1, '2026-01-05', 120), (102, 2, '2026-01-05', 80),
-    (103, 1, '2026-01-06', 40),  (104, 3, '2026-01-08', 190),
-    (105, 2, '2026-01-09', 80),  (106, 1, '2026-01-12', 60);
-INSERT INTO OrderLines VALUES
-    (101, 1, 2), (101, 2, 2), (102, 1, 2), (103, 2, 2), (104, 1, 1),
-    (104, 3, 1), (105, 2, 4), (106, 1, 1), (106, 2, 1);
-INSERT INTO Employees VALUES
-    (1, 'Ivy', 'IT', 9000, NULL),   (2, 'Jon', 'IT', 9000, 1),
-    (3, 'Kim', 'IT', 6000, 2),      (4, 'Leo', 'Sales', 5000, 1),
-    (5, 'Mia', 'Sales', 4000, 6),   (6, 'Ned', 'Sales', 3000, 4);
-INSERT INTO Subscribers VALUES
-    (1, 'ann@shop.test'), (2, 'bob@shop.test'), (3, 'ann@shop.test');
-INSERT INTO Logins VALUES
-    (1, '2026-01-01'), (1, '2026-01-02'), (1, '2026-01-03'), (1, '2026-01-05'),
-    (1, '2026-01-06'), (2, '2026-01-02'), (2, '2026-01-04');
-```
+A **primary key** is the column, or the columns, that identify a row, so it can't repeat. In most tables it is the ID, in `OrderLines` it is `OrderId` and `ProductId` together, and `Logins` has none.
 
 The word `GO` in some examples ends a **batch**, which is a group of statements that is sent to the server together. A variable doesn't live longer than its batch. If a query has no `ORDER BY`, your rows can come in a different order than in the book.
 
@@ -1791,7 +1752,8 @@ SELECT COUNT(*) AS OrderExists FROM Orders WHERE OrderId = 107;
 ```text
 Msg 547, Level 16, State 1
 The UPDATE statement conflicted with the CHECK constraint "StockNotNegative". The
-conflict occurred in database "Shop", table "dbo.Products", column 'Stock'.
+conflict occurred in database "InterviewShop", table "dbo.Products", column
+'Stock'.
 The statement has been terminated.
 
 OrderExists
@@ -1848,7 +1810,8 @@ SELECT COUNT(*) AS OrderExists FROM Orders WHERE OrderId = 108;
 ```text
 Msg 547, Level 16, State 1, Procedure dbo.PlaceOrder
 The UPDATE statement conflicted with the CHECK constraint "StockNotNegative". The
-conflict occurred in database "Shop", table "dbo.Products", column 'Stock'.
+conflict occurred in database "InterviewShop", table "dbo.Products", column
+'Stock'.
 
 OrderExists
 -----------
@@ -1857,15 +1820,15 @@ OrderExists
 
 1. If all goes well, `COMMIT` saves both steps.
 2. An unknown product isn't an error for SQL Server: both statements change 0 rows, and the caller would see success. So we check `@@ROWCOUNT` and throw an error ourselves.
-3. After an error, SQL Server jumps to `CATCH`, and the rest of the `TRY` block is skipped. The transaction is still open. `@@TRANCOUNT` is the number of open transactions, and `ROLLBACK` undoes everything.
-4. `THROW` sends the same error on to the caller. Without it, the application believes that the order was placed.
+3. After an error, SQL Server jumps to `CATCH`, and the rest of the `TRY` block is skipped. `@@TRANCOUNT` is the number of open transactions, and `ROLLBACK` undoes everything.
+4. `THROW` sends the error on. Without it, the application believes that the order was placed.
 
 ### What you must know about errors
 
-- **Why `SET XACT_ABORT ON` if `CATCH` rolls back, too?** Because `CATCH` doesn't always run. If the application stops waiting after a timeout, the code simply ends, and the transaction would stay open and keep its locks. With `XACT_ABORT`, SQL Server rolls it back. Without `TRY ... CATCH`, it also rolls back after nearly every error. Inside `TRY`, the error doesn't roll back at once. The transaction can't be committed any more, so `CATCH` must run `ROLLBACK`.
+- **Why `SET XACT_ABORT ON` if `CATCH` rolls back, too?** Because `CATCH` doesn't always run. If the application stops waiting after a timeout or the connection breaks, the code simply ends, and the transaction would stay open and keep its locks. With `XACT_ABORT`, SQL Server rolls it back. Without `TRY ... CATCH`, it also rolls back after nearly every error. Inside `TRY`, the error doesn't roll back at once. The transaction can't be committed any more, so `CATCH` must run `ROLLBACK`.
 - **`THROW` or `RAISERROR`?** `THROW` is newer. Without parameters, it sends the original error with its number. `RAISERROR` creates a new message, and `XACT_ABORT` ignores it. The statement before `THROW` must end with a semicolon.
 - **In `CATCH`, functions describe the error:** `ERROR_MESSAGE()`, `ERROR_NUMBER()`, `ERROR_LINE()` and `ERROR_PROCEDURE()`. The old `@@ERROR` must be read directly after each statement, because the next one resets it.
-- **`CATCH` doesn't see everything.** It misses syntax errors. It also misses the error for a table that doesn't exist, if that statement is in the same procedure as the `CATCH`. It also doesn't run if the connection is broken or the client gives up waiting.
+- **`CATCH` doesn't see everything.** It misses syntax errors, and the error for a table that doesn't exist, if that statement is in the same procedure as the `CATCH`.
 - **Write to the error log after `ROLLBACK`.** If you do it before, the entry is undone with the rest.
 - **SQL Server has no real nested transactions.** The inner `COMMIT` saves nothing, and a `ROLLBACK` undoes everything, also the work of the caller. To undo only a part, set a savepoint with `SAVE TRANSACTION`.
 - **Keep transactions short.** The rows stay locked until the end, so don't call a web service and don't wait for a user inside a transaction.
@@ -1881,7 +1844,7 @@ OrderExists
 
 **Questions to try:**
 
-- [15.1 A procedure with a transaction calls another one with its own transaction. What does the inner `COMMIT` save?](#answer-15-1)
+- [15.1 A transaction starts inside another one. What does the inner `COMMIT` save?](#answer-15-1)
 - [15.2 An order is missing, but the application saw no error. What is probably wrong?](#answer-15-2)
 
 ## 16. Triggers
@@ -2047,7 +2010,7 @@ The salaries grew again, because we ran both versions. This is called **set-base
 
 ## 18. Answers
 
-Try each question before you read its answer. Every answer was run on fresh data, so run the script from "Before you start" again after an answer that changes something.
+Try each question before you read its answer. Every answer was run on fresh data, so run `setup.sql` again after an answer that changes something.
 
 #### <a id="answer-1-1"></a>1.1 Which customers have more than one order?
 
@@ -3190,7 +3153,7 @@ Most of these pages are lists for all levels. Only a few name senior developers:
 
 ### How the queries were run
 
-All queries ran on 26 December 2026 with SQL Server 2025 Express (version 17.0.4025.3) on Windows, each chapter and each answer on fresh data. A script copied the queries and their results into the book. It lined up the columns, broke long messages into lines, and removed the name of the server and the line numbers from the error messages. The test database appears under the name `Shop`.
+All queries ran on 26 December 2026 with SQL Server 2025 Express (version 17.0.4025.3) on Windows, each chapter and each answer on fresh data. A script copied the queries and their results into the book. It lined up the columns, broke long messages into lines, and removed the name of the server and the line numbers from the error messages. Each chapter had a test database of its own, which appears here under the name `InterviewShop`.
 
 Not tested: older versions, SQL Server under the load of many users, the speed statements except the paging in answer 2.4, the client timeout, and EF Core. These parts rest on the documentation above and on common experience.
 
