@@ -2537,6 +2537,70 @@ Asha      106   60.00
 Dana      107  150.00
 ```
 
+Here are small examples of all three types. Each function answers the same shop question in a different shape.
+
+**Scalar UDF: one value for one input.** This returns an order amount with 19 percent tax:
+
+```sql
+CREATE OR ALTER FUNCTION dbo.AmountWithTax (@Amount decimal(10, 2))
+RETURNS decimal(12, 2)
+AS
+BEGIN
+    RETURN @Amount * 1.19;
+END;
+GO
+
+SELECT OrderId, dbo.AmountWithTax(Amount) AS TotalWithTax
+FROM   dbo.Orders;
+```
+
+**Inline table-valued function: a table from one query.** It returns a customer's orders:
+
+```sql
+CREATE OR ALTER FUNCTION dbo.OrdersOf (@CustomerId int)
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT OrderId, OrderDate, Amount
+    FROM   dbo.Orders
+    WHERE  CustomerId = @CustomerId
+);
+GO
+```
+
+Use it in `FROM` or `APPLY`, where the optimizer can expand its query into the caller:
+
+```sql
+SELECT c.Name, o.OrderId, o.Amount
+FROM   dbo.Customers AS c
+CROSS APPLY dbo.OrdersOf(c.CustomerId) AS o
+WHERE  c.City = N'Delhi';
+```
+
+**Multi-statement table-valued function: a table filled in steps.** It declares a return table variable and inserts rows into it:
+
+```sql
+CREATE OR ALTER FUNCTION dbo.OrdersOfMulti (@CustomerId int)
+RETURNS @Orders TABLE (
+    OrderId   int           NOT NULL,
+    OrderDate date          NOT NULL,
+    Amount    decimal(10,2) NOT NULL
+)
+AS
+BEGIN
+    INSERT @Orders (OrderId, OrderDate, Amount)
+    SELECT OrderId, OrderDate, Amount
+    FROM   dbo.Orders
+    WHERE  CustomerId = @CustomerId;
+
+    RETURN;
+END;
+GO
+```
+
+It can be called with the same `CROSS APPLY` shape as `OrdersOf`, but the optimizer has less information about its contents. Use it only when the function really needs multiple statements; otherwise, the inline form usually gives the optimizer more room to choose a plan.
+
 **"Why are scalar functions slow when they are not inlined?"**
 
 According to the [Microsoft documentation](https://learn.microsoft.com/sql/relational-databases/user-defined-functions/scalar-udf-inlining), there are four reasons:
