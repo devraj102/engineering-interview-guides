@@ -1,6 +1,6 @@
 # Engineering interview guides
 
-A public repository of learning guides and interview books for software engineers. Each one is a Markdown file with a matching A4 book in PDF. The learning guide teaches a topic to somebody who needs it at work. The interview book prepares the reader for the questions about it.
+A public repository of learning guides and interview books for software engineers. Each one is a Markdown file with a matching A4 book in PDF. The learning guide teaches a topic to somebody who needs it at work. The interview book is for quick preparation: a short explanation of each topic, one or two examples to run, and the usual questions with brief answers. When something needs more depth, it belongs in the learning guide.
 
 ## Two kinds of documents
 
@@ -9,9 +9,9 @@ A public repository of learning guides and interview books for software engineer
 | "Create a document, notes or a guide on X", or wants to learn X | `skills/topic-guide-writer/SKILL.md` | A learning guide |
 | "Make me interview ready for X", or wants an interview PDF | `skills/interview-ready/SKILL.md` | An interview book |
 
-Both skills stay separate. For an interview book, `skills/interview-ready/SKILL.md` describes the whole workflow, and the approved model is `topics/dotnet/async-await/async-await-interview.md`. The rules under "Rules that always hold" count for both. Every book passes all the reviews of its skill before it is delivered, even if nobody asks for them.
+Both skills stay separate. For an interview book, `skills/interview-ready/SKILL.md` describes the whole workflow and names the approved model. All interview books use the language of that model, and the shape of a chapter depends on its topic. The rules under "Rules that always hold" count for both. Every book passes all the reviews of its skill before it is delivered, even if nobody asks for them.
 
-Both books of a topic stand side by side in one folder, `topics/<area>/<topic>/`, with their pictures and PDFs. They share the everyday picture, the terms and the tested examples, and each is complete without the other. Never plan, target or mention a number of pages. The short files in `.claude/skills/` only lead Claude Code to the skills.
+Both books of a topic stand side by side in one folder, `topics/<area>/<topic>/`, with their pictures and PDFs. They share the terms, the tested examples and the everyday picture, if there is one, and each is complete without the other. Never plan, target or mention a number of pages. The short files in `.claude/skills/` only lead Claude Code to the skills.
 
 The rest of this file is about learning guides.
 
@@ -20,7 +20,7 @@ The rest of this file is about learning guides.
 Before writing or changing any guide:
 
 1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic. Read this file even if a skill with the same name is installed: the installed copy may be older, and the one in this repository counts.
-2. `topics/dotnet/async-await/async-await.md`, chapters 1, 4, 9 and 11: the model for structure, depth and language, and for how an experiment is built. It decides teaching style only, not technical facts: check every claim yourself. If the skill and this guide disagree, follow the skill.
+2. The approved model, if the skill names one. It decides teaching style only, not technical facts: check every claim yourself. If the skill and the model disagree, follow the skill. While there is no model, write one chapter first and ask the owner to approve it.
 3. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
 
 ## The quality we agreed on
@@ -28,7 +28,8 @@ Before writing or changing any guide:
 - **Understanding, not notes.** Every section goes: a real problem, why it hurts, the smallest step that helps, the name, how it works inside, an experiment, the limits, the next problem.
 - **From beginner to architect in one flow.** Don't announce levels. Each chapter prepares the next one.
 - **Enough context.** For every rule, say who starts it, when, what happens step by step, what happens twice or halfway, and who cleans up.
-- **One clear picture** that explains many rules, used through the whole guide. For Lambda, it's a workbench that is set up for one job.
+- **The real terms come first.** An everyday picture is only for a mechanism that is hard to see otherwise, one for the whole guide, and never in a definition or a rule.
+- **Bullets to remember.** Each teaching chapter ends with its major points as a few short bullets.
 - **One running example** that grows. The online shop is the default.
 - **Real output only.** Experiments are run, and a script copies code and output into the guide.
 - **Plain English.** Full words before short forms, short sentences, no em dashes, no filler.
@@ -85,7 +86,7 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 
 ## Status
 
-No books are created yet. All previously created topics were deleted so new books can be built cleanly with the updated writing guidelines in `skills/interview-ready/SKILL.md` and `skills/topic-guide-writer/SKILL.md`. Git history still holds the earlier versions.
+The first new book is finished: the interview book on SQL Server queries and stored procedures, in `topics/sql-server/queries/`. All earlier books were deleted, so that new ones can be built cleanly with the updated writing guidelines in `skills/interview-ready/SKILL.md` and `skills/topic-guide-writer/SKILL.md`. Git history still holds the earlier versions.
 
 `CURRICULUM.md` lists all books in groups by subject, for interview books and learning guides alike. When the owner names no topic, the next one is the first book with a ⭐ that isn't finished, from top to bottom. When all of those are finished, go on group by group. When a book is finished, set its status there, link it, and add it to the README with its PDF.
 

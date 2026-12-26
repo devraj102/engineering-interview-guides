@@ -114,7 +114,9 @@ function toHtml(book, source, pages) {
     })
     .replace(/<p><strong>((?:Depth L\d|Level:)[\s\S]*?)<\/strong><\/p>/g, '<p class="level">$1</p>')
     .replace(/<p><strong>(&quot;[\s\S]*?&quot;)<\/strong><\/p>/g, '<p class="ask">$1</p>')
-    .replace(/<p><strong>(Say this|Remember):<\/strong>/g, '<p class="say"><strong>$1:</strong>')
+    .replace(/<p><strong>Remember:<\/strong><\/p>\s*(<ul>[\s\S]*?<\/ul>)/g, '<div class="say"><p><strong>Remember:</strong></p>$1</div>')
+    .replace(/<p><strong>Questions to try:<\/strong><\/p>\s*(<ul>[\s\S]*?<\/ul>)/g, '<div class="try"><p><strong>Questions to try:</strong></p>$1</div>')
+    .replace(/<p><strong>(Say this|Remember):<\/strong>(?!<\/p>)/g, '<p class="say"><strong>$1:</strong>')
     .replace(/<p><strong>(Predict\.)<\/strong>/g, '<p class="guess"><strong>$1</strong>')
     .replace(/<p><strong>Observe\.<\/strong>/g, '<p class="lead-in"><strong>Observe.</strong>')
     // A short label stays with the code or table that follows it

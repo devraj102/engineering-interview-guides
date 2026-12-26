@@ -19,3 +19,8 @@
 .first-try li { padding: 1.8mm 0; margin: 0; border-bottom: 0.5pt solid var(--rule); }
 .first-try li a { font-weight: 600; color: var(--ink); }
 .first-try li .tick { margin: 0 6mm 0 0; font: 8.4pt Inter, sans-serif; color: var(--quiet); }
+
+/* Questions at the end of a chapter. Each one is a link to its answer at the back. */
+.try { border: 0.8pt dashed var(--quiet); border-radius: 1mm; padding: 2.4mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.try ul { list-style: none; padding: 0; margin: 0; }
+.try li a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--quiet); }

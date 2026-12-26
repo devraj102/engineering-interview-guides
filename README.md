@@ -4,13 +4,17 @@ Books for software engineers. They explain how things work, what goes wrong in p
 
 Each book is one Markdown file with a matching A4 book in PDF, ready to print.
 
-A topic can have two books. The **learning guide** teaches it from the first problem to production. The **interview book** prepares you for the questions about it. Both stand side by side in the topic's folder (for example, `topics/dotnet/async-await`).
+A topic can have two books. The **learning guide** teaches it from the first problem to production. The **interview book** prepares you for the questions about it: it explains each topic briefly, with one or two examples to run, the usual questions with short answers, and a few bullets to remember. Both stand side by side in the topic's folder (for example, `topics/sql-server/queries`).
 
 ## Topics
 
-No books are created yet. [`CURRICULUM.md`](CURRICULUM.md) groups all planned topics by subject and marks the ones to read first with a ⭐.
+| Topic | Interview book |
+| --- | --- |
+| SQL Server: queries and stored procedures | [Read](topics/sql-server/queries/sql-server-queries-interview.md), [PDF](topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf) |
 
-An interview book is built from questions collected on many websites, with answers to say aloud and the "why?" questions that come after them.
+[`CURRICULUM.md`](CURRICULUM.md) groups all planned topics by subject and marks the ones to read first with a ⭐.
+
+An interview book is built from questions collected on many websites, with short explanations and brief answers.
 
 ## What is in a learning guide
 
@@ -75,7 +79,7 @@ To build one book, add its file name: `npm run build -- async-await`. To check i
 
 You don't own this repository, but want to help? Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. These are the steps for the owner:
 
-1. Edit an existing file, or follow the layout of `topics/dotnet/async-await/async-await.md` for a new topic.
+1. Edit an existing file, or follow the layout that [the skill for guides](skills/topic-guide-writer/SKILL.md) or [the skill for interview books](skills/interview-ready/SKILL.md) describes.
 2. Put pictures in the `images` folder beside the file, or draw them in the Markdown with Mermaid.
 3. For a new guide, add it to `books.json` and to the table above.
 4. Build, check the PDF, then commit the Markdown and the PDF together.
@@ -96,20 +100,20 @@ For an interview book, open this repository in Claude Code, for example in VS Co
 Make me interview ready for EF Core.
 ```
 
-Claude then follows [`skills/interview-ready/SKILL.md`](skills/interview-ready/SKILL.md): it collects interview questions from many websites, finds the concepts behind them, and explains them with their follow-up questions. To choose a skill yourself, type `/interview-ready` or `/topic-guide-writer`, and then the topic.
+Claude then follows [`skills/interview-ready/SKILL.md`](skills/interview-ready/SKILL.md): it collects interview questions from many websites, finds the concepts behind them, and explains each one briefly with an example and the usual questions. To choose a skill yourself, type `/interview-ready` or `/topic-guide-writer`, and then the topic.
 
 You can also read both files as style guides and write a topic yourself. Check every fact and run every example before you publish.
 
 ### Review a guide before merging
 
-Two Claude Code agents can check a new or changed guide. They only report, and never edit files. Both skills start the ones that they need. To start them yourself, open this repository in Claude Code and ask:
+Two Claude Code agents can check a new or changed book. They only report, and never edit files. Both skills start the ones that they need. To start them yourself, open this repository in Claude Code and ask:
 
 ```text
 Review the changes on this branch with both review agents.
 Give me one list of findings, and don't change anything.
 ```
 
-For a pull request, name its number instead of the branch. One agent checks the [technical content](.claude/agents/technical-document-reviewer.md), the other checks [interview readiness](.claude/agents/interview-readiness-reviewer.md). Fix confirmed mistakes, decide about the recommendations, look at the final changes, then merge yourself. [`CURRICULUM.md`](CURRICULUM.md) shows which topics there are, and where shared concepts have their home.
+For a pull request, name its number instead of the branch. One agent checks the [technical content](.claude/agents/technical-document-reviewer.md), the other checks [interview readiness](.claude/agents/interview-readiness-reviewer.md) and is only for interview books. Fix confirmed mistakes, decide about the recommendations, look at the final changes, then merge yourself. [`CURRICULUM.md`](CURRICULUM.md) shows which topics there are, and where shared concepts have their home.
 
 ## Accuracy
 

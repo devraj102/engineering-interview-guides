@@ -1,5 +1,12 @@
 {
   "series": "Engineering interview guides",
   "author": "Devinder Yadav",
-  "books": []
+  "books": [
+    {
+      "file": "topics/sql-server/queries/sql-server-queries-interview.md",
+      "pdf": "topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf",
+      "compact": true,
+      "layout": "interview"
+    }
+  ]
 }

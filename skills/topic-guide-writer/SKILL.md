@@ -15,7 +15,7 @@ Write one complete learning guide about one topic. The reader is an engineer who
 
 **How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
-**The model for the whole format** is `topics/dotnet/async-await/async-await.md` in the repository. Read its chapters 1, 4, 9 and 11 before writing anything. They show how one picture carries many rules, how an experiment is built, how deep an explanation goes, and how a chapter ends. For the clarity of the language, also look at chapters 4 and 11 of the interview book beside it.
+**There is no approved model at the moment.** The earlier guides were deleted in December 2026. The passage about `Task.WhenAll` in section 4 shows the voice, and section 5 shows the structure. Until this paragraph names a model, write one chapter first, with all its reviews and its PDF, and ask the user to approve it before you write the rest. When the user approves it, name it here.
 
 **A model for teaching isn't a source of facts.** Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
 
@@ -72,9 +72,9 @@ When you write a guide, search for such comments about its concepts. List the pl
 
 1. The user's computer: `D:\engineering-interview-guides`, if a computer is linked. Take the current files from there, because it may be newer than GitHub.
 2. Otherwise clone `https://github.com/devraj102/engineering-interview-guides`. It uses the SHA-256 object format, so an ordinary clone is fine, but don't re-initialise it.
-3. If neither has the async and await guide or the build script, tell the user what is missing and go on with the instructions here.
+3. If neither has the build script, tell the user what is missing and go on with the instructions here.
 
-Check which guides already exist, and whether the folder of this topic already holds an interview book. If it does, use the same everyday picture, the same terms and the same tested examples, so that a reader can move between the two. If you find a mistake in that book, tell the user, and correct it there as well when the task covers it.
+Check which guides already exist, and whether the folder of this topic already holds an interview book. If it does, use the same terms, the same tested examples and the same everyday picture, if it has one, so that a reader can move between the two. If you find a mistake in that book, tell the user, and correct it there as well when the task covers it.
 
 Reuse a running example or an established term where it fits, and don't contradict an earlier guide without saying so.
 
@@ -194,7 +194,7 @@ Where it fits, go through these steps:
 5. **The formal definition,** with the proper term in bold.
 6. **The details that matter,** such as an important part of the implementation.
 7. **What it means in practice:** limits, cost, common mistakes, when not to use it.
-8. **What to remember,** in a sentence or two, only if the section was long enough to need it.
+8. **What to remember,** as a few short bullets, only if the section was long enough to need it.
 
 Few sections need all eight. Leave out a step that adds nothing, and never print the steps as headings.
 
@@ -253,9 +253,9 @@ The text needs only the answers that a careful reader would ask for here. Work t
 
 **Choose the form that shows the mechanism best:** a sequence diagram for who calls whom, a timeline for overlap and expiry, numbered objects (`OrderDb #2`) for identity, a small table for state before and after, an experiment for anything the reader might doubt. Use one when it explains more than a sentence would.
 
-**Choose one everyday picture for the whole guide,** one that explains many of its rules, and stay with it. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Introduce it with the first problem, show in a table what stands for what, and come back to it whenever a new rule appears.
+**The real terms come first.** Explain with the real thing (rows, tasks, requests) wherever the reader can picture it. An everyday picture is for a mechanism that is hard to see otherwise. If the topic needs one, choose **one** that explains many of its rules, and stay with it through the whole guide. It never appears in a heading, a definition, a "Remember" bullet or the rules at a glance. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Introduce it with the first problem, show in a table what stands for what, and come back to it whenever a new rule appears.
 
-Test the picture against repetition, concurrency and failure first. Never let one thing in it stand for two opposite things: a "door" where waiters stand around and a "door" where nobody stands around confused a reader. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly.
+Test the picture against repetition, concurrency and failure first. Never let one thing in it stand for two opposite things: a "door" where waiters stand around and a "door" where nobody stands around confused a reader. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly. Many topics, such as SQL queries, need none.
 
 **Separate words that sound alike.** Much confusion comes from one word used for several moments. Name each moment when the reader first needs the difference, then use the words consistently. For a queue: sent, received, hidden, deleted. For RAG: indexed, retrieved, ranked, generated.
 
@@ -325,16 +325,16 @@ Use this order as a starting point. Change it when the topic teaches better anot
 
 Do not add a section merely to satisfy this list. Avoid repeating an explanation just to create another section.
 
-At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that says what the reader needs to know already and which versions the guide describes, and `<!-- toc --><!-- /toc -->`. After it comes a short chapter "How to read this guide". It presents the picture and the running example, explains the boxes and the check questions, and says how sure the different kinds of statements are.
+At the top: `# Title`, an italic subtitle, `Last updated: <date>`, a short introduction that says what the reader needs to know already and which versions the guide describes, and `<!-- toc --><!-- /toc -->`. After it comes a short chapter "How to read this guide". It presents the running example and the everyday picture, if there is one, explains the boxes and the check questions, and says how sure the different kinds of statements are.
 
 **A chapter** usually goes like this:
 
-1. The problem that the last chapter left open, in the everyday picture or in the running example.
+1. The problem that the last chapter left open, in the running example.
 2. The smallest program that shows it, a question that asks the reader to predict the result, and the real output.
 3. What happened, step by step: who does what, and when.
 4. The name and the exact definition.
 5. The details, the limits and the price. When is the simpler way better?
-6. **Remember:** one or two sentences to keep.
+6. **Remember:** the points to keep, as a few bullets. Each is one short sentence that keeps its condition, uses the real terms and can be understood alone.
 7. Two or three questions under "Check your understanding".
 
 ### Navigation
@@ -437,7 +437,7 @@ These are the rules for sentences and layout. The voice and the order of an expl
 - Explain a term where it first appears. Write the full name first, then the short form in brackets.
 - Use prose for explanations and cause-and-effect. Use **bullet points** for steps, rules, pros/cons, and multi-item reasons, and **tables** for side-by-side comparisons. Never bury a list of 3+ distinct items inside a single run-on paragraph.
 - Say what a comparison is for before showing the table.
-- Use analogies only when they genuinely clarify a concept. Don't force a new metaphor into every chapter or make readers translate everyday props back into standard technical terms.
+- For analogies, follow "The real terms come first" in section 4.
 - Avoid dogma. Show when the usual rule is wrong. "A singleton that holds a transient service isn't always a bug" taught more than the rule.
 - No em dashes, no filler, no praise of the topic. Don't explain the same thing again in other words. A short reminder at the end of a long section is fine.
 - Length follows the learning objective and complexity of the topic, and there is no number of pages to reach or to stay below. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
@@ -472,7 +472,7 @@ The guides in an older layout were deleted in December 2026, and only Git still 
 Add the guide to `books.json`:
 
 ```json
-{ "file": "topics/dotnet/async-await/async-await.md", "pdf": "topics/dotnet/async-await/Async-Await-Guide.pdf",
+{ "file": "topics/<area>/<topic>/<topic>.md", "pdf": "topics/<area>/<topic>/<Name>-Guide.pdf",
   "contents": ["Experiment", "Problem"], "compact": true, "layout": "interview" }
 ```
 

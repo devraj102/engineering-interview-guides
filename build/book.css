@@ -86,6 +86,9 @@ strong { font-weight: 600; }
   margin: 4mm 0;
   break-inside: avoid;
 }
+.say > p { margin: 0 0 1.5mm; }
+.say > ul { margin: 0; }
+.say > ul > li:last-child { margin-bottom: 0; }
 blockquote {
   margin: 3mm 0 4mm;
   padding: 2.5mm 4mm;

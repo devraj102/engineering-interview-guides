@@ -1,17 +1,17 @@
 ---
 name: "interview-ready"
-description: "Creates an interview-ready PDF on any technical topic, built from real interview questions collected from many websites, with answers to say aloud and chains of \"why?\" follow-ups. Use when the user asks to be interview ready, to prepare for interviews on a topic, or for interview questions, an interview book or an interview PDF, such as \"make me interview ready for async await\", \"prepare me for Angular interviews\" or \"interview ready PDF for SQL\". Not for requests to learn or understand a topic, or for general notes, documents or guides: topic-guide-writer does those."
+description: "Creates an interview-ready PDF on any technical topic, built from real interview questions collected from many websites, with short explanations, examples to run, and brief answers. Use when the user asks to be interview ready, to prepare for interviews on a topic, or for interview questions, an interview book or an interview PDF, such as \"make me interview ready for async await\", \"prepare me for Angular interviews\" or \"interview ready PDF for SQL\". Not for requests to learn or understand a topic, or for general notes, documents or guides: topic-guide-writer does those."
 ---
 
 # Interview ready
 
 Create one complete, printable book that makes the reader ready for interviews on one topic. The book grows out of the questions that interviewers really ask.
 
-**The one idea behind it:** scan a large number of interview questions, find the concepts behind them, and explain those concepts so well that the reader can answer the questions and also the follow-ups. Most people can answer the first question. They get stuck at the second one: "Why?", "And what happens then?", "How do you know?" The technical depth for those follow-ups is the reason this book exists.
+**The one idea behind it:** scan a large number of interview questions, find the concepts behind them, and explain each concept briefly, with one or two examples, so that the reader understands it and can answer the usual questions. It is a book to refresh and complete one's knowledge quickly, and not a course. Deep treatment belongs in the learning guide.
 
-So two things decide what goes in: the questions you found, and what a reader needs to explain the concepts behind them. Never set a target for the length or for the number of questions, and don't mention one to the user. Include what the questions call for, explain it fully, and don't pad.
+Never set a target number of pages or questions, and don't mention one to the user. Keep every topic as short as it can be while a first-year developer still understands it.
 
-**Deliver the finished book.** Don't send a sample, an outline or a list of style choices first. If the topic is clear, start without questions and say in one sentence how you read it. The user has already approved this format.
+**Deliver the finished book.** If the topic is clear, start without questions and say in one sentence how you read it. Don't send an outline or a list of style choices first.
 
 **If you work in the repository `engineering-interview-guides`,** read `skills/interview-ready/SKILL.md` there. An installed copy of this skill may be older, and the one in the repository counts. Its `CLAUDE.md` applies, too.
 
@@ -29,8 +29,8 @@ If a request asks for both, make the interview book and offer the learning guide
 1. Collect questions from many sources.
 2. Merge the repeats, count, and turn them into chapters.
 3. Research the facts, and run the examples.
-4. Write the text, with a chain of follow-ups for each question.
-5. Review it: coverage, facts and code, natural language, grammar.
+4. Write the text: a short explanation, one or two examples and a few questions for each topic.
+5. Review it: coverage, facts and code, the learner's reading, natural language, grammar.
 6. Build the PDF, look at every page, and deliver.
 
 Keep this order. Text written before the examples are run describes what should happen, and the surprises are often the best answers to a "why?".
@@ -63,10 +63,10 @@ Be honest in the counting:
 
 ### The level
 
-Unless the user names another level, write for somebody with more than ten years of experience, who is asked questions for senior, staff and principal engineers and architects.
+Unless the user names another level, the **questions** are those for somebody with more than ten years of experience: senior, staff and principal engineers and architects. The **explanations** start from zero, so that a person in their first year can follow them. The two belong together: a simple explanation of the mechanism is what makes a hard follow-up answerable.
 
 - **Collect mostly at that level.** Search for these titles by name, and for the questions behind them: diagnosing a fault in production, trade-offs, decisions and their cost, failures, and the effect on the whole system. Beginner lists still count, because every interview can start with the basics.
-- **Teach the basics, but briefly.** The book must be complete for a reader who has forgotten them. Give them a short explanation and a short answer, and most of the space to the higher levels.
+- **Explain every concept from zero.** Assume that the reader can program and has never used this concept, or has forgotten it. Start with the problem and the plain meaning, explain each term when it first appears, and don't skip a step because it seems obvious. What a senior engineer must know in addition goes into the bullets of "What you must know".
 - **Be honest about the sources.** Lists for staff engineers and architects are rare. Note for each source which level it names, and say in the book how many there were and which follow-ups were written without a source.
 
 ## 2. Turn questions into chapters
@@ -75,9 +75,19 @@ Put questions that ask the same thing in other words together. Keep the data in 
 
 Then find the concepts behind them. There are always far fewer concepts than questions, and each concept becomes a chapter or a part of one. Order the chapters so that each prepares the next, and start with the problem that the technology solves. Let the counts decide how much room a concept gets, not its position.
 
-Add a concept that was rarely asked if the reader needs it to survive the follow-ups. Put rare questions that need only a short answer together in one chapter near the end.
+**The questions choose the topics, and the book explains the topics.** Don't scan questions to answer them one by one. If a technology has a hundred functions, and the lists ask about twenty of them, then:
 
-**For a broad topic, such as JavaScript or Angular,** work the same way. The groups show which concepts matter, and each one still gets its full explanation. If the questions fall into parts that hardly touch each other, make one book for each part, so that none becomes a shallow survey. Say how you divided them, and start with the part that is asked most.
+| How often it is asked | What it gets |
+| --- | --- |
+| On many pages | Its own chapter or part of a chapter, with examples |
+| On some pages | A few sentences or bullets, or a question to try |
+| Rarely | One line in "More questions, in short", or nothing |
+
+A basic that everybody must know, such as the order in which a query is executed, gets its place even if it was asked less often.
+
+Add a concept that was rarely asked if the reader needs it to understand the others. Put rare questions together in the last chapter.
+
+**For a broad topic, such as JavaScript or Angular,** work the same way. The groups show which concepts matter, and each one still gets its short explanation and an example. If the questions fall into parts that hardly touch each other, make one book for each part, so that none becomes a shallow survey. Say how you divided them, and start with the part that is asked most.
 
 ## 3. Research and run
 
@@ -87,7 +97,7 @@ Add a concept that was rarely asked if the reader needs it to survive the follow
 
 - An example that prints something is a complete program that the reader can run.
 - Choose examples that show the mechanism or prove a common belief wrong.
-- For a measurement, repeat it, start each version fresh, and say on which machine it ran. Show the lowest and highest result.
+- Measurements are rarely needed here. If you make one, repeat it, start each version fresh, and say on which machine it ran. Show the lowest and highest result.
 - If something can't be run, explain it from the documentation and say so.
 - Use the real tool where possible: the real SDK, database engine or framework. Use a local simulator for a cloud service, and say what it can't show. Never use a real cloud account, a paid service or real credentials without a clear yes from the user.
 - Ask before you install software on the user's own computer. In your own cloud container, you can install what you need.
@@ -96,77 +106,134 @@ For a topic without code, such as system design, calculate the numbers with a sm
 
 ## 4. Write the book
 
+### Short, and still explained
+
+The owner prepares for many topics in a few months, and reads these books to refresh and complete their knowledge. So an interview book explains each topic briefly and moves on. Whoever wants more depth reads the learning guide, an article, or asks an AI assistant. Two mistakes are possible, and both were made before:
+
+- **Too deep:** measurements, internals, long chains of follow-ups and a chapter of many pages for one function. That is a learning guide.
+- **Too thin:** one line for each term. Nobody can answer "why?" from that.
+
+The middle is a complete explanation with few examples. After a topic, the reader can say why the tool is needed, what it is, how it works and what goes wrong. Save space on the number of examples and side topics, and never on understanding.
+
+### What helps the reader to remember
+
+These points come from research on learning, read in December 2026:
+
+- **A problem before the explanation helps understanding.** In [a review of 53 studies](https://ouci.dntb.gov.ua/works/4KnMgZq7), people learned moderately better when they worked on a problem first and got the explanation afterwards. The exception was young children.
+- **The reader has to try, and not only read about a failed attempt.** So ask "Before you read on: how would you solve it?" at the turning point of a chapter, once or twice and not everywhere.
+- **Beginners lose the thread if a problem asks too much at once.** They learn better from [worked examples](https://en.wikipedia.org/wiki/Worked-example_effect). So the first idea is one that the reader already knows, the failure is short, and the full solution follows at once.
+- **Testing yourself and spreading the study over time work best, and rereading works badly,** according to [a review of ten techniques](https://www.aft.org/ae/fall2013/dunlosky). So "Before you start" tells the reader to cover the answers and solve the questions at the end of each chapter alone, and to come back after a few days.
+
 ### The parts
 
-1. **How to use this book.** How many sources and questions were read, a table with the concepts that came up most and their chapters, a warning not to take the counts as a promise, how a chapter works, and what to read first if time is short.
-2. **The chapters,** built as described below. Mark the questions that come up most, or that decide the most, as main questions. A page "Try these first" before part 1 lists them, so that the reader can find the weak points before reading.
-3. **Quick answers** to rarer questions.
-4. **Practise.** Pieces of code to read, "what does it print?" or "how long does it take?", with the answers at the end of the chapter. Then scenarios from work with an interviewer who keeps asking, and a code review with several faults.
-5. **The last day before the interview.** A map of the topic with gaps to fill in, the full map after it, sentences to finish, an answer of half a minute to "Tell me about X", and what to do when you don't know an answer.
-6. **All the questions,** with their follow-ups and without answers, to practise from paper.
-7. **Sources.** The question sources with their counts, the technical sources, how the programs were run, what wasn't tested, and a line that Claude, an AI assistant, helped write the book.
+1. **Before you start.** The situation that connects the chapters, a few sentences on how to use the book, and one script that creates all the data for the examples, so that the reader can run every query or program directly.
+2. **The chapters,** built as described below. One chapter joins the topics that belong together, such as `GROUP BY`, `ROW_NUMBER`, `RANK` and `DENSE_RANK`.
+3. **Answers.** The solutions of all "Questions to try", in the order of the chapters. The theory stays short because of this, and the reader can practise without seeing the solution.
+4. **More questions, in short.** The rest of the collected questions, each with an answer of one to three sentences. If there are many, they go here and not into the chapters.
+5. **Everything to remember.** The bullets of all chapters together, for the evening before the interview.
+6. **Sources.** The question sources with their counts, the technical sources, how the programs were run, and a line that Claude, an AI assistant, helped write the book.
 
-Leave out an element that doesn't suit the topic, such as code reading for a topic without code.
+### One story, and no labels
 
-### The reader's path
+The book reads like one story. The same team works with the same small system, and people ask for a bit more each time. "The support team likes the list, and now they say: please show the amount, too." The owner asked for this after the first version of the SQL book, where headings such as "The problem: ...", "The next problem: ..." and "Popular question: ..." were irritating:
 
-Make the book feel like a guided journey through the subject, not a pile of interview questions. A reader should finish a chapter with a useful idea in hand and a clear reason to read on. The feeling of momentum comes from understanding: each step makes the next one easier to see.
+- **A heading names the topic or the task,** such as "LEFT JOIN: all customers", "Delete duplicate rows" or "How SQL Server executes a query". It never says which part of the method comes now.
+- **The request is a normal sentence in the text.** Each one follows from the last result: "The manager has heard about this list, and asks for ...".
+- **The first sentences of a chapter connect it with an earlier one,** and then the first request follows.
+- **Keep the requests believable.** If no natural request leads to a topic, say in one sentence why we need it now.
 
-- Choose a learning order as well as an interview-frequency order. Start with the ideas that later answers rely on. Move from the basic problem to the everyday solution, then to the behavior inside, the failure cases, and the choices an experienced engineer makes in production. Change this order when the subject calls for it.
-- Keep a concrete application or work example where it helps the concepts build. Let it grow as the reader learns: a query fixes one problem, a new requirement exposes a limit, and the next idea answers that need. Reuse the same names and data. Don't invent a story to connect concepts that are genuinely separate.
-- Open a chapter with the real question or problem that makes the concept matter. Give the reader an early foothold, then deepen the explanation in steps. Close the chapter with a complete answer and, when the next topic follows naturally, the specific new question it raises.
-- Make transitions direct and earned. A short bridge can point to the next problem; don't add a teaser, dramatic cliffhanger, or a repeated "next we will" sentence. Where concepts do not depend on each other, mark a clean section change instead of pretending they do.
-- Let each chapter be a satisfying stopping point. The reader should be able to explain its main idea before moving on, while seeing how it fits into the larger subject.
+**Start with a picture where the order or the relation is the point,** such as the steps of a query or the rows that each join returns. Show real rows or values in it, and say below it in one short list what each part does.
 
-The book is not a novel. Use narrative only to make a technical cause, consequence, or decision easier to follow. Keep the facts, examples, and interview practice in the foreground.
+### A topic inside a chapter
 
-### A chapter
+**Choose the shape that fits the topic.** One shape doesn't work for all topics, and a forced one confuses the reader:
 
-1. In italics, in how many sources the concept was asked.
-2. **The problem and mental model.** Explain what problem the concept solves using a clear, familiar analogy only when it genuinely helps (such as a restaurant for async and await). Stay with one analogy across the book where it fits, say where it stops being true, and don't force a new metaphor into every chapter. When direct technical terms are clearer, use them. If the topic's folder already holds a learning guide, use its picture, its terms and its tested examples, so that the two books belong together. The interview book must still be complete without the guide.
-3. **Syntax and the smallest example.** Show the syntax signature first when a feature has parameters or clauses worth remembering. Use the smallest example that demonstrates every keyword named in the question, a question to predict the result, and the real output. Then explain what happened step by step. Use bullet points for lists, rules, pros/cons and multi-part reasons, and use a comparison table whenever comparing two or more options (such as stored procedures vs functions, or function types). Don't bury those inside dense paragraphs.
-4. **Remember:** one or two sentences to keep.
-5. **The interview:** numbered questions, each with its chain of follow-ups.
+| The topic | How to explain it | Examples |
+| --- | --- | --- |
+| Tools that solve a growing problem | The progression described below | `GROUP BY` to `DENSE_RANK`, caching |
+| A concept or a set of rules | A situation from work, the definition, then each part with what goes wrong without it | ACID, SOLID, dependency injection |
+| A choice between similar things | The decision, what each one is, a table with the differences, then when to choose which | `struct` or `class`, SQS or Kafka |
+| Something that runs in steps | One example, followed step by step, with a picture if the order is hard to see | `async` and `await`, middleware, garbage collection |
+| A design | The requirement, the simplest design, what becomes too slow or fails, the next change | URL shortener, order processing |
 
-Teach the concept before the questions. An answer learned by heart breaks at the first "why?".
+These stay the same in every shape: a request or a situation comes first, each term is explained when it first appears, there are one or two examples, the bullets "What you must know", the "Remember" box, the "Questions to try", and the language.
 
-### A question and its chain
+**The progression.** Each tool answers a problem that the reader has just met. Follow the way a developer thinks, and not the order of a reference. The words in bold are for the writer, and never headings in the book:
 
-Each numbered question gets an answer to **say aloud** in about half a minute: direct, with the right terms, in the first person where that is natural. Then come the follow-ups. Each one starts from the answer just given and goes one step deeper, as an interviewer does:
+1. **The problem.** A request from work, in one or two sentences. "When did each customer order last?"
+2. **The first idea,** which most developers would have, as code that runs, with its result. It must really solve this first problem. Then say in a few bullets what the tool is and which rules it has.
+3. **The next problem.** The request grows a little, and the first tool can't do it. "Please show the amount, too." Show the error or the wrong result, and say why it happens. Before the solution, ask the reader to think about it for a moment, and answer the tempting fixes in one or two sentences each.
+4. **The next tool.** What it is, its syntax with each part explained, and one example with its real result.
+5. **What you must know about it,** as bullets. Theory questions, such as "Can you use it without `ORDER BY`?", become facts here, each with its reason: what is required, what is optional, what fails and why, what goes wrong without an error, and what helps when it is slow.
+6. **The classic tasks** that the sources ask most for this tool come as the next requests of the story, each solved with a query or program and its real result. Name the trap if there is one, such as equal salaries in "the second highest salary". Solve one to three of them in the chapter, if they teach something new. The others become "Questions to try".
+7. What this tool can't do well becomes the problem of the next topic.
 
-- **Why** is it like that? What would go wrong otherwise?
-- **How** does it work inside? Who does it, and when?
-- **What if** it fails, happens twice, or a thousand do it at the same time?
-- **How do you know?** How would you prove or measure it?
-- **When not?** What does it cost, and what would you choose instead?
-- **What changed** in the newer version?
-- **What would you do** in production, now?
+The progression must be honest. Use it where a developer would really try the first idea, and don't invent a failure for a topic that has none. Keep the failed attempt short, and let the solution follow at once. A simple topic needs fewer of these steps.
 
-Choose the ones that a good interviewer would really ask **about this same concept**. Stop when the next step no longer helps to explain the concept. Don't jump sideways to an unrelated topic just to extend a chain (for example, don't put a percentage-of-total trick under `LAG`/`LEAD`, or an indexing question under function types). Don't ask the same follow-up everywhere, and don't add one only to make the chain longer. Include the tempting wrong answer when there is one.
+If a chapter has several tools, a small table before the "Remember" box can name each problem, its tool and the reason. Leave it out if it only repeats the bullets.
 
-This is the approved level of depth. The whole approved book is `topics/dotnet/async-await/async-await-interview.md` in the repository. Read its chapters 4 and 11 before you write, as a model for the format and the depth, and not as a source of facts:
+Each chapter ends with the major points:
 
-> **What is the difference between lock and SemaphoreSlim?**
->
-> *Say this:* `lock` lets one thread in, blocks the others, and can't contain an `await`. `SemaphoreSlim` can let in one or several, and with `WaitAsync` the others wait without holding a thread. For a few quick lines in memory I use `lock`. If I must await inside, I use `SemaphoreSlim`.
->
-> **"Why does lock need the same thread when SemaphoreSlim doesn't?"**
-> `lock` remembers its owner. That is why the same thread can enter twice without a problem. `SemaphoreSlim` only counts, and nobody checks who gives the place back.
->
-> **"What new mistake does SemaphoreSlim allow?"**
-> If a method holds the semaphore and calls another method that wants it too, it waits for itself for ever. And one `Release` too many lets two in at once. So I always release in `finally`.
->
-> **"You have three servers. Does it still help?"**
-> No. It lives in the memory of one process. The decision has to be made where the shared data is, for example with one `UPDATE` statement in the database that checks the stock and lowers it.
+```markdown
+**Remember:**
+
+- `GROUP BY` returns one row for each group.
+- For one whole row of each group, use `ROW_NUMBER` with `PARTITION BY`, and keep number 1.
+```
+
+- One short sentence for each bullet, with the real technical terms, which can be understood without the chapter.
+- Keep the condition: "usually", "by default", "only with".
+- Nothing new appears here.
+
+After the box come two to four questions, each as one line that links to its answer at the back:
+
+```markdown
+**Questions to try:**
+
+- [5.2 What is the second highest salary? Solve it without a window function.](#answer-5-2)
+```
+
+In the chapter "Answers", the heading carries the target of the link:
+
+```markdown
+#### <a id="answer-5-2"></a>5.2 The second highest salary without a window function
+```
+
+- Each question can be solved with what the chapters up to this point have taught. Most ask for a query or a program, and some for a decision or a cause.
+- The answer starts with the idea in one or two sentences. Then come the code, its real result and the trap.
+- Run every answer on fresh data, so that its result doesn't depend on another answer.
+- Check with a script that every question has an answer, and every answer a question.
+
+### The questions
+
+- Senior questions belong here, too: "The table is large and the query is slow. What helps?", "What goes wrong without an error?", "When would you not use it?" Answer them in the bullets, as briefly as the others: the cause, what to do, and the condition.
+- Choose what interviewers really ask about this topic, and what is new in the current version.
+- Name the tempting wrong answer when there is one.
+- Rarer questions go into "More questions, in short", with answers of one to three sentences.
+
+**The model:** [references/model-chapter.md](references/model-chapter.md), a chapter on `GROUP BY`, `ROW_NUMBER`, `RANK` and `DENSE_RANK`. The owner approved its style in December 2026, and called it "what I am expecting". Read it before you write, and take the language and the amount of explanation from it. Take its structure only for topics of the same kind, and check the facts again.
 
 ### The language
 
 The reader may not have English as a first language, and will repeat these sentences aloud in interviews. Write natural, standard technical English, the way experienced engineers actually talk to each other.
 
-- **Clear and natural, not stiff or translated.** Use normal technical terms and everyday verbs (for example, "forever" not "for ever", "rolls back the transaction" not "rubs everything out", "stops responding" not "stands still"). Test every "Say this:" answer aloud: if you wouldn't say that sentence in a real interview, rewrite it.
+**Every chapter and every book uses the same language,** the language of the model, whatever the topic and its shape are. A reader who goes from SQL to Angular should feel that the same person explains it:
+
+- "We" when the book solves a problem together with the reader ("we add the column"), and "you" for advice ("you can't filter by the number").
+- Short sentences in the present tense, with the result first and the reason after it.
+- A bullet starts with the fact in bold, and then gives the reason or the example.
+- The same word for the same thing in all books. Don't change "row" to "record" for variety.
+- The same names for the recurring parts: "What you must know about X", "Remember", "Questions to try".
+
+Read a new chapter next to the model before the review. If it sounds different, change the new chapter.
+
+- **Clear and natural, not stiff or translated.** Use normal technical terms and everyday verbs (for example, "forever" not "for ever", "rolls back the transaction" not "rubs everything out", "stops responding" not "stands still", "is used in `WHERE`" not "stands in `WHERE`", "a string" not "a text"). Test every answer aloud: if you wouldn't say that sentence in a real interview, rewrite it.
 - **Structure for scanning.** Use bullet points for lists, rules, pros/cons, and multi-item reasons (such as "four reasons scalar functions are slow"). Use tables for side-by-side comparisons (such as stored procedure vs function, or types of functions). Keep prose for short explanations and cause-and-effect stories.
-- **Show every term you ask about.** If a question asks "What do X and Y do?", the example must show both X and Y, and introduce their syntax/parameters before expecting the reader to follow follow-up tweaks.
-- **Use analogies sparingly.** An analogy helps only if it makes a hard idea faster to grasp. Never invent a new metaphor per chapter ("clerk", "drawer", "pencil and ink") that forces the reader to translate back into normal SQL or C# terms.
+- **Show every term you ask about.** If a question asks "What do X and Y do?", the example must show both X and Y, and introduce their syntax/parameters before asking about variants.
+- **Analogies: the real terms come first.** Explain with the real thing (rows, tasks, requests) wherever the reader can picture it. Use an everyday comparison only for a mechanism that is hard to see otherwise, such as a waiter for a thread that doesn't stand and wait. Then:
+  - Say what stands for what, and where the comparison stops being true.
+  - Keep one comparison for the book. Don't invent a new one for each chapter.
+  - Keep it in the teaching part. It never appears in an answer, a "Remember" bullet or a heading. In an earlier book, "the clerk reads the index" ended up in a spoken answer, and nobody can say that in an interview.
 - Simple words, clear connected sentences, one new idea at a time. Explain each term where it first appears, with the full name before the short form.
 - Correct before simple. Name the condition: "may need another thread" is right where "needs another thread" is wrong. Look twice at "always", "never" and "guaranteed".
 - No em dashes, no filler, no praise of the topic, no dry textbook tone.

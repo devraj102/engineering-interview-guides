@@ -24,7 +24,7 @@ First read the guide yourself, as an experienced developer: Is it precise, and i
 
 Then let someone with fresh eyes look at it. This skill asks for these reviewers, so start them without waiting for the user:
 
-- `technical-document-reviewer` from `.claude/agents`, for facts, code, experiments and explanations. Give it the folder with the programs and results. Tell it: "This is a pure learning guide made with `skills/topic-guide-writer/SKILL.md`. It has no interview chapter by the owner's decision, and the chapter 'The rules at a glance' takes the place of Brush up."
+- `technical-document-reviewer` from `.claude/agents`, for facts, code, experiments and explanations. Give it the folder with the programs and results. Tell it that this is a learning guide made with `skills/topic-guide-writer/SKILL.md`.
 - A general agent for the learner's review below. Start both at the same time.
 
 Don't use `interview-readiness-reviewer` for a learning guide. It belongs to the interview books.
