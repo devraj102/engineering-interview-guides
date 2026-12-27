@@ -21,8 +21,6 @@ Before writing or changing any guide:
 
 1. `skills/topic-guide-writer/SKILL.md`: the full method. Follow it for every new topic. Read this file even if a skill with the same name is installed: the installed copy may be older, and the one in this repository counts.
 2. The approved model, if the skill names one. It decides teaching style only, not technical facts: check every claim yourself. If the skill and the model disagree, follow the skill. While there is no model, write one chapter first and ask the owner to approve it.
-3. `private/handoff.md`, if it exists on this computer: background, feedback history and where the experiment code is.
-
 ## The quality we agreed on
 
 - **Understanding, not notes.** Every section goes: a real problem, why it hurts, the smallest step that helps, the name, how it works inside, an experiment, the limits, the next problem.
@@ -36,8 +34,6 @@ Before writing or changing any guide:
 - **One purpose for each book.** A learning guide has no interview chapter. It keeps the short check questions with their answers, and ends with the rules at a glance.
 - **One topic per file.** "SQS" is a topic. "AWS" is an area with its own folder.
 - **Complete on its own, inside clear borders.** Every guide can be understood without another one. It goes deep only where its subject is the home of a concept, as `CURRICULUM.md` shows, and doesn't repeat what another guide teaches in full.
-
-Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. All other older guides followed on 25 December 2026, because the owner starts again with the new method. Never use them as a model.
 
 ## Feedback makes the next book better
 
@@ -80,7 +76,7 @@ Follow `topic-guide-writer` from section 1 to section 11, in that order. It's th
 
 The order that matters most: experiments, Markdown, coverage, technical review, learner's review, natural language, grammar and meaning, and only then the PDF.
 
-## Lessons from the first two guides
+## Technical notes
 
 - Write after the experiments. The best teaching moments were results that nobody expected.
 - Read the simulator's source for the behaviour you teach. moto doesn't show duplicate deliveries, fair queues or moving messages back.
@@ -95,8 +91,5 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 
 ## Status
 
-Four new interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, SQL Server indexes and query tuning, in `topics/sql-server/indexes/`, SQL Server transactions and locking, in `topics/sql-server/transactions/`, and dependency injection, in `topics/aspnet-core/dependency-injection/`. All earlier books were deleted, so that new ones can be built cleanly with the updated writing guidelines in `skills/interview-ready/SKILL.md` and `skills/topic-guide-writer/SKILL.md`. Git history still holds the earlier versions.
-
+Three interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, SQL Server indexes and query tuning, in `topics/sql-server/indexes/`, and SQL Server transactions and locking, in `topics/sql-server/transactions/`.
 `CURRICULUM.md` lists all books in groups by subject, for interview books and learning guides alike. When the owner names no topic, the next one is the first book with a ⭐ that isn't finished, from top to bottom. When all of those are finished, go on group by group. When a book is finished, set its status there, link it, and add it to the README with its PDF.
-
-More detailed points for many topics are in `private/backups/engineering-interview-preparation-roadmap.md`, if it exists on this computer. It is the owner's older plan: use its points as a checklist, but `CURRICULUM.md` decides which guides exist and in which order.

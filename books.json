@@ -19,12 +19,6 @@
       "pdf": "topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf",
       "compact": true,
       "layout": "interview"
-    },
-    {
-      "file": "topics/aspnet-core/dependency-injection/dependency-injection-interview.md",
-      "pdf": "topics/aspnet-core/dependency-injection/Dependency-Injection-Interview-Book.pdf",
-      "compact": true,
-      "layout": "interview"
     }
   ]
 }
