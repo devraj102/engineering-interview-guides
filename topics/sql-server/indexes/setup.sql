@@ -2,7 +2,7 @@
 -- It creates its own database, InterviewShopLarge, and works only there.
 -- Run it again whenever you want fresh data. If the database exists, the script drops it
 -- with everything in it, and creates a new one.
--- It needs SQL Server 2016 SP1 or later. The examples of the book use 2022, and answer 10.1 uses 2025.
+-- It needs SQL Server 2016 SP1 or later. Some examples of the book need 2022, and answer 8.1 needs 2025.
 -- It adds a million orders, so it needs some seconds and about 300 MB on the disk.
 
 USE master;
@@ -24,7 +24,7 @@ IF DB_NAME() <> 'InterviewShopLarge' RETURN;
 SET NOCOUNT ON;
 ALTER DATABASE CURRENT SET RECOVERY SIMPLE;
 ALTER DATABASE CURRENT SET AUTO_CLOSE OFF;
--- Query Store remembers every query, so that chapter 14 can find the slow one.
+-- Query Store remembers every query, so that the chapter about tuning can find the slow one.
 ALTER DATABASE CURRENT SET QUERY_STORE = ON
     (OPERATION_MODE = READ_WRITE, QUERY_CAPTURE_MODE = ALL);
 -- One processor for each query, so that the plans are short and the same on every computer.
