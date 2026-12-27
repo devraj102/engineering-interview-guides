@@ -84,7 +84,12 @@ Reuse a running example or an established term where it fits, and don't contradi
 
 The order matters. Prose written before the experiments tends to describe what should happen, and reality is often different in exactly the places worth teaching.
 
-**Research.** Prefer sources in this order: official documentation, standards and specifications, official source code, your own reproducible experiments, then reputable articles as a supplement. Use the source code when internals matter. Check the current version, limits, defaults and prices, because many articles repeat old ones. Note what each page supports, so that you can link it beside the claim. Look for behaviour that changed recently.
+**Research has two jobs, and they need different sources.**
+
+- **How to explain it: search widely.** Official documentation describes a feature, and somebody else often teaches it better. Read independent authors, books, courses, talks, and the places where learners ask what confused them. For each hard idea, compare several explanations: which problem they start with, the order of the steps, the example, and the wrong belief they correct. Use what works, in your own words and with your own example.
+- **Whether it is true: go to the authority.** Confirm every feature, limit, default, price and surprising claim in official documentation, a specification or source code, or by a run of your own. Use the source code when internals matter. A popular page can be wrong or out of date. Where good authors disagree, say that it is a view, or leave it out.
+
+Check the current version, and look for behaviour that changed recently. Note what each page supports, so that you can link it beside the claim.
 
 **Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and the questions that people ask about it on the web. Real interview questions are useful for this too, because they show where understanding usually ends. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** Find the rest yourself.
 
@@ -239,6 +244,8 @@ Without this thread, even a correct guide is only a list of concepts.
 ### Build the mental model before the rules
 
 A correct definition isn't an explanation. "Transient services are created every time they are requested" is true, and it still misleads people, because they think *requested* means *used*. The reader should be able to **see the mechanism run** before you ask them to remember a rule about it.
+
+**Show where a practice isn't needed.** When the examples use one way of doing something and another is just as valid, say so in the explanation, run an example of it, and say when to choose each. Otherwise the reader takes the habit for a rule.
 
 For every major concept, work out the answers to these questions before you write:
 

@@ -91,5 +91,5 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 
 ## Status
 
-Three interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, SQL Server indexes and query tuning, in `topics/sql-server/indexes/`, and SQL Server transactions and locking, in `topics/sql-server/transactions/`.
+Four interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, SQL Server indexes and query tuning, in `topics/sql-server/indexes/`, SQL Server transactions and locking, in `topics/sql-server/transactions/`, and dependency injection in .NET, in `topics/aspnet-core/dependency-injection/`.
 `CURRICULUM.md` lists all books in groups by subject, for interview books and learning guides alike. When the owner names no topic, the next one is the first book with a ⭐ that isn't finished, from top to bottom. When all of those are finished, go on group by group. When a book is finished, set its status there, link it, and add it to the README with its PDF.

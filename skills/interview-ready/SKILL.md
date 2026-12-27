@@ -34,7 +34,7 @@ If a request asks for both, make the interview book and offer the learning guide
 
 1. Collect questions from many sources.
 2. Sort them into topics, and put the topics into a learning order.
-3. Check the facts, and run the examples.
+3. Study how others explain it, check the facts, and run the examples.
 4. Explain each topic until its questions can be answered, and no further.
 5. Review: coverage, facts and code, what can go, the learner's reading, language.
 6. Build the PDF, look at every page, and deliver.
@@ -84,13 +84,15 @@ Put questions together that ask the same thing in other words. Then ask what som
 
 If the whole subject is so broad that its parts hardly touch each other, make one document for each part. Say how you divided it, and start with the part that is asked most.
 
-## 3. Check the facts, and run the examples
+## 3. Study the explanations, check the facts, and run the examples
 
-**Check every technical claim** against official documentation, a specification or source code, for the current version. Old lists repeat limits and defaults that have changed. Put a link beside each limit, default, version change and surprising fact.
+**Search widely for how to explain.** Official documentation describes a feature, and somebody else often teaches it better. Read independent authors, books, courses, talks, and the places where learners ask what confused them. For each hard idea, compare several explanations: which problem they start with, the order of the steps, the example, and the wrong belief they correct. Use what works, in your own words and with your own example.
+
+**Check every technical claim** against official documentation, a specification or source code, or by a run of your own, for the current version. A popular page can be wrong, and old lists repeat limits and defaults that have changed. Where good authors disagree, say that it is a view, or leave it out. Put a link beside each limit, default, version change and surprising fact.
 
 **Run the code whose result you print.** Save the output, and let a script put code and output into the text. Never invent an output, a measurement or an answer of a model.
 
-- An example that prints something is complete, so that the reader can run it.
+- An example that prints something has run as a whole program. Show it in the order of reading: each part when the story needs it, then the lines that use it, then their output. After a change, show only what changed, unless the reader needs the whole. Say once how to put the parts together. Each piece of code is copied unchanged from a program that ran, and a script checks that.
 - Choose examples that show how something works, or that prove a common belief wrong.
 - Use the real tool where possible. For a cloud service, use a local simulator and say what it can't show. Never use a real cloud account, a paid service or real credentials without a clear yes.
 - If something can't be run, explain it from the documentation and say so.
@@ -106,12 +108,14 @@ The questions may be difficult, but every explanation starts from zero. Assume a
 
 After a topic, the reader can say **why it exists, what it is, how it works, what goes wrong, and when to choose something else.** That is enough for most interview questions. How to get there:
 
-- **Start with a need,** in one or two sentences, and not with a definition.
-- **Say what a thing is before the first code that uses it:** a plain definition, and a situation of the running system in which it matters. Then the reader knows what to look for in the example.
+- **Move in small steps.** A step starts with a need that the last one left, changes one thing, and shows the result.
+- **No code arrives unexplained.** Before it, say in plain words what we are about to try or see. When an idea answers the problem just shown, give its name and definition after the reader has seen it work. When the code uses something that the reader must already know, such as a mode or a setting, define it first. Every type, name or object in a piece of code has been shown or described before, or the sentence beside it says what it is.
 - **Teach one new idea at a time.** Related kinds, such as modes, levels or types, come one by one, each with its meaning and its situation. The table that compares them follows.
 - **Then show it, before you state the rules:** a few real rows, objects or steps. A picture helps where order or structure is the point.
 - **Give the reason with every rule.** If there are several reasons, say which one matters most.
+- **Show where a practice isn't needed.** When the examples use one way of doing something and another is just as valid, say so in the explanation, run an example of it, and say when to choose each. Otherwise the reader takes the habit for a rule.
 - **Explain every term when it first appears,** and every number that you print.
+- **Name the wrong belief** that people usually have here, and say what really happens.
 - **When two similar things are in use, always say which one is meant.**
 - **Let the reader think** before the solution of a real problem: "Before you read on: how would you solve it?" Use this rarely.
 
@@ -141,6 +145,7 @@ Use the growing problem only where a developer would really try the first idea. 
 
 - The same small system and the same data are used from the first chapter to the last, where the topic allows it. Each request follows naturally from the one before.
 - A heading names the topic or the task, such as "Delete duplicate rows". It never names a part of the method, such as "The problem" or "Popular question".
+- A chapter ends with the question that it leaves open, when the next chapter answers it.
 
 ### What research says about learning
 
@@ -155,7 +160,7 @@ Use the growing problem only where a developer would really try the first idea. 
 2. **The chapters.** After the explanation come two fixed parts:
    - **"What you must know about X":** the theory questions of this topic as a few bullets. Each starts with the fact in bold and then gives the reason: what is required, what fails, what goes wrong without an error, what to do when it is slow, when not to use it.
    - **"Questions to try":** a few questions as links to their answers. They apply what the reader has learned so far, and don't repeat an example of the chapter.
-3. **Answers.** The idea in one or two sentences, then the code if the code is the answer, its real result, and the trap or the tempting wrong answer.
+3. **Answers.** The idea in one or two sentences, then the code if the code is the answer, its real result, and the trap or the tempting wrong answer. Where the reader would answer by speaking, write the words that they could say, in the first person.
 4. **More questions, in short.** What remains from the collected questions, with one to three sentences each.
 5. **Everything to remember.** One sheet for the evening before the interview, grouped by topic. Each bullet is one sentence that can be understood alone, keeps its condition ("usually", "by default"), and brings nothing new. The chapters have no summary of their own, because it would say the same.
 6. **Sources.** The question sources with their counts, the technical sources, how the examples were run, what was left out on purpose, and a line that Claude, an AI assistant, helped write it.
@@ -186,9 +191,9 @@ The reader may not have English as a first language, and will say these sentence
 - Correct before simple. Keep the condition, and look twice at "always", "never" and "guaranteed".
 - Bullets for rules, reasons and lists, tables for comparisons, and prose for cause and effect.
 - Explain with the real thing, such as rows, tasks or requests. Use an everyday comparison only for a mechanism that is hard to see otherwise. Say where it stops being true, and keep it out of headings, answers and the summary.
-- No em dashes, no filler, no praise of the topic. "In a test, ..." is fine, but don't write as if the reader had run it.
+- No em dashes, idioms, clever phrases, filler or praise of the topic. "In a test, ..." is fine, but don't write as if the reader had run it.
 
-**The model for the language** is [references/model-chapter.md](references/model-chapter.md). Read it before you write. Every document should sound as if the same person explains it, whatever its topic is. Don't copy its structure, its length or its facts: they belong to its topic.
+**The model** is [references/model-chapter.md](references/model-chapter.md), for the language and for how one step leads to the next. Read it before you write. Every document should sound as if the same person explains it, whatever its topic is. Don't copy its facts, its length or its number of steps: they belong to its topic.
 
 ## 7. Review, build and deliver
 
