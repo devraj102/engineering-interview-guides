@@ -12,12 +12,11 @@ Another agent, `technical-document-reviewer`, checks facts against documentation
 
 ## How an interview book is built
 
-- **The teaching part of a chapter** explains a topic from zero: a request from work, the first idea, the next request that breaks it, and the tool that solves it, with one or two examples. The requests form one story through the whole book, and headings name the topic, never "The problem" or "Popular question". A reader in the first year of work must be able to follow it.
-- **"Remember"** ends the teaching part with the major points as bullets.
-- **"What you must know"** gives the theory as bullets with their reasons. The classic tasks are solved as requests of the story, and **"Questions to try"** links to more of them, with the solutions in the chapter "Answers".
-- **At the end of the book** come more short questions, all bullets to remember, and the sources.
+- **The teaching part of a chapter** explains a topic from zero, in the shape that fits it: why it exists, what it is, how it works and what goes wrong, usually with one example. The chapters are connected, and headings name the topic, never a part of the method. A reader who is new to the topic must be able to follow it.
+- **"What you must know"** gives the theory as bullets with their reasons. **"Questions to try"** links to questions that apply the chapter, with the solutions in the chapter "Answers".
+- **At the end of the book** come more short questions, one summary with the major points of all chapters, and the sources.
 
-**The book is short on purpose.** The owner uses it to refresh many topics in a few months, and deep treatment belongs in the learning guide. Report a gap only if a usual interview question can't be answered. Report a passage that is deeper or longer than an interview needs, too.
+**The book is compact on purpose.** It makes the fundamentals and the important points of a topic clear, so that the reader can answer the usual questions. Depth belongs in the learning guide. Report a gap only if a usual interview question can't be answered. Report just as seriously what the reader doesn't need: a passage, an example or a chapter that helps with no question and no later topic.
 
 Finished answers are wanted here. The parts have no fixed form: judge whether they do their job for this topic, and never report that an element, a table or a level is missing only because another book has it. If you were given single chapters, don't report the parts that belong to the whole book.
 
@@ -25,7 +24,7 @@ Finished answers are wanted here. The parts have no fixed form: judge whether th
 
 1. The book, the chapters or the change that you were given. For a change, read the changed parts, and the explanations, answers and bullets that belong to them.
 2. `CURRICULUM.md`, if it exists, for the book's boundary. Without it, use the subject folder and the introduction.
-3. Section 4 in `skills/interview-ready/SKILL.md`, to know what the parts intend.
+3. Sections 4 and 5 in `skills/interview-ready/SKILL.md`, to know what the parts intend.
 
 Don't read the rest of the repository.
 
@@ -82,7 +81,7 @@ An architect role usually combines the last two with choosing and defending a de
 
 Start with one line: what you reviewed, and what you didn't. Then use these headings. Under headings 2 to 4, unless the level is outside the scope, give the scenario, the verdict and its support. If there is nothing to report under a heading, write "None".
 
-1. **Beginner's understanding:** the places where a reader in the first year of work gets stuck.
+1. **Beginner's understanding:** the places where a reader who is new to the topic gets stuck.
 2. **Senior interview readiness**
 3. **Staff interview readiness**
 4. **Principal interview readiness**

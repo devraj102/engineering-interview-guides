@@ -1,14 +1,15 @@
-## 5. Review before the PDF
+## Review before the PDF
 
 A book is delivered only after all of these reviews. The user doesn't have to ask for them, and they are never skipped to save time. Do them on the finished Markdown and in this order, because each one can undo the work of a later one:
 
 1. **Coverage:** is a topic missing?
 2. **Technical and interview review:** is everything true, does the code work, and do the answers survive "why?"
-3. **The learner's review:** can somebody in their first year understand every chapter?
-4. **Natural language:** does it read as if a person had written it?
-5. **Grammar, and a last check of the meaning:** is every sentence correct, and has nothing changed by accident?
+3. **What can go?** Does every part help the reader?
+4. **The learner's review:** can somebody who is new to the topic understand every chapter?
+5. **Natural language:** does it read as if a person had written it?
+6. **Grammar, and a last check of the meaning:** is every sentence correct, and has nothing changed by accident?
 
-Keep a short record in `review.md` beside the experiments: for each review, what was found, what was changed, and what was left as it is and why. It is a working file, not a part of the book. If one of the five is missing in the record, the book isn't ready.
+Keep a short record in `review.md` beside the experiments: for each review, what was found, what was changed, and what was left as it is and why. It is a working file, not a part of the book. If one of them is missing in the record, the book isn't ready.
 
 ### Coverage
 
@@ -31,31 +32,39 @@ First read the text yourself, from three sides:
 Then let someone with fresh eyes look at it. This skill asks for these reviewers, so start them without waiting for the user. In the repository, they are two agents in `.claude/agents`. Start both at the same time:
 
 - `technical-document-reviewer` for facts, code and explanations. Give it the folder with the programs and their results, too.
-- `interview-readiness-reviewer` for the questions, the answers and the follow-ups.
+- `interview-readiness-reviewer` for the questions and the answers.
 
-Tell both that this is an interview book, made with `skills/interview-ready/SKILL.md`, and whether they get the whole book or single chapters.
+Tell both that this is an interview book, made with `skills/interview-ready/SKILL.md`, that it is compact on purpose, and whether they get the whole book or single chapters.
 
 Check each finding yourself, at its source or by running the code, because a reviewer can be wrong. Correct what is confirmed, and close the gaps. After corrections that change what the book teaches, ask once more about those passages only. This review is finished when no confirmed mistake and no gap is left. Suggestions of taste may stay open.
 
 If the two agents aren't available, give the same two tasks to general agents. If there are no agents at all, do both reviews yourself in a separate reading, and tell the user that no independent review took place.
 
-### Too long?
+### What can go?
 
-Before the learner's review, go through each topic once and cut: a third example, a detail that no collected question asks about, and anything said twice. When a reviewer asks for more depth, add it only if a usual interview question needs it.
+Most reviews ask what is missing, so each one makes the text longer. Before the learner's review, read it once with the opposite question. For each chapter, example, table and paragraph, name the question that it helps to answer, or the later topic that needs it. If there is none, remove it. Remove also:
+
+- a second example that teaches nothing new
+- anything that is said twice, such as an answer that explains its chapter again
+- a chapter that would be a section or a bullet of its neighbour without losing clarity
+
+Then go through the collected questions again. Each one that belongs to the topic must still have its answer, and a shortened sentence must still have its condition.
+
+When a reviewer asks for more, apply the same test: does the reader need it to understand the topic, or to answer a usual question? Often one sentence is enough.
 
 ### The learner's review
 
-The senior questions are worth nothing if the explanation before them can't be followed. Give a general agent the role of the reader: a developer in the first year of work, whose first language isn't English, and who has never used this concept. It reads from the printed text alone, changes nothing, and reports:
+The senior questions are worth nothing if the explanation before them can't be followed. Give a general agent the role of the reader: a developer who is new to the topic, and whose first language isn't English. It reads from the printed text alone, changes nothing, and reports:
 
 - a term that is used before it's explained, or that is never explained
 - a place where a step is missing, so that "why?" or "how?" stays open between two sentences
 - a sentence that has to be read twice
 - a section with more than one new idea, or a rule that comes before the data that shows it
 - an answer that needs knowledge which the chapter didn't give
-- a comparison that misleads, or that appears in an answer to say aloud
+- a comparison that misleads, or that appears in an answer
 - a request that doesn't follow from the one before, or a heading that names a part of the method, such as "The problem"
 - a question to try that needs something which comes only later
-- a "Remember" bullet that can't be understood alone, that is new, or that is wrong without its condition
+- a bullet of the summary that can't be understood alone, that is new, or that is wrong without its condition
 
 At the end, it explains the main idea of each chapter in three sentences of its own, **without the technical terms**, and then answers the first question of each topic. It also answers each "why?" question of the book and names the most important reason. Compare all of it with the book. Where the explanation is wrong or empty, the chapter is unclear, so rewrite that passage and let a fresh reader try it again. If there are no agents, do this reading yourself, separately from the others, and say so when you deliver.
 
@@ -86,9 +95,9 @@ Then compare with the saved copy:
 npm run interview:check -- topics/<area>/<topic>/<topic>-interview.md path/to/the/copy.md
 ```
 
-The script reports changed numbers, links, code and outputs, and also marks doubled words, wide code lines, empty table cells and questions without an answer to say aloud. Explain or correct every line it reports. Read the changed sentences yourself, too: "usually" gets lost easily, and two joined sentences can suddenly claim a cause.
+The script reports changed numbers, links, code and outputs, and also marks doubled words, wide code lines and empty table cells. Explain or correct every line it reports. Read the changed sentences yourself, too: "usually" gets lost easily, and two joined sentences can suddenly claim a cause.
 
-## 6. Build the PDF
+## Build the PDF
 
 Use the builder of the repository `https://github.com/devraj102/engineering-interview-guides`. It turns Markdown into an A4 book with cover, contents and page numbers.
 
@@ -104,7 +113,7 @@ The first lines of the Markdown file look like this, with today's date:
 
 *The interview book: short explanations, examples to run, and the questions that are really asked*
 
-Last updated: 25 December 2026
+Last updated: <day month year>
 
 A short introduction.
 
@@ -118,38 +127,22 @@ What the builder knows:
 | In the Markdown | In print |
 | --- | --- |
 | `## Chapter` | Starts on a new page |
-| `**Say this:** ...` | A coloured box |
-| `**Remember:**` alone in its paragraph, then a list | A coloured box with the bullets |
 | `**Questions to try:**` alone in its paragraph, then a list of links | A dashed box |
-| `**"A follow-up?"**` alone in its paragraph | A follow-up heading |
-| `**Predict.** ...` | A dashed box |
 | An output in a `text` code block | Shown as program output |
 | A picture, then an italic line | A figure with its caption |
 | `##` heading `Sources` | Prints the address of each link |
 
-Keep a follow-up question alone in its paragraph, and the answer in the next one. Write `&lt;` for `<` in a question. Keep code lines within 84 characters, and don't leave a table cell empty. Draw pictures as SVG with a white background and the Inter font, with dark blue `#1f4e79` for the important part and red `#b3261e` for danger. In two SVG files of one book, never use the same marker `id`.
+Write `&lt;` for `<` in a question. Keep code lines within 84 characters, and don't leave a table cell empty. Draw pictures as SVG with a white background and the Inter font, with dark blue `#1f4e79` for the important part and red `#b3261e` for danger. In two SVG files of one book, never use the same marker `id`.
 
 Save the book as `topics/<area>/<topic>/<topic>-interview.md`, with its pictures in `images/` beside it. The learning guide of the same topic, from `topic-guide-writer`, has its place in the same folder. Give the pictures names that no other guide uses. If the repository has a `CURRICULUM.md`, read what the topic covers there and which concepts have their home in another book. When the book is finished, set its status in that file, link it there, and add it to the README.
 
-**Short questions are ordinary bullets:** `- **The question?** The answer.` They need no numbers and no list at the end. The markers `@@code path@@` and `@@out path@@` below insert programs and results. The other markers are only for a book with numbered questions, which the short format doesn't use:
-
-| Line | What the script makes of it |
-| --- | --- |
-| `?? A question?` | A numbered question heading |
-| `??* A question?` | The same for a main question, with a star and boxes for the reviews after 1, 3 and 7 days |
-| `?> A follow-up?` | A follow-up of the question above |
-| `@@code path@@` | The program in this file |
-| `@@out path@@` | The saved output in this file |
-| `<!-- questions -->` and `<!-- /questions -->` | The list of all questions, between the two markers. If the book has main questions, each one links to its answer, and the PDF shows its page |
-| `<!-- main -->` and `<!-- /main -->` | The main questions only, each with boxes for easy, unsure and stuck |
-
-Then run it with the language of the programs:
+**Let a script insert the programs and their results.** Write `@@code path@@` or `@@out path@@` on a line of its own, and run this with the language of the programs. It changes the file itself:
 
 ```bash
 npm run interview -- topics/<area>/<topic>/<topic>-interview.md csharp
 ```
 
-It changes the file itself. After a later change, run it again: it renumbers the questions and refreshes the list.
+The short questions are ordinary bullets: `- **The question?** The answer.`
 
 Add an entry like this one to the `books` list in `books.json`. Without a `contents` list, all topics appear in the table of contents, and `layout` gives the book its approved look:
 
@@ -161,18 +154,15 @@ Then run `npm install` once, `npm run build -- <topic>-interview` and `npm run p
 
 - a page with only a few lines, and a code block that pushes a large gap in front of it
 - code that wraps, or is separated from the sentence that introduces it
-- text that is suddenly bold over several paragraphs, which means that a follow-up question isn't alone in its paragraph
 - pictures with text over lines, or too small to read
 - a contents list that runs over by a line or two. Topic headings up to about 43 characters fit on one line
 - two topic headings with the same name, because the contents list then shows a wrong page. Write "What you must know about joins", and not "about them"
 
-**Compare the pages with the approved model** that section 4 of the skill names: the cover and contents, the boxes, the short questions, the pictures and the sources. The new book must look and read as if it belonged to the same series. Keep the styles in `build/` as they are, because the user likes them.
+**Compare the pages with another finished interview book,** if there is one: the cover, the contents, the boxes, the pictures and the sources. All books belong to one series, so don't change the styles in `build/` for a single one. Tighten the wording to fix the layout.
 
-Tighten the wording to fix the layout.
+## Deliver
 
-## 7. Deliver
-
-Before you deliver, look at `review.md`: all five reviews are done, and no confirmed mistake or gap is open. If the text changed after the last build, build again.
+Before you deliver, look at `review.md`: all reviews are done, and no confirmed mistake or gap is open. If the text changed after the last build, build again.
 
 - Give the user the PDF, or its path when you work in their folder. Outside their folder, keep the Markdown, the pictures, the programs, their outputs and the question counts beside it, so that the book can be updated later. In a project, that is a folder of its own among the project files.
 - In the repository, add the book and its PDF to "Topics" in the README.

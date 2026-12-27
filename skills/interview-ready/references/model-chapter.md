@@ -1,6 +1,6 @@
 # Model chapter
 
-This is the approved model for the language and the amount of explanation in every interview book. Its structure, a problem that grows step by step, fits only topics of the same kind: section 4 of the skill lists the other shapes. The headings name the topic or the task, and the requests are normal sentences of one story. In a book, the answers are in their own chapter at the back. All queries ran on SQL Server 2025, and the results are real output.
+This chapter is the model for the language of every interview book: how a request leads to an idea, how a term is explained, and how a bullet gives its reason. Its structure, a problem that grows step by step, and its length belong to this topic. Section 4 of the skill lists other shapes. In a book, the answers have their own chapter near the end. All queries ran on SQL Server 2025, and the results are real output.
 
 ## GROUP BY, ROW_NUMBER, RANK and DENSE_RANK
 
@@ -270,16 +270,6 @@ Kim     6000
 - **Don't add a unique column to the `ORDER BY` here.** With `ORDER BY Salary DESC, EmployeeId` no two rows are equal, so there are no ties, and all three functions return the same numbers. For `ROW_NUMBER`, the unique column is right.
 - **You can get more rows than you expect.** `DENSE_RANK` with `<= 2` keeps two salaries, and any number of people can earn them.
 - **Which one should you choose?** `ROW_NUMBER` for exactly one row, such as the newest order. `DENSE_RANK` for everybody with the Nth highest value. If you need only the value, add `DISTINCT`, or number each salary once, as before. `RANK` for places in a competition, where nobody is second after two winners.
-
-**Remember:**
-
-- `GROUP BY` returns one row for each group. A column in `SELECT` must be in the `GROUP BY` or inside an aggregate function.
-- `WHERE` filters rows before they are grouped, and `HAVING` filters the groups.
-- `ROW_NUMBER`, `RANK` and `DENSE_RANK` keep all rows and add a number. `PARTITION BY` says where the numbers start again, and `ORDER BY` says which row is number 1.
-- For equal values, `ROW_NUMBER` gives different numbers, `RANK` the same number and then a gap, and `DENSE_RANK` the same number without a gap.
-- Use `ROW_NUMBER` for exactly one row of each group and for deleting duplicates, and `DENSE_RANK` for the Nth highest value.
-- Calculate the number in a CTE or a subquery, and filter by it in the outer query, because `WHERE` runs before the number exists.
-- With `ROW_NUMBER`, end the `ORDER BY` with a unique column, or the result can change from run to run. With `RANK` and `DENSE_RANK`, don't, because it removes the ties.
 
 **Questions to try:**
 

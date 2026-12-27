@@ -1,6 +1,6 @@
 # Engineering interview guides
 
-A public repository of learning guides and interview books for software engineers. Each one is a Markdown file with a matching A4 book in PDF. The learning guide teaches a topic to somebody who needs it at work. The interview book is for quick preparation: a short explanation of each topic, one or two examples to run, and the usual questions with brief answers. When something needs more depth, it belongs in the learning guide.
+A public repository of learning guides and interview books for software engineers. Each one is a Markdown file with a matching A4 book in PDF. The learning guide teaches a topic to somebody who needs it at work. The interview book prepares for interviews: it is built from collected questions, makes the topics behind them clear, fundamentals first, and stops there. When something needs more depth, it belongs in the learning guide.
 
 ## Two kinds of documents
 
@@ -46,7 +46,7 @@ The owner reads each book and says what is unclear. Every such remark is about m
 1. Explain it to the owner in the conversation first, until it is clear.
 2. Rewrite the passage, and also the places that lead to it or sum it up.
 3. Find out why it was unclear, and look for the same weakness in the rest of the book.
-4. Add the lesson to both skills as a general rule, and to the reviews if they should have found it. If a rule for it exists already, make that one clearer instead of adding another.
+4. Find the principle behind the remark, and check that it also holds for a completely different topic. Then improve the skill that it concerns, or both, and the reviews if they should have found it. Make an existing rule clearer before you add one, and remove what it replaces. The skills are for any topic and any reader, so they contain no story about a remark, no names and no numbers from a single book.
 
 ## Rules that always hold
 

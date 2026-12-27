@@ -18,7 +18,7 @@ Go back to the list from section 3 and compare it with the finished text. If an 
 
 First read the guide yourself, as an experienced developer: Is it precise, and is the behaviour at run time correct? Does a simplification mislead? Take every number, version, default and "always": is there a source or a run behind it, and a link close to it? Is a local result presented as a general rule? Does the text still describe the output that is printed?
 
-**Look at each explanation of a measurement with suspicion.** Does the mechanism in the text really produce these numbers? In the async guide, the first explanation of the main experiment sounded right and was only half of the truth. A reviewer calculated that the numbers didn't fit, and one more run with counters inside the server showed the missing part.
+**Look at each explanation of a measurement with suspicion.** Does the mechanism in the text really produce these numbers? An explanation can sound right and be only half of the truth, so calculate whether the numbers fit. If they don't, run it again with more counters.
 
 **Check the code by running it.** Build and run every program again from the saved files, and compare the output with the guide. Compile the shorter pieces, too. Code that is wrong on purpose must fail in the way the text describes. Look at it as a senior reviewer would: names, disposal, cancellation, error handling, security. Readers copy it, so an example must not break a rule that another chapter teaches.
 

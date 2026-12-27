@@ -15,15 +15,15 @@ Write one complete learning guide about one topic. The reader is an engineer who
 
 **How to write** is decided by the writing standard in section 4. It applies to every new guide and every chapter that is rewritten.
 
-**There is no approved model at the moment.** The earlier guides were deleted in December 2026. The passage about `Task.WhenAll` in section 4 shows the voice, and section 5 shows the structure. Until this paragraph names a model, write one chapter first, with all its reviews and its PDF, and ask the user to approve it before you write the rest. When the user approves it, name it here.
+**No finished guide serves as a model yet.** The passage about `Task.WhenAll` in section 4 shows the voice, and section 5 shows the structure. Until this paragraph names a model, write one chapter first, with all its reviews and its PDF, and ask the user to approve it before you write the rest. When the user approves it, name it here.
 
 **A model for teaching isn't a source of facts.** Check each technical claim yourself against an authoritative source, and against the code or a run where that matters (section 3). If an earlier guide is wrong or outdated, write the correct version in the new guide, leave the old one alone, and report the difference when you deliver.
 
-The owner moved away from three earlier styles, and it helps to know why:
+Three styles look attractive and don't teach well:
 
 - **Compressed revision notes** with codes, short forms and a cheat sheet first. They only help someone who already knows the subject.
-- **Broad guides that cover a whole area**, such as all of AWS in one book. They touch everything and teach little. One topic per file is what works.
-- **One document for everything,** with teaching, interview preparation and revision in the same file. The parts got in each other's way.
+- **Broad guides that cover a whole area**, such as all of AWS in one book. They touch everything and teach little. Write one file for each topic.
+- **One document for everything,** with teaching, interview preparation and revision in the same file. The parts get in each other's way.
 
 ## 1. Settle the scope
 
@@ -66,7 +66,7 @@ Be complete inside your scope, and not across all of engineering.
 <!-- pending cross-reference: transactional outbox, System Design -->
 ```
 
-When you write a guide, search for such comments about its concepts. List the places in your report, so that the owner can decide to add the links.
+When you write a guide, search for such comments about its concepts. List the places in your report, so that the user can decide to add the links.
 
 ## 2. Find the repository
 
@@ -86,11 +86,11 @@ The order matters. Prose written before the experiments tends to describe what s
 
 **Research.** Prefer sources in this order: official documentation, standards and specifications, official source code, your own reproducible experiments, then reputable articles as a supplement. Use the source code when internals matter. Check the current version, limits, defaults and prices, because many articles repeat old ones. Note what each page supports, so that you can link it beside the claim. Look for behaviour that changed recently.
 
-**Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and the questions that people ask about it on the web. Real interview questions are useful for this too, because they show where understanding usually ends. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** The owner had to say this in December 2026, when the system design guide covered their own examples and little else.
+**Check the coverage.** Before you write the outline, compare your list of concepts with at least three known sources for the topic, such as the official documentation, a well-known book or course, and the questions that people ask about it on the web. Real interview questions are useful for this too, because they show where understanding usually ends. Write down what they cover and you don't, and decide for each point: a chapter, a paragraph, or left out with a reason. **Topics that the user names are examples, and never the complete list.** Find the rest yourself.
 
 Then look at `CURRICULUM.md`. If a missing concept has its own guide there, finished or planned, give it two or three lines at most. A comparison with other sources finds what is missing in this topic. It isn't a reason to bring in the neighbouring topics.
 
-**Run.** Build small programs for every experiment and every example whose result you print. Save the real output, and insert code and output into the document with a script, so nothing is retyped. Watch for surprises. In the async and await guide, the best teaching moments came from results nobody expected.
+**Run.** Build small programs for every experiment and every example whose result you print. Save the real output, and insert code and output into the document with a script, so nothing is retyped. Watch for surprises. Results that nobody expected are often the best teaching moments.
 
 Check what is installed, and prefer the real tool with its normal packages. Ask before you install software on the user's computer. When something can't be run that way, use the closest honest substitute and name it in Sources:
 
@@ -105,11 +105,11 @@ Check what is installed, and prefer the real tool with its normal packages. Ask 
 
 **With any simulator,** read its source for the behaviour you are about to teach. Say beside the experiment, and again in Sources, what it can't show. For AWS, that is often retries, permissions, duplicate deliveries, timing and scale.
 
-**Fallback only: AWS with .NET when NuGet is blocked.** Skip this if `dotnet restore` works, or if the topic doesn't need SDK calls. It worked in December 2026. Before you use it, compare the target framework, the constants and the package versions below with the current SDK project files, because they change.
+**Fallback only: AWS with .NET when NuGet is blocked.** Skip this if `dotnet restore` works, or if the topic doesn't need SDK calls. Before you use it, compare the target framework, the constants and the package versions below with the current SDK project files, because they change.
 
 1. Clone `aws/aws-sdk-net` from GitHub with a sparse checkout of `sdk/src/Core`, `sdk/src/Services/<Service>` and `extensions/src/AWSSDK.Extensions.Numerics`.
 2. The core also needs `System.IO.Hashing`. Take its source from `dotnet/runtime`, in the same major version that the SDK project file names.
-3. Write one small project file for each part, with the current target framework (`net10.0` at that time), the constants `NETSTANDARD` and `AWS_ASYNC_ENUMERABLES_API`, the `_bcl` folders left out, and analyzers turned off.
+3. Write one small project file for each part, with the current target framework the constants `NETSTANDARD` and `AWS_ASYNC_ENUMERABLES_API`, the `_bcl` folders left out, and analyzers turned off.
 4. Lambda event classes can be compiled from `aws/aws-lambda-dotnet` in the same way.
 
 The simulator is the same with or without NuGet: install `moto[server]` with pip in the experiment folder, start `moto_server` on a local port, and point `ServiceURL` at it with made-up credentials. If there is a proxy, exclude 127.0.0.1 from it.
@@ -126,12 +126,12 @@ Write like an experienced engineer who explains something to a colleague: natura
 
 ### Plain language
 
-Many readers use English as a second language. A sentence must be clear the first time. The owner couldn't follow a guide whose sentences were short, but clever. Test every paragraph:
+Many readers use English as a second language. A sentence must be clear the first time, and a short, clever sentence often isn't. Test every paragraph:
 
 - **Say it literally.** Write "the balancer still sends requests to the stopped server", and not "the balancer is loyal to a dead server". No idioms, wordplay or jokes.
 - **One new term in a paragraph.** Explain it at once, in everyday words. Never use a term that is explained later.
 - **Don't leave out steps.** If the reader must think "why?" or "how?" between two sentences, a sentence is missing. Being short isn't the same as being clear.
-- **Several reasons aren't equal.** When a "why?" has more than one, say first which one matters most, and then the others. Mention each fact at the place of its real reason: a reader who first meets the random GUID under "the key must be narrow" believes that its size is the problem. If a test can separate the reasons, run it and show both numbers.
+- **Several reasons aren't equal.** When a "why?" has more than one, say first which one matters most, and then the others. Mention each fact at the place of its real reason, or the reader remembers the wrong cause. If a test can separate the reasons, run it and show both numbers.
 - **Show a change inside a structure before you measure it.** For a page split, a hash table or a queue, draw the state before and after with a few small values, such as four letters on a page. A table of measurements proves that something happens, but it doesn't explain it.
 - **One new idea in a section.** Show what a thing is, alone, before you compare it with others. Begin with what the last section built, show why it isn't enough, and change one thing. Side facts, such as versions and rare settings, stand apart from the main explanation.
 - **Say which one is meant.** When two similar things are in use, such as a clustered and a nonclustered index, name the kind each time one is created, and show with a few real values what each contains. Otherwise, the reader applies what is true for one to the other.
@@ -234,7 +234,7 @@ For a topic where parts build on each other, such as system design, don't write 
 
 Never introduce a part that nothing in the story needs yet. Keep the numbers consistent from the first chapter to the last, and calculate them with a program. Show the picture of the system again when it changes, with the new part marked. The rules come together at the end. If two planned guides are halves of one story, write one guide.
 
-The owner rejected two system design guides in December 2026 because they were correct lists of concepts without this thread.
+Without this thread, even a correct guide is only a list of concepts.
 
 ### Build the mental model before the rules
 
@@ -257,9 +257,9 @@ The text needs only the answers that a careful reader would ask for here. Work t
 
 **Choose the form that shows the mechanism best:** a sequence diagram for who calls whom, a timeline for overlap and expiry, numbered objects (`OrderDb #2`) for identity, a small table for state before and after, an experiment for anything the reader might doubt. Use one when it explains more than a sentence would.
 
-**The real terms come first.** Explain with the real thing (rows, tasks, requests) wherever the reader can picture it. An everyday picture is for a mechanism that is hard to see otherwise. If the topic needs one, choose **one** that explains many of its rules, and stay with it through the whole guide. It never appears in a heading, a definition, a "Remember" bullet or the rules at a glance. For async and await, it was a restaurant: the waiter is a thread, the kitchen is the database, the order slip is a task. For scopes, it was a notebook with two pages: "already created here" and "to clean up". Introduce it with the first problem, show in a table what stands for what, and come back to it whenever a new rule appears.
+**The real terms come first.** Explain with the real thing (rows, tasks, requests) wherever the reader can picture it. An everyday picture is for a mechanism that is hard to see otherwise. If the topic needs one, choose **one** that explains many of its rules, and stay with it through the whole guide. It never appears in a heading, a definition, a "Remember" bullet or the rules at a glance. For async and await, a restaurant works: the waiter is a thread, the kitchen is the database, the order slip is a task. Introduce it with the first problem, show in a table what stands for what, and come back to it whenever a new rule appears.
 
-Test the picture against repetition, concurrency and failure first. Never let one thing in it stand for two opposite things: a "door" where waiters stand around and a "door" where nobody stands around confused a reader. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly. Many topics, such as SQL queries, need none.
+Test the picture against repetition, concurrency and failure first. Never let one thing in it stand for two opposite things. If it suggests something false, change it, or say where it stops being true. If no good picture exists, explain the mechanism directly. Many topics, such as SQL queries, need none.
 
 **Separate words that sound alike.** Much confusion comes from one word used for several moments. Name each moment when the reader first needs the difference, then use the words consistently. For a queue: sent, received, hidden, deleted. For RAG: indexed, retrieved, ranked, generated.
 
@@ -301,7 +301,7 @@ If the simple sentence is wrong, it isn't simpler. Find another simple sentence 
 - `Task.WhenAll` doesn't cancel the other operations when one fails.
 - `Task.Run` uses the thread pool. It doesn't promise a new or dedicated thread.
 
-**For every promise, say who enforces it, and when.** Look twice at words such as "can't", "always", "guaranteed", "safe" and "together". Is it the compiler, a check at start, the running program, the database, or only a habit of the team? And does it still hold in the next chapter? "You can't forget a dependency, because the code won't compile" was true for a constructor that the reader calls, and false as soon as a container calls it. "They share one database context, so they are saved together" mixes up sharing an object with one transaction. Both sentences passed several reviews. The test is to break the promise in a small program, and to look at when it fails, and how.
+**For every promise, say who enforces it, and when.** Look twice at words such as "can't", "always", "guaranteed", "safe" and "together". Is it the compiler, a check at start, the running program, the database, or only a habit of the team? And does it still hold in the next chapter? "You can't forget a dependency, because the code won't compile" was true for a constructor that the reader calls, and false as soon as a container calls it. "They share one database context, so they are saved together" mixes up sharing an object with one transaction. Such sentences pass a review easily. The test is to break the promise in a small program, and to look at when it fails, and how.
 
 **For a cloud service, name the condition with the claim.** The same sentence can be true for one setup and false for another, so say which kind of API, way of calling, runtime and package it is about. For a number, say whether it's a default, a quota that can be raised or a fixed limit. Describe retries separately for each way of calling: who tries again, how often, and where a failed event ends. Before you describe a failure, check whether the service prevents it by now. "A function that writes into its own bucket runs forever" was true for years, until Lambda began to stop such loops.
 
@@ -444,6 +444,7 @@ These are the rules for sentences and layout. The voice and the order of an expl
 - For analogies, follow "The real terms come first" in section 4.
 - Avoid dogma. Show when the usual rule is wrong. "A singleton that holds a transient service isn't always a bug" taught more than the rule.
 - No em dashes, no filler, no praise of the topic. Don't explain the same thing again in other words. A short reminder at the end of a long section is fine.
+- **Read the finished guide once with the question "what can go?"** Reviews only ask what is missing, so a guide grows with each of them. Cut a second example that doesn't show anything new, and everything that is said twice.
 - Length follows the learning objective and complexity of the topic, and there is no number of pages to reach or to stay below. Cover what the reader needs to understand the subject within its scope; do not cut necessary context or add material just to make the guide longer.
 - Never copy text from other guides or books. Learn from their structure and credit them.
 
@@ -471,7 +472,7 @@ topics/<area>/<topic>/
   <Name>-Interview-Book.pdf       for example Async-Await-Interview-Book.pdf
 ```
 
-The guides in an older layout were deleted in December 2026, and only Git still has them. Don't restore one or use it as a model unless the owner asks. When you move or rename a file, use `git mv`, and correct every link to it: search the whole repository for its file name.
+When you move or rename a file, use `git mv`, and correct every link to it: search the whole repository for its file name.
 
 Add the guide to `books.json`:
 
@@ -489,3 +490,7 @@ Add a row to the README under the heading for its area, and create that heading 
 ## 9. Review before the PDF
 
 When the draft is complete, read and follow [the review, build, and delivery procedure](references/review-build-deliver.md). It contains the required review record, technical and learner checks, PDF preview, and delivery steps. Load it at that stage so research and writing can stay focused.
+
+## When this skill is changed
+
+Feedback on one guide is an example of something more general. Find the reason behind it, and state it as a principle that also holds for a different topic and a different reader. Don't write down who said it, which guide it was, or its numbers. First look for the rule that should have prevented the problem, and make that one clearer. Remove whatever it replaces.
