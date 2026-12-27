@@ -95,7 +95,7 @@ The order that matters most: experiments, Markdown, coverage, technical review, 
 
 ## Status
 
-Two new interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, and SQL Server indexes and query tuning, in `topics/sql-server/indexes/`. All earlier books were deleted, so that new ones can be built cleanly with the updated writing guidelines in `skills/interview-ready/SKILL.md` and `skills/topic-guide-writer/SKILL.md`. Git history still holds the earlier versions.
+Three new interview books are finished: SQL Server queries and stored procedures, in `topics/sql-server/queries/`, SQL Server indexes and query tuning, in `topics/sql-server/indexes/`, and SQL Server transactions and locking, in `topics/sql-server/transactions/`. All earlier books were deleted, so that new ones can be built cleanly with the updated writing guidelines in `skills/interview-ready/SKILL.md` and `skills/topic-guide-writer/SKILL.md`. Git history still holds the earlier versions.
 
 `CURRICULUM.md` lists all books in groups by subject, for interview books and learning guides alike. When the owner names no topic, the next one is the first book with a ⭐ that isn't finished, from top to bottom. When all of those are finished, go on group by group. When a book is finished, set its status there, link it, and add it to the README with its PDF.
 

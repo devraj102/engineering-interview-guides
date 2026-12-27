@@ -13,6 +13,12 @@
       "pdf": "topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf",
       "compact": true,
       "layout": "interview"
+    },
+    {
+      "file": "topics/sql-server/transactions/sql-server-transactions-interview.md",
+      "pdf": "topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf",
+      "compact": true,
+      "layout": "interview"
     }
   ]
 }

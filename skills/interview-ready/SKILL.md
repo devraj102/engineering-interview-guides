@@ -76,6 +76,8 @@ Put questions together that ask the same thing in other words. Then ask what som
 | Asked by some, and easy once the fundamentals are clear | A few sentences or bullets where it belongs |
 | Rare | One short answer near the end, or nothing |
 
+**A topic that people often get wrong** has a heading of its own, however small it looks. Say what its name suggests, what really happens, with each case run, and what to write instead. A few sentences don't remove a wrong belief.
+
 **Order them for learning.** Begin with the problem that the technology solves and the fundamentals. Each topic uses only what came before it.
 
 **Use as few chapters as the topics allow.** Keep together what is understood together, and what is asked together. A new chapter is right when the subject changes, or when a hard idea needs room to become clear. It is wrong when it only gives a side topic more weight.
@@ -105,8 +107,9 @@ The questions may be difficult, but every explanation starts from zero. Assume a
 After a topic, the reader can say **why it exists, what it is, how it works, what goes wrong, and when to choose something else.** That is enough for most interview questions. How to get there:
 
 - **Start with a need,** in one or two sentences, and not with a definition.
-- **Teach one new idea at a time.** Show what a thing is before you compare it with others.
-- **Show it before you state the rule:** a few real rows, objects or steps. A picture helps where order or structure is the point.
+- **Say what a thing is before the first code that uses it:** a plain definition, and a situation of the running system in which it matters. Then the reader knows what to look for in the example.
+- **Teach one new idea at a time.** Related kinds, such as modes, levels or types, come one by one, each with its meaning and its situation. The table that compares them follows.
+- **Then show it, before you state the rules:** a few real rows, objects or steps. A picture helps where order or structure is the point.
 - **Give the reason with every rule.** If there are several reasons, say which one matters most.
 - **Explain every term when it first appears,** and every number that you print.
 - **When two similar things are in use, always say which one is meant.**
@@ -159,7 +162,7 @@ Use the growing problem only where a developer would really try the first idea. 
 
 Leave out a part that has no content for this topic.
 
-**Data for the examples** is in one file beside the document, such as `setup.sql`, and isn't printed. The document links to it with its GitHub address, because a local link doesn't work in a PDF, and lists the tables or objects by name. The file can be run again at any time. A database script has one database of its own: it drops it if it exists, creates it again, works only there, and stops if it can't.
+**Data for the examples** is in one file beside the document, such as `setup.sql`, and isn't printed. The document links to it with its GitHub address, because a local link doesn't work in a PDF, and lists the tables or objects by name. It shows the starting rows that the examples talk about, in small tables: a result such as "the price is back" means nothing without them. The file can be run again at any time. A database script has one database of its own: it drops it if it exists, creates it again, works only there, and stops if it can't.
 
 **The links between questions and answers** look like this:
 
@@ -193,4 +196,4 @@ When the draft is complete, follow [the review, build and delivery procedure](re
 
 ## When this skill is changed
 
-Feedback on one document is an example of something more general. Find the reason behind it, and state it as a principle that also holds for a different topic and a different reader. Don't write down who said it, which document it was, or its numbers. First look for the rule that should have prevented the problem, and make that one clearer. Remove whatever it replaces, because a skill that grows with every remark becomes unclear itself.
+Feedback on one document is an example of something more general. Find the reason behind it, and state it as a principle that also holds for a different topic and a different reader. Don't write down who said it, which document it was, or its numbers. Then check the whole of the current document against that principle, chapter by chapter, and not only the passage that was named. In the skill, first look for the rule that should have prevented the problem, and make that one clearer. Remove whatever it replaces, because a skill that grows with every remark becomes unclear itself.

@@ -12,6 +12,7 @@ A topic can have two books. The **learning guide** teaches it from the first pro
 | --- | --- |
 | SQL Server: queries and stored procedures | [Read](topics/sql-server/queries/sql-server-queries-interview.md), [PDF](topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf) |
 | SQL Server: indexes and query tuning | [Read](topics/sql-server/indexes/sql-server-indexes-interview.md), [PDF](topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf) |
+| SQL Server: transactions and locking | [Read](topics/sql-server/transactions/sql-server-transactions-interview.md), [PDF](topics/sql-server/transactions/SQL-Server-Transactions-Interview-Book.pdf) |
 
 [`CURRICULUM.md`](CURRICULUM.md) groups all planned topics by subject and marks the ones to read first with a ⭐.
 

@@ -58,7 +58,7 @@ When a reviewer asks for more, apply the same test: does the reader need it to u
 
 The senior questions are worth nothing if the explanation before them can't be followed. Give a general agent the role of the reader: a developer who is new to the topic, and whose first language isn't English. It reads from the printed text alone, changes nothing, and reports:
 
-- a term that is used before it's explained, or that is never explained
+- a term that is used before it's explained, or that is never explained, and code about something that the text hasn't yet described
 - a place where a step is missing, so that "why?" or "how?" stays open between two sentences
 - a sentence that has to be read twice
 - a section with more than one new idea, or a rule that comes before the data that shows it
@@ -68,7 +68,7 @@ The senior questions are worth nothing if the explanation before them can't be f
 - a question to try that needs something which comes only later
 - a bullet of the summary that can't be understood alone, that is new, or that is wrong without its condition
 
-At the end, it explains the main idea of each chapter in three sentences of its own, **without the technical terms**, and then answers the first question of each topic. It also answers each "why?" question of the book and names the most important reason. Compare all of it with the book. Where the explanation is wrong or empty, the chapter is unclear, so rewrite that passage and let a fresh reader try it again. If there are no agents, do this reading yourself, separately from the others, and say so when you deliver.
+At the end, it explains the main idea of each chapter in three sentences of its own, **without the technical terms**, and then answers the first question of each topic. For related kinds, such as modes or levels, it says in its own words what each one does and when it would choose it. It also answers each "why?" question of the book and names the most important reason. Compare all of it with the book. Where the explanation is wrong or empty, the chapter is unclear, so rewrite that passage and let a fresh reader try it again. If there are no agents, do this reading yourself, separately from the others, and say so when you deliver.
 
 ### Natural language
 
