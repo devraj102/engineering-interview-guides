@@ -121,6 +121,19 @@ Three rules for every explanation, all from a reader who couldn't follow one:
 - **Show a change inside a structure before you measure it.** For a page split, a hash table or a queue, draw the state before and after with a few small values, such as four letters on a page. A table of measurements proves that something happens, but it doesn't explain it.
 - **Say which one is meant.** When two similar things are in use, such as a clustered and a nonclustered index, name the kind each time one is created, and show with a few real values what each contains. Otherwise, the reader applies what is true for one to the other.
 
+### One new idea at a time
+
+The owner read three chapters whose sentences were simple, and still found them confusing: "70 percent good". Too many new ideas came too quickly. So check each chapter against these points:
+
+- **Each section teaches one new idea.** First show what the thing is, alone, and compare it with others only afterwards. A chapter that defined "composite index" in half a sentence and then compared two of them left the reader asking what it is.
+- **Begin with what the last chapter built,** show with a run why it isn't enough, and change one thing.
+- **Show the data before the rule.** A small table with real rows, as they are stored or as they arrive, comes before the plan, the numbers or the rule is explained. Print the rows that matter in bold.
+- **No side facts in the main text.** An exception, a version or a rare setting goes into the bullets or into "More questions, in short".
+- **The bullets complete the chapter.** They don't open new topics. Three to five are usually enough.
+- **Two separate topics are two chapters.** If the parts of a chapter have different causes and different solutions, split it. Otherwise, use small sections with clear headings.
+
+[A second model](references/model-chapter-steps.md) shows this, a chapter about composite indexes. The owner approved it in December 2026.
+
 ### What helps the reader to remember
 
 These points come from research on learning, read in December 2026:
@@ -217,7 +230,7 @@ In the chapter "Answers", the heading carries the target of the link:
 - Name the tempting wrong answer when there is one.
 - Rarer questions go into "More questions, in short", with answers of one to three sentences.
 
-**The model:** [references/model-chapter.md](references/model-chapter.md), a chapter on `GROUP BY`, `ROW_NUMBER`, `RANK` and `DENSE_RANK`. The owner approved its style in December 2026, and called it "what I am expecting". Read it before you write, and take the language and the amount of explanation from it. Take its structure only for topics of the same kind, and check the facts again.
+**The model:** [references/model-chapter.md](references/model-chapter.md), a chapter on `GROUP BY`, `ROW_NUMBER`, `RANK` and `DENSE_RANK`. The owner approved its style in December 2026, and called it "what I am expecting". Read it before you write, and take the language and the amount of explanation from it. The size of the steps comes from the second model. Take its structure only for topics of the same kind, and check the facts again.
 
 ### The language
 

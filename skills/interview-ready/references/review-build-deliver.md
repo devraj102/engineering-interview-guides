@@ -50,6 +50,7 @@ The senior questions are worth nothing if the explanation before them can't be f
 - a term that is used before it's explained, or that is never explained
 - a place where a step is missing, so that "why?" or "how?" stays open between two sentences
 - a sentence that has to be read twice
+- a section with more than one new idea, or a rule that comes before the data that shows it
 - an answer that needs knowledge which the chapter didn't give
 - a comparison that misleads, or that appears in an answer to say aloud
 - a request that doesn't follow from the one before, or a heading that names a part of the method, such as "The problem"

@@ -4,7 +4,7 @@
 
 Last updated: 27 December 2026
 
-Each chapter explains one topic briefly, shows it with queries that you can run, and ends with a few questions to try. The answers are in chapter 14.
+Each chapter explains one topic briefly, shows it with queries that you can run, and ends with a few questions to try. The answers are in chapter 15.
 
 <!-- toc -->
 
@@ -19,39 +19,46 @@ Each chapter explains one topic briefly, shows it with queries that you can run,
 - [3. Covering indexes](#3-covering-indexes)
   - [INCLUDE: no more lookups](#include-no-more-lookups)
   - [What you must know about covering indexes](#what-you-must-know-about-covering-indexes)
-- [4. The order of the columns in an index](#4-the-order-of-the-columns-in-an-index)
+- [4. Composite indexes](#4-composite-indexes)
+  - [Two columns in the key](#two-columns-in-the-key)
+  - [Which column comes first?](#which-column-comes-first)
   - [Which queries can use the index?](#which-queries-can-use-the-index)
-  - [What you must know about column order](#what-you-must-know-about-column-order)
+  - [What you must know about composite indexes](#what-you-must-know-about-composite-indexes)
 - [5. When SQL Server can't use an index](#5-when-sql-server-cant-use-an-index)
-  - [Implicit conversion: the hidden function](#implicit-conversion-the-hidden-function)
-  - [What you must know about sargable conditions](#what-you-must-know-about-sargable-conditions)
-- [6. Filtered indexes](#6-filtered-indexes)
+  - [Leave the column alone](#leave-the-column-alone)
+  - [LIKE: the beginning must be known](#like-the-beginning-must-be-known)
+  - [What you must know about unused indexes](#what-you-must-know-about-unused-indexes)
+- [6. Implicit conversion](#6-implicit-conversion)
+  - [What the letter N changes](#what-the-letter-n-changes)
+  - [Where it comes from](#where-it-comes-from)
+  - [What you must know about implicit conversion](#what-you-must-know-about-implicit-conversion)
+- [7. Filtered indexes](#7-filtered-indexes)
   - [Unique, but only for some rows](#unique-but-only-for-some-rows)
   - [What you must know about filtered indexes](#what-you-must-know-about-filtered-indexes)
-- [7. Execution plans](#7-execution-plans)
+- [8. Execution plans](#8-execution-plans)
   - [The three kinds of joins in a plan](#the-three-kinds-of-joins-in-a-plan)
   - [Estimated or actual plan](#estimated-or-actual-plan)
   - [What you must know about plans](#what-you-must-know-about-plans)
-- [8. Statistics](#8-statistics)
+- [9. Statistics](#9-statistics)
   - [Where the estimate comes from](#where-the-estimate-comes-from)
   - [When statistics are updated](#when-statistics-are-updated)
   - [What you must know about statistics](#what-you-must-know-about-statistics)
-- [9. Parameter sniffing](#9-parameter-sniffing)
+- [10. Parameter sniffing](#10-parameter-sniffing)
   - [Five ways to fix parameter sniffing](#five-ways-to-fix-parameter-sniffing)
   - [What newer versions do](#what-newer-versions-do)
   - [What you must know about parameter sniffing](#what-you-must-know-about-parameter-sniffing)
-- [10. What indexes cost](#10-what-indexes-cost)
+- [11. What indexes cost](#11-what-indexes-cost)
   - [Which indexes does nobody use?](#which-indexes-does-nobody-use)
   - [Which indexes are missing?](#which-indexes-are-missing)
   - [What you must know about the cost of indexes](#what-you-must-know-about-the-cost-of-indexes)
-- [11. Fragmentation and maintenance](#11-fragmentation-and-maintenance)
+- [12. Fragmentation and maintenance](#12-fragmentation-and-maintenance)
   - [Reorganize or rebuild](#reorganize-or-rebuild)
   - [What you must know about index maintenance](#what-you-must-know-about-index-maintenance)
-- [12. Reports on millions of rows](#12-reports-on-millions-of-rows)
+- [13. Reports on millions of rows](#13-reports-on-millions-of-rows)
   - [Columnstore indexes](#columnstore-indexes)
   - [Other ways for large tables](#other-ways-for-large-tables)
   - [What you must know about reports](#what-you-must-know-about-reports)
-- [13. Tuning a slow query, step by step](#13-tuning-a-slow-query-step-by-step)
+- [14. Tuning a slow query, step by step](#14-tuning-a-slow-query-step-by-step)
   - [Step 1: ask, and find the query](#step-1-ask-and-find-the-query)
   - [Step 2: is it running or waiting?](#step-2-is-it-running-or-waiting)
   - [Step 3: measure and read the plan](#step-3-measure-and-read-the-plan)
@@ -59,9 +66,9 @@ Each chapter explains one topic briefly, shows it with queries that you can run,
   - [Step 5: check and watch](#step-5-check-and-watch)
   - [Which cause, which fix?](#which-cause-which-fix)
   - [What you must know about tuning](#what-you-must-know-about-tuning)
-- [14. Answers](#14-answers)
-- [15. More questions, in short](#15-more-questions-in-short)
-- [16. Everything to remember](#16-everything-to-remember)
+- [15. Answers](#15-answers)
+- [16. More questions, in short](#16-more-questions-in-short)
+- [17. Everything to remember](#17-everything-to-remember)
 - [Sources](#sources)
   - [Where the questions come from](#where-the-questions-come-from)
   - [Technical facts](#technical-facts)
@@ -75,7 +82,7 @@ We work for an online shop. It has grown to a million orders, and queries that w
 
 **How to practise:** at the end of a chapter, try the questions yourself first. Then click the question to see the answer. Come back after a few days, and do it again without the book. Trying to remember helps much more than reading twice.
 
-**The data:** run [setup.sql](https://github.com/devraj102/engineering-interview-guides/blob/main/topics/sql-server/indexes/setup.sql) on a test server with SQL Server 2022 or later, for example with the free Developer or Express edition. Only question 9.1 needs version 2025. It creates the database `InterviewShopLarge` and these tables with their data. It needs less than a minute on a normal computer, and about 300 MB on the disk. Run it again before each chapter: it drops the old database, and you have fresh data without the indexes of the last chapter. Run your queries in `InterviewShopLarge`, too. The word `GO` in the examples isn't SQL. It tells Management Studio to send everything above it first, and the part between two of them is called a **batch**.
+**The data:** run [setup.sql](https://github.com/devraj102/engineering-interview-guides/blob/main/topics/sql-server/indexes/setup.sql) on a test server with SQL Server 2022 or later, for example with the free Developer or Express edition. Only question 10.1 needs version 2025. It creates the database `InterviewShopLarge` and these tables with their data. It needs less than a minute on a normal computer, and about 300 MB on the disk. Run it again before each chapter: it drops the old database, and you have fresh data without the indexes of the last chapter. Run your queries in `InterviewShopLarge`, too. The word `GO` in the examples isn't SQL. It tells Management Studio to send everything above it first, and the part between two of them is called a **batch**.
 
 | Table | Columns | Good to know |
 | --- | --- | --- |
@@ -158,7 +165,7 @@ This is why an index stays fast when the table grows. One page of the upper leve
 - **A seek goes directly to the first matching entry, and a scan reads all entries.** A seek is better for a few rows. If you need most of the table, a scan is the right choice.
 - **An index helps `WHERE`, `JOIN` and `ORDER BY`.** It finds the rows of a condition and the partner rows of a join, and it delivers rows that are already sorted.
 - **It also helps with ranges.** The leaf pages are linked with each other. For `CustomerId BETWEEN 100 AND 150`, SQL Server finds the first entry and reads on from there.
-- **An index has a price.** It needs space, and every `INSERT` and `DELETE` and many `UPDATE` statements must change it, too. Chapter 10 shows how much.
+- **An index has a price.** It needs space, and every `INSERT` and `DELETE` and many `UPDATE` statements must change it, too. Chapter 11 shows how much.
 - **The optimizer decides.** This is the part of SQL Server that makes the plan. It compares the estimated cost of several plans and takes a cheap one, so an index that exists isn't always used.
 - **SQL Server creates some indexes itself,** for each primary key and each `UNIQUE` constraint. A foreign key, which is a column that points to a row of another table, doesn't get one, although joins often need it. Without this index, each delete of a customer must also scan `Orders` to check that no order is left.
 
@@ -222,7 +229,7 @@ The key of the clustered index is copied into every nonclustered index, so it ma
 
 - **It is narrow.** Its bytes are repeated in every index. An `int` needs 4 bytes, and a `datetime2` needs up to 8.
 - **It is unique.** Otherwise, SQL Server adds a hidden number, the **uniqueifier**, to rows with the same key.
-- **It always grows,** like an `IDENTITY` column, for which SQL Server counts the numbers itself. New rows then go to the end of the table. If a new row belongs in a full page in the middle, SQL Server must move about half of this page to a new one. This is a **page split**, and chapter 11 shows what it does. A **GUID** (`uniqueidentifier`) is the usual bad example: its values are random, so new rows belong everywhere in the table. It also needs 16 bytes, but this is the smaller problem. Question 2.2 measures both.
+- **It always grows,** like an `IDENTITY` column, for which SQL Server counts the numbers itself. New rows then go to the end of the table. If a new row belongs in a full page in the middle, SQL Server must move about half of this page to a new one. This is a **page split**, and chapter 12 shows what it does. A **GUID** (`uniqueidentifier`) is the usual bad example: its values are random, so new rows belong everywhere in the table. It also needs 16 bytes, but this is the smaller problem. Question 2.2 measures both.
 - **It never changes.** If it changes, the row must move, and every nonclustered index must be updated.
 
 An `int` or `bigint` with `IDENTITY` has all four.
@@ -361,85 +368,149 @@ We didn't have to include `OrderId`. It is the clustered key, so it is in every 
 - [3.1 The support team also wants to see the status. What do you change?](#answer-3-1)
 - [3.2 Why not put all columns into the key instead of `INCLUDE`?](#answer-3-2)
 
-## 4. The order of the columns in an index
+## 4. Composite indexes
 
-The page of the big dealer now shows 125,000 orders, and nobody wants to scroll through them. So the support team asks for the orders since 1 October, with the newest first. The condition has two columns now, so we need a **composite index**, which is an index with several key columns. But which one comes first? The page is the same for all customers, so we test it with customer 4711 again.
+The support page is fast now, even for the big dealer. Then the sales manager comes with a new request: "I'm meeting this customer tomorrow. Please show me its large orders, all above 490, with the largest first."
 
-We try both, and use a hint to compare them:
-
-```sql
-CREATE INDEX IX_Date_Customer ON Orders (OrderDate, CustomerId) INCLUDE (Amount);
-CREATE INDEX IX_Customer_Date ON Orders (CustomerId, OrderDate) INCLUDE (Amount);
-```
-
-First, the date in front:
+The index of chapter 3 already contains everything that this query needs, so we try it:
 
 ```sql
+CREATE INDEX IX_Orders_CustomerId ON Orders (CustomerId)
+INCLUDE (OrderDate, Amount);
+GO
 SELECT   OrderId, OrderDate, Amount
-FROM     Orders WITH (INDEX (IX_Date_Customer))
-WHERE    CustomerId = 4711 AND OrderDate >= '2026-10-01'
-ORDER BY OrderDate DESC;
+FROM     Orders
+WHERE    CustomerId = 1 AND Amount > 490
+ORDER BY Amount DESC;
 ```
 
 ```text
-Plan                                          Rows read  Rows
---------------------------------------------  ---------  ----
-Index Seek  IX_Date_Customer                     81,280     1
+Plan                                          Rows read   Rows
+--------------------------------------------  ---------  -----
+Sort                                                  -  2,041
+  Index Seek  IX_Orders_CustomerId              125,000  2,041
 
-Logical reads: 277
+Logical reads: 422
 ```
 
-And now the customer in front:
+There is no lookup, but SQL Server read all 125,000 orders of this customer to find 2,041. To see why, we look into the leaf pages of the index:
+
+| CustomerId | OrderId | Amount (included) |
+| --- | --- | --- |
+| 1 | 8 | 306 |
+| 1 | 16 | 112 |
+| 1 | 24 | 408 |
+| 1 | 32 | 214 |
+
+The amounts are there, but they aren't sorted. An amount above 490 can be anywhere in this list. So SQL Server has to check every order of the customer.
+
+**Before you read on:** how should this list be sorted, so that SQL Server can go directly to the large orders?
+
+### Two columns in the key
+
+We put `Amount` into the key, after `CustomerId`:
+
+```sql
+CREATE INDEX IX_Customer_Amount ON Orders (CustomerId, Amount)
+INCLUDE (OrderDate);
+```
+
+An index with two or more key columns is called a **composite index**. It is sorted by the first column. Rows with the same value there are sorted by the second one:
+
+| CustomerId | Amount | OrderId |
+| --- | --- | --- |
+| 1 | 490 | 999560 |
+| **1** | **492** | **1536** |
+| **1** | **492** | **3496** |
+| **...** | **...** | **...** |
+| **1** | **498** | **999984** |
+| 2 | 62 | 899946 |
+
+Now all large orders of customer 1 are next to each other. SQL Server goes to the first one and stops after the last one. We run the same query again:
 
 ```sql
 SELECT   OrderId, OrderDate, Amount
-FROM     Orders WITH (INDEX (IX_Customer_Date))
-WHERE    CustomerId = 4711 AND OrderDate >= '2026-10-01'
-ORDER BY OrderDate DESC;
+FROM     Orders
+WHERE    CustomerId = 1 AND Amount > 490
+ORDER BY Amount DESC;
 ```
 
 ```text
-Plan                                          Rows read  Rows
---------------------------------------------  ---------  ----
-Index Seek  IX_Customer_Date                          1     1
+Plan                                          Rows read   Rows
+--------------------------------------------  ---------  -----
+Index Seek  IX_Customer_Amount                    2,041  2,041
 
-Logical reads: 3
+Logical reads: 11
 ```
 
-Both are index seeks, and both return the same row. But the first one read 81,280 rows to find it, and the second one read only this row. The picture shows why:
+It read 2,041 rows and returned 2,041. The Sort step is gone, too. The entries are already sorted by amount, so SQL Server only has to read them backwards.
 
-![The same entries in two different orders](images/column-order.svg)
+### Which column comes first?
 
-*With the customer first, the matching entries are next to each other. With the date first, they are spread over all orders since 1 October.*
+What happens if we write the same two columns the other way round? We create this index, too, and use a hint, so that SQL Server takes it:
 
-An index is sorted by the first column, and only rows with the same value there are sorted by the second one. `CustomerId = 4711` selects one block, and inside this block the dates are sorted. `OrderDate >= '2026-10-01'` selects a long range, and inside this range the customers are mixed. So the rule is: **columns with `=` come first, and the column with a range (`>`, `<`, `BETWEEN`) comes after them.**
+```sql
+CREATE INDEX IX_Amount_Customer ON Orders (Amount, CustomerId)
+INCLUDE (OrderDate);
+GO
+SELECT   OrderId, OrderDate, Amount
+FROM     Orders WITH (INDEX (IX_Amount_Customer))
+WHERE    CustomerId = 1 AND Amount > 490
+ORDER BY Amount DESC;
+```
+
+```text
+Plan                                          Rows read   Rows
+--------------------------------------------  ---------  -----
+Index Seek  IX_Amount_Customer                   18,368  2,041
+
+Logical reads: 66
+```
+
+This is a seek, too, but it read 18,368 rows. The index is now sorted by the amount first:
+
+| Amount | CustomerId | OrderId |
+| --- | --- | --- |
+| 491 | 3 | 755593 |
+| ... | ... | ... |
+| **492** | **1** | **1536** |
+| ... | ... | ... |
+| 492 | 15 | 873246 |
+| ... | ... | ... |
+| **494** | **1** | **1152** |
+
+SQL Server goes to the first amount above 490. From there, it reads the large orders of **all** customers, and keeps only those of customer 1.
+
+This gives us the rule: **first the column with `=`, then the column with a range.** A range is a condition such as `>`, `<` or `BETWEEN`.
+
+- `CustomerId = 1` leaves one block of entries, and inside it, the amounts are sorted.
+- `Amount > 490` leaves many different amounts, and the customers are sorted only inside each of them.
 
 ### Which queries can use the index?
 
-Our index is on `(CustomerId, OrderDate)`. Think of a phone book, which is sorted by last name and then by first name. You find all people named Miller quickly, but not all people named Anna.
+A phone book is sorted in the same way: by last name, and then by first name. You find everybody called Miller quickly. To find everybody called Anna, you have to read the whole book.
 
-| Condition | Can it seek? | Why |
+This is what our index on `(CustomerId, Amount)` can do:
+
+| Condition | Can it seek? | In the phone book |
 | --- | --- | --- |
-| `CustomerId = 4711` | Yes | It is the first column |
-| `CustomerId = 4711 AND OrderDate >= '2026-10-01'` | Yes, with both columns | One block, sorted by date |
-| `OrderDate >= '2026-10-01'` | No, only a scan | The first column is missing, so the dates are spread over the whole index |
-| `CustomerId > 4711 AND OrderDate >= '2026-10-01'` | Only with `CustomerId` | The dates are sorted only inside one customer, and here there are many customers |
+| `CustomerId = 1` | Yes | All Millers |
+| `CustomerId = 1 AND Amount > 490` | Yes, by both columns | All Millers with a first name after M |
+| `Amount > 490` | No | All first names after M |
 
-The order in which you write the conditions in `WHERE` doesn't matter. Only the order in the index does.
+### What you must know about composite indexes
 
-### What you must know about column order
-
-- **An index can also replace the sort.** Our query has `ORDER BY OrderDate DESC`, and the plan has no Sort step, because the entries of one customer are already sorted by date. SQL Server can read them backwards. If the range and the sort use two different columns, the index can serve only one of them completely, and question 4.3 compares both ways.
-- **"The most selective column first" is a common answer, but it isn't the rule.** Selective means that a value returns few rows. If all columns are used with `=`, the query reads the same rows in either order. Then put the column first that other queries also use alone. A range column comes after them, even if it is very selective.
-- **One index can serve several queries.** An index on `(CustomerId, OrderDate)` also answers queries with only `CustomerId`. So a second index on `CustomerId` alone is usually not needed.
-- **Look at "Rows read" and not only at the word "Seek".** The first plan above was a seek, too, and it read 81,280 rows for one result. In Management Studio, compare "Number of Rows Read" with "Actual Number of Rows" in the properties of the step.
-- **Two indexes with one column each don't replace one index with both.** SQL Server can combine them, but it usually uses one and checks the other condition in the table.
+- **The order in the `WHERE` doesn't matter.** You can write `Amount > 490 AND CustomerId = 1`, too. Only the order in the index counts.
+- **One index can serve several queries.** An index on `(CustomerId, Amount)` also helps queries with only `CustomerId`. So you usually don't need a second index on `CustomerId` alone.
+- **A seek isn't always good.** Our last plan was a seek, and it read nine times as many rows as it returned. So compare "Number of Rows Read" with "Actual Number of Rows" in the properties of the step.
+- **"The most selective column first" is a common answer, but it isn't the rule.** Selective means that a value returns few rows. If both columns are used with `=`, the query reads the same rows in either order. Then put the column first that other queries use alone.
 
 **Remember:**
 
-- An index is sorted by its first column, then by the second, and so on. Without a condition on the first column, there is no seek.
-- Columns with `=` come first, then the column with a range or the column for the sort.
-- If the columns with `=` come first and the sort column follows, the rows come out of the index already sorted.
+- A composite index has several key columns. It is sorted by the first one, then by the second.
+- Without a condition on the first column, there is no seek.
+- First the columns with `=`, then the column with a range or the column for the sort.
+- If the index has the order that the query asks for, no Sort is needed.
 - A seek can still read far too many rows. Compare the rows read with the rows returned.
 
 **Questions to try:**
@@ -450,7 +521,7 @@ The order in which you write the conditions in `WHERE` doesn't matter. Only the 
 
 ## 5. When SQL Server can't use an index
 
-Accounting wants the total of all orders in November 2026. We remember the lesson of chapter 3, and create an index that covers this query. Then we write the condition in the way that seems natural:
+Accounting wants the total of all orders in November 2026. The query needs the date and the amount, so we create an index that covers it. Then we write the condition in the way that seems natural:
 
 ```sql
 CREATE INDEX IX_Orders_OrderDate ON Orders (OrderDate) INCLUDE (Amount);
@@ -469,9 +540,26 @@ Stream Aggregate                                      -       1
 Logical reads: 2,851
 ```
 
-The Stream Aggregate only adds up the amounts. The seek is missing: SQL Server uses our index, but with a scan of all one million entries. The index is sorted by `OrderDate`, and not by `YEAR(OrderDate)`. SQL Server doesn't know where the rows with `MONTH(...) = 11` are, so it must calculate both functions for every row.
+The Stream Aggregate only adds up the amounts. The important line is the one below it: SQL Server uses our index, but with a scan. It read all one million entries to find 36,641.
 
-We write the same condition as a range, and leave the column alone:
+The leaf pages show why. The index contains only the first column of this table. The month isn't stored anywhere:
+
+| OrderDate (in the index) | MONTH(OrderDate) (not in the index) |
+| --- | --- |
+| 2025-01-31 23:59 | 1 |
+| 2025-02-01 00:00 | 2 |
+| ... | ... |
+| 2025-11-01 00:00 | 11 |
+| ... | ... |
+| 2026-11-01 00:00 | 11 |
+
+We ask for a month, but the index is sorted by the date. So SQL Server takes every entry, calculates its year and its month, and compares them.
+
+**Before you read on:** how can you ask for November 2026 without a function on `OrderDate`?
+
+### Leave the column alone
+
+November 2026 is also a range of dates: from 1 November up to 1 December, but without 1 December itself:
 
 ```sql
 SELECT SUM(Amount) AS Total
@@ -488,11 +576,52 @@ Stream Aggregate                                      -       1
 Logical reads: 108
 ```
 
-It returns the same total, and reads only the rows of November. A condition that can be used for a seek is called **sargable**, from "search argument". The rule is: **leave the column alone on its side of the comparison, and do the calculation on the other side.**
+The total is the same. But now we ask for dates, and the index is sorted by dates. SQL Server goes directly to 1 November, and reads only the 36,641 entries that it needs.
 
-### Implicit conversion: the hidden function
+A condition that SQL Server can use for a seek is called **sargable**. The word comes from "search argument". The rule is: **leave the column alone, and do the calculation on the other side.**
 
-The support team searches for an order by its number, and there is a unique index on it. One application finds the order at once, and another one needs a long time. The only difference is one letter:
+| Not sargable | Sargable |
+| --- | --- |
+| `YEAR(OrderDate) = 2026` | `OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'` |
+| `DATEADD(day, 7, OrderDate) >= @Today` | `OrderDate >= DATEADD(day, -7, @Today)` |
+| `Amount * 1.2 > 100` | `Amount > 100 / 1.2` |
+
+A function on the other side is no problem. SQL Server calculates `DATEADD(day, -7, @Today)` once, and then seeks to the result.
+
+### LIKE: the beginning must be known
+
+Text in an index is sorted from the first letter on, as in the phone book. You quickly find all names that begin with "Mil". To find all names that end with "ler", you have to read the whole book.
+
+| Condition | Can it seek? |
+| --- | --- |
+| `OrderNumber LIKE 'SO-05%'` | Yes, the beginning is known |
+| `OrderNumber LIKE '%0000'` | No, the beginning is unknown |
+| `LEFT(OrderNumber, 5) = 'SO-05'` | No, there is a function on the column. Write `LIKE 'SO-05%'` |
+
+### What you must know about unused indexes
+
+- **"There is an index, but SQL Server doesn't use it. Why?"** First look for a function or a calculation on the column. Then check these causes: the first column of the index isn't in the condition (chapter 4), there are too many lookups (chapter 3), the types are different (chapter 6), or SQL Server expects a wrong number of rows (chapter 9).
+- **Sometimes a scan is right.** If the query needs a large part of the table, or if the table is small, a scan costs less than a seek with many lookups.
+- **`CAST(OrderDate AS date)` is an exception.** SQL Server knows this case and turns it into a range, so it can seek. A range that you write yourself is still the safer way.
+
+**Remember:**
+
+- A condition is sargable if SQL Server can use it for a seek. A function or a calculation on the column prevents this.
+- Leave the column alone, and move the calculation to the other side.
+- For a month or a year, write a range with `>=` and `<`.
+- `LIKE 'abc%'` can seek, and `LIKE '%abc'` can't.
+- Other reasons for an unused index: no condition on its first column, too many lookups, different types, a wrong estimate of the number of rows, or a small table.
+
+**Questions to try:**
+
+- [5.1 Rewrite `DATEADD(day, 7, OrderDate) >= '2026-11-26'`, and compare the reads.](#answer-5-1)
+- [5.2 Support wants to search by the last digits of the order number. Could a column of its own help?](#answer-5-2)
+
+## 6. Implicit conversion
+
+The support team uses two applications to find an order by its number. The first one shows the order at once. The second one needs a long time, although it runs the same query on the same table. There is an index on the order number, and nobody has written a function around the column.
+
+This is the query of the fast application:
 
 ```sql
 CREATE UNIQUE INDEX UX_Orders_OrderNumber ON Orders (OrderNumber);
@@ -510,6 +639,8 @@ Nested Loops                                          -     1
 Logical reads: 6
 ```
 
+And this is the slow one:
+
 ```sql
 SELECT OrderId, Amount FROM Orders WHERE OrderNumber = N'SO-0500000';
 ```
@@ -524,44 +655,58 @@ Nested Loops                                          -     1
 Logical reads: 2,982
 ```
 
-The column is a `varchar`, and `N'...'` is an `nvarchar`, a string for all languages. SQL Server can only compare two values of the same type, so it converts one of them. By rule, `varchar` is converted to `nvarchar`, because characters could be lost in the other direction. So it converts the **column**, in every row. This is an **implicit conversion**: nobody wrote it, but it works like a function around the column. The plan shows a yellow warning sign for it.
+The only difference is the letter `N`. With it, SQL Server reads all one million entries of the index to find one order.
 
-The scan happens with the older SQL collations, and our column has one. A **collation** is the set of rules for comparing strings, and the names of the old ones begin with `SQL_`. With a newer Windows collation, the column is converted, too, but SQL Server can still seek, only more slowly.
+### What the letter N changes
 
-In .NET, this happens easily, because a string parameter is `nvarchar` by default. Set the type of the parameter to `varchar`, as question 5.2 shows.
+There are two types for text in SQL Server. `varchar` needs less space, and `nvarchar` can store the characters of all languages. The `N` makes our value an `nvarchar`:
 
-### What you must know about sargable conditions
+| Side | Text | Type |
+| --- | --- | --- |
+| The column | `OrderNumber` | `varchar` |
+| The value | `N'SO-0500000'` | `nvarchar` |
 
-| Can't seek | Write this |
-| --- | --- |
-| `YEAR(OrderDate) = 2026` | `OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'` |
-| `DATEADD(day, 7, OrderDate) >= @Today` | `OrderDate >= DATEADD(day, -7, @Today)` |
-| `Amount * 1.2 > 100` | `Amount > 100 / 1.2` |
-| `LEFT(OrderNumber, 5) = 'SO-05'` | `OrderNumber LIKE 'SO-05%'` |
-| `OrderNumber LIKE '%0000'` | No simple way; see question 5.3 |
+This is what happens then:
 
-- **`LIKE 'SO-05%'` can seek, and `LIKE '%0000'` can't.** An index is sorted from the first letter on. If the beginning is unknown, SQL Server has to look at every entry.
-- **`CAST(OrderDate AS date)` is an exception.** SQL Server knows this case and turns it into a range, so it can seek. The range is safer, because it always works and gives better row estimates.
-- **`OR` between two columns needs an index for each of them.** If one is missing, SQL Server scans the table, because the rows of this condition can be anywhere.
-- **Sometimes a scan is right.** If the condition returns a large part of the table, or if the table is small, a scan costs less than many lookups.
-- **Other reasons for an unused index:** the first column of the index isn't in the condition (chapter 4), there are too many lookups (chapter 3), or SQL Server expects a wrong number of rows (chapter 8).
-- **Don't start with an index hint.** It hides the reason, and it stays in the code when the data has changed. First find out why SQL Server chose another plan.
+1. SQL Server can compare two values only if they have the same type. So it must convert one side.
+2. The rule is that `varchar` becomes `nvarchar`. In the other direction, characters could be lost.
+3. The `varchar` side is our **column**. So SQL Server converts the order number of every row.
+
+This is called an **implicit conversion**, because nobody wrote it. For the index, it is the same problem as in chapter 5. SQL Server runs the query as if we had written a function around the column:
+
+```sql
+WHERE CONVERT(nvarchar(20), OrderNumber) = N'SO-0500000'
+```
+
+The solution is simple: **use the same type as the column.** Here, this means the value without `N`.
+
+### Where it comes from
+
+Few developers write `N` by mistake. These are the usual places:
+
+- **An application in .NET.** A string is sent as `nvarchar` if you don't set the type of the parameter. Question 6.1 shows how to set it.
+- **A parameter of a procedure** that has another type than the column.
+- **A join** between two tables that store the same value in different types.
+
+### What you must know about implicit conversion
+
+- **How do you find it?** The actual plan shows a yellow warning sign, and its details contain the word `CONVERT_IMPLICIT`.
+- **It is only a problem if the column is converted.** If SQL Server converts the value, it does so once, and the seek still works. Question 6.2 shows an example.
+- **`varchar` and `nvarchar` don't always end in a scan.** This depends on the **collation**, the rules by which the column compares text. With the older ones, whose names begin with `SQL_`, you get a scan, as here. With a newer Windows collation, SQL Server can still seek, only more slowly.
 
 **Remember:**
 
-- A condition is sargable if SQL Server can use it for a seek. A function or a calculation on the column prevents this.
-- Leave the column alone, and move the calculation to the other side. For dates, write a range with `>=` and `<`.
-- If a `varchar` column is compared with an `nvarchar` value, SQL Server converts the column, and often has to scan. Use the same type as the column.
-- `LIKE 'abc%'` can seek, and `LIKE '%abc'` can't.
-- Other reasons for an unused index: no condition on its first column, too many lookups, a wrong estimate of the number of rows, or a small table.
+- If two sides of a comparison have different types, SQL Server converts one of them. This is an implicit conversion.
+- If it converts the column, it often has to scan the index.
+- A `varchar` column compared with an `nvarchar` value is the usual case. In .NET, set the type of the parameter.
+- Use the same type for the column, the parameter and the columns of a join.
 
 **Questions to try:**
 
-- [5.1 Rewrite `DATEADD(day, 7, OrderDate) >= '2026-11-26'`, and compare the reads.](#answer-5-1)
-- [5.2 The slow search comes from a .NET application. How do you fix it?](#answer-5-2)
-- [5.3 Support wants to search by the last digits of the order number. Could a column of its own help?](#answer-5-3)
+- [6.1 The slow search comes from a .NET application. How do you fix it?](#answer-6-1)
+- [6.2 `CustomerId` is an `int`. Is `WHERE CustomerId = '4711'` slow?](#answer-6-2)
 
-## 6. Filtered indexes
+## 7. Filtered indexes
 
 The warehouse has heard about the fast pages, too. Its screen shows all open orders and refreshes every few seconds. There are 2,000 open orders among a million. An index on `Status` would help, but it would contain all one million orders, although nobody searches for the shipped ones. We can index only the rows that we need, with a `WHERE` in the index:
 
@@ -618,7 +763,7 @@ A filtered index can also be unique. Then it is a rule for a part of the table. 
 
 - **When is it a good choice?** If queries always ask for the same small part of the table: open orders, active users, rows that aren't processed yet.
 - **The condition of the query must match the filter.** SQL Server uses the index only if it is sure that the filter contains all rows that the query needs.
-- **A parameter is a trap.** SQL Server saves a plan and uses it again for the next value, as chapter 9 shows. So with `WHERE Status = @Status`, the plan must also be right for `Shipped`, and these orders aren't in the index. Question 6.1 shows this.
+- **A parameter is a trap.** SQL Server saves a plan and uses it again for the next value, as chapter 10 shows. So with `WHERE Status = @Status`, the plan must also be right for `Shipped`, and these orders aren't in the index. Question 7.1 shows this.
 - **Add the filter column to the index,** as a key or included column. Then a query that shows it is covered, too.
 - **Only simple conditions are allowed,** such as `=`, `<`, `IN` and `IS NOT NULL`. Functions, `OR` and `LIKE` aren't allowed.
 - **It costs less for changes,** because shipped orders don't touch it.
@@ -632,10 +777,10 @@ A filtered index can also be unique. Then it is a rule for a part of the table. 
 
 **Questions to try:**
 
-- [6.1 The application sends `WHERE Status = @Status` with the value `Open`, and the filtered index isn't used. Why?](#answer-6-1)
-- [6.2 Which index would you create for "all open orders with an amount above 480"?](#answer-6-2)
+- [7.1 The application sends `WHERE Status = @Status` with the value `Open`, and the filtered index isn't used. Why?](#answer-7-1)
+- [7.2 Which index would you create for "all open orders with an amount above 480"?](#answer-7-2)
 
-## 7. Execution plans
+## 8. Execution plans
 
 So far, our plans had only a few steps. Now the sales manager asks for a list: the revenue of each city since 1 November. This needs both tables, groups and a sort:
 
@@ -748,7 +893,7 @@ For 41 orders, 41 seeks into `Customers` are cheap. For 36,641 orders, it is che
 - **The estimated plan** (Ctrl+L) is made without running the query. It shows the steps and the expected numbers of rows. Use it for a query that takes too long, or that changes data.
 - **The actual plan** (Ctrl+M, then run the query) is recorded while the query runs. It also contains the real numbers of rows, the waits and the warnings.
 
-A third way is the **live plan**, which shows a query while it runs. And Query Store, which chapter 13 explains, saves the plans of earlier runs.
+A third way is the **live plan**, which shows a query while it runs. And Query Store, which chapter 14 explains, saves the plans of earlier runs.
 
 The steps are usually the same in all of them. The actual plan adds the measured numbers, and they are what you need for finding a problem.
 
@@ -757,7 +902,7 @@ The steps are usually the same in all of them. The actual plan adds the measured
 What do you look at first in the plan of a slow query?
 
 - **Many rows read, few rows returned.** An index is missing, or the condition isn't sargable.
-- **The estimated rows are far from the actual rows.** SQL Server planned for the wrong amount of data. Chapter 8 shows why.
+- **The estimated rows are far from the actual rows.** SQL Server planned for the wrong amount of data. Chapter 9 shows why.
 - **A Key Lookup with many executions.** A covering index may help.
 - **A Sort or a Hash Match with many rows.** Both need memory. If they get too little, they write to tempdb, the database for temporary data, and this is called a **spill**. The plan shows a warning for it, and the usual cause is a wrong estimate.
 - **Yellow warning signs,** for example for an implicit conversion.
@@ -765,8 +910,8 @@ What do you look at first in the plan of a slow query?
 And some points that are often misunderstood:
 
 - **The cost in percent is an estimate,** even in the actual plan. The step with 90 percent isn't always the slow one. Look at the time and the rows of each step.
-- **A scan isn't always bad, and a seek isn't always good.** A scan of a small table is fine, and chapter 4 had a seek that read 81,280 rows for one.
-- **The green text "Missing Index" is a suggestion for this one query.** Chapter 10 shows what to check before you follow it.
+- **A scan isn't always bad, and a seek isn't always good.** A scan of a small table is fine, and chapter 4 had a seek that read 18,368 rows and returned 2,041.
+- **The green text "Missing Index" is a suggestion for this one query.** Chapter 11 shows what to check before you follow it.
 
 **Remember:**
 
@@ -777,11 +922,11 @@ And some points that are often misunderstood:
 
 **Questions to try:**
 
-- [7.1 A query runs for an hour in production. How do you get its plan?](#answer-7-1)
-- [7.2 Why did SQL Server choose a Hash Match for one of our queries and Nested Loops for the other?](#answer-7-2)
-- [7.3 The plan contains a Sort. How can you get rid of it?](#answer-7-3)
+- [8.1 A query runs for an hour in production. How do you get its plan?](#answer-8-1)
+- [8.2 Why did SQL Server choose a Hash Match for one of our queries and Nested Loops for the other?](#answer-8-2)
+- [8.3 The plan contains a Sort. How can you get rid of it?](#answer-8-3)
 
-## 8. Statistics
+## 9. Statistics
 
 The optimizer chooses a plan by the number of rows that it expects. But how can it know this number before it runs the query? The next problem shows it. The shop has introduced a new status. This morning, a job marked 20,000 old orders as `Returned`:
 
@@ -858,9 +1003,9 @@ SQL Server updates statistics automatically when a query needs them and enough r
 
 - **Statistics describe the data, and don't contain it.** They are small, and only the optimizer uses them.
 - **Wrong estimates lead to wrong choices:** lookups instead of a scan, Nested Loops instead of a Hash Match, or too little memory for a sort.
-- **Outdated statistics aren't the only reason.** For a local variable, SQL Server makes the plan before it knows the value, and uses an average (question 8.1). Table variables, a function around a column, and conditions on several columns that depend on each other, such as city and country, also give bad estimates.
-- **Rebuilding an index, which means creating it again (chapter 11), also updates its statistics,** with all rows. Reorganizing it doesn't. So a rebuild often helps because of the statistics, and not because of the index.
-- **An update of statistics makes new plans.** SQL Server saves plans and uses them again, as chapter 9 shows. After the update, it makes new plans for this table the next time they are needed. This is called compiling. It costs a little processor time, so don't do it every few minutes.
+- **Outdated statistics aren't the only reason.** For a local variable, SQL Server makes the plan before it knows the value, and uses an average (question 9.1). Table variables, a function around a column, and conditions on several columns that depend on each other, such as city and country, also give bad estimates.
+- **Rebuilding an index, which means creating it again (chapter 12), also updates its statistics,** with all rows. Reorganizing it doesn't. So a rebuild often helps because of the statistics, and not because of the index.
+- **An update of statistics makes new plans.** SQL Server saves plans and uses them again, as chapter 10 shows. After the update, it makes new plans for this table the next time they are needed. This is called compiling. It costs a little processor time, so don't do it every few minutes.
 - **Leave the automatic options on.** `AUTO_CREATE_STATISTICS` and `AUTO_UPDATE_STATISTICS` are on by default.
 
 **Remember:**
@@ -872,10 +1017,10 @@ SQL Server updates statistics automatically when a query needs them and enough r
 
 **Questions to try:**
 
-- [8.1 The same query is fast with a fixed value and slow with a local variable. Why?](#answer-8-1)
-- [8.2 How do you see when statistics were last updated?](#answer-8-2)
+- [9.1 The same query is fast with a fixed value and slow with a local variable. Why?](#answer-9-1)
+- [9.2 How do you see when statistics were last updated?](#answer-9-2)
 
-## 9. Parameter sniffing
+## 10. Parameter sniffing
 
 The application doesn't send fixed values. It calls a stored procedure, which is a query with parameters that is saved in the database. The page of the support team now uses the procedure below. To see the problem, we go back to the simple index of chapter 1:
 
@@ -1009,14 +1154,14 @@ Clustered Index Scan  PK_Orders                 125,000  125,000
 Logical reads: 15,178
 ```
 
-Customer 1 gets a scan now, although customer 4711 came first. This doesn't solve every case: the feature works only for conditions with `=`, and only if SQL Server finds the skew large enough. SQL Server 2025 adds the same idea for optional parameters, which question 9.1 shows.
+Customer 1 gets a scan now, although customer 4711 came first. This doesn't solve every case: the feature works only for conditions with `=`, and only if SQL Server finds the skew large enough. SQL Server 2025 adds the same idea for optional parameters, which question 10.1 shows.
 
 ### What you must know about parameter sniffing
 
 - **How do you recognize it?** The same query is sometimes fast and sometimes slow, and the actual plan shows a large difference between estimated and actual rows. In the properties of the plan, compare the "compiled value" with the "runtime value" of the parameter.
-- **What do you do in an emergency?** For a procedure, remove the bad plan with `sp_recompile`. For a query of the application, force a good plan in Query Store (chapter 13). Don't clear the whole plan cache in production, because then SQL Server must compile every query again.
+- **What do you do in an emergency?** For a procedure, remove the bad plan with `sp_recompile`. For a query of the application, force a good plan in Query Store (chapter 14). Don't clear the whole plan cache in production, because then SQL Server must compile every query again.
 - **Query Store helps to see it.** It keeps the plans of a query with their speed, and you can force the good one for the time being.
-- **Local variables avoid sniffing, and are rarely the right fix.** SQL Server then plans for an average value, as in question 8.1.
+- **Local variables avoid sniffing, and are rarely the right fix.** SQL Server then plans for an average value, as in question 9.1.
 - **It isn't only for procedures.** The same happens with parameterized queries from .NET, for example from EF Core, the library that writes the SQL for you.
 
 **Remember:**
@@ -1028,10 +1173,10 @@ Customer 1 gets a scan now, although customer 4711 came first. This doesn't solv
 
 **Questions to try:**
 
-- [9.1 A search page has optional filters. How do you write the query so that it is fast?](#answer-9-1)
-- [9.2 A procedure is slow in the application and fast in Management Studio. Why?](#answer-9-2)
+- [10.1 A search page has optional filters. How do you write the query so that it is fast?](#answer-10-1)
+- [10.2 A procedure is slow in the application and fast in Management Studio. Why?](#answer-10-2)
 
-## 10. What indexes cost
+## 11. What indexes cost
 
 The other teams have noticed how much faster the support page is, and now everybody asks for an index. Why don't we simply create one for every column? A partner sends us new orders every hour, so we test it with an import of 1,000 orders. First, the table has only its clustered index:
 
@@ -1043,7 +1188,7 @@ FROM   Orders WHERE OrderId BETWEEN 1 AND 1000;
 ```
 
 ```text
-Logical reads: 3,471
+Logical reads: 3,495
 ```
 
 Then we create five more indexes, and import the next 1,000 orders:
@@ -1062,7 +1207,7 @@ FROM   Orders WHERE OrderId BETWEEN 1 AND 1000;
 ```
 
 ```text
-Logical reads: 20,680
+Logical reads: 20,587
 ```
 
 Each new order must also be added to every nonclustered index, in the right place. For the import, this means about six times as many page reads. So an index is a trade: some reads become faster, and every insert becomes slower.
@@ -1148,10 +1293,10 @@ The first two columns say which columns are searched with `=` and which with a r
 
 **Questions to try:**
 
-- [10.1 SQL Server suggests an index on `(CustomerId)` with four included columns. Do you create it?](#answer-10-1)
-- [10.2 A table has 15 indexes and slow inserts. How do you decide which ones to drop?](#answer-10-2)
+- [11.1 SQL Server suggests an index on `(CustomerId)` with four included columns. Do you create it?](#answer-11-1)
+- [11.2 A table has 15 indexes and slow inserts. How do you decide which ones to drop?](#answer-11-2)
 
-## 11. Fragmentation and maintenance
+## 12. Fragmentation and maintenance
 
 Every Sunday, a job rebuilds all indexes of the shop, and it now runs for hours. The administrator asks if we really need it. To answer this, we have to see what happens to an index over time. We create one, and then the partner sends 50,000 orders of all customers:
 
@@ -1216,7 +1361,7 @@ Pages  PercentFull  PercentFragmented
 | What does it do? | It puts the leaf pages in order and fills them, step by step | It builds the index again from the beginning |
 | Can others work with the table? | Yes, always | Only with `ONLINE = ON`, in the Enterprise or Enterprise Developer edition |
 | Can you stop it? | Yes, the work so far is kept | The work so far is lost, unless it was started as resumable |
-| Are the statistics updated? | No | Yes, with all rows. If the index is partitioned (chapter 12) or the rebuild is resumable, only with a sample |
+| Are the statistics updated? | No | Yes, with all rows. If the index is partitioned (chapter 13) or the rebuild is resumable, only with a sample |
 
 ### What you must know about index maintenance
 
@@ -1236,10 +1381,10 @@ Pages  PercentFull  PercentFragmented
 
 **Questions to try:**
 
-- [11.1 After the weekly rebuild, a query is fast. By Thursday, it is slow again. Is fragmentation the reason?](#answer-11-1)
-- [11.2 For which index would you choose a fill factor of 80?](#answer-11-2)
+- [12.1 After the weekly rebuild, a query is fast. By Thursday, it is slow again. Is fragmentation the reason?](#answer-12-1)
+- [12.2 For which index would you choose a fill factor of 80?](#answer-12-2)
 
-## 12. Reports on millions of rows
+## 13. Reports on millions of rows
 
 So far, every request needed only a part of the rows. Now the manager wants to see the number of orders and the revenue of each year. This query needs every order, so a seek can't help. All it can do is read the whole table:
 
@@ -1311,7 +1456,7 @@ A **clustered columnstore index** is the table itself, and fits a large table fo
 
 ### Other ways for large tables
 
-- **An indexed view:** a normal view is only a saved query that you read like a table. An indexed view also stores the finished result, for example the revenue of each day. Reading it is very fast, but every change of an order must update it, too. Question 12.1 shows one.
+- **An indexed view:** a normal view is only a saved query that you read like a table. An indexed view also stores the finished result, for example the revenue of each day. Reading it is very fast, but every change of an order must update it, too. Question 13.1 shows one.
 - **Partitioning** divides a large table into parts, for example one for each month. The table still looks like one table. Its main advantage is maintenance: you can empty the part of an old month with `TRUNCATE TABLE`, or move it to another table with `SWITCH`. Both need only a moment, because the rows aren't deleted one by one. Partitioning isn't a replacement for an index.
 
 ### What you must know about reports
@@ -1331,10 +1476,10 @@ A **clustered columnstore index** is the table itself, and fits a large table fo
 
 **Questions to try:**
 
-- [12.1 The start page of the manager shows the revenue of each day. How can it be fast without a columnstore index?](#answer-12-1)
-- [12.2 "The table is slow, so let's partition it." What do you answer?](#answer-12-2)
+- [13.1 The start page of the manager shows the revenue of each day. How can it be fast without a columnstore index?](#answer-13-1)
+- [13.2 "The table is slow, so let's partition it." What do you answer?](#answer-13-2)
 
-## 13. Tuning a slow query, step by step
+## 14. Tuning a slow query, step by step
 
 It is Monday morning, and the message is: "The shop is slow." Nobody knows which page or which query. This is also the most common question on this topic in interviews: "A query is slow. What do you do?" The answer should be a method, and not "I add an index". We go through it once with our shop.
 
@@ -1484,10 +1629,10 @@ The reads of `Orders` fell from 15,178 to 127, and the result is the same.
 | What you see | Likely cause | What helps |
 | --- | --- | --- |
 | Many rows read, few returned | Missing index, or wrong column order | An index for this condition (chapters 1 and 4) |
-| A scan, although the index exists | The condition isn't sargable | Rewrite the condition (chapter 5) |
+| A scan, although the index exists | The condition isn't sargable | Rewrite the condition (chapter 5), or use the right type (chapter 6) |
 | A Key Lookup for many rows | The index doesn't cover the query | `INCLUDE` (chapter 3) |
-| Estimated and actual rows far apart | Old statistics, or a variable | `UPDATE STATISTICS` (chapter 8) |
-| Sometimes fast, sometimes slow | Parameter sniffing, or blocking | Chapter 9, or shorter transactions |
+| Estimated and actual rows far apart | Old statistics, or a variable | `UPDATE STATISTICS` (chapter 9) |
+| Sometimes fast, sometimes slow | Parameter sniffing, or blocking | Chapter 10, or shorter transactions |
 | Little work, but a long time | It is waiting | Find the wait type |
 | Fast query, slow page | The application runs it hundreds of times | One query for all rows, instead of one for each row (the N+1 problem) |
 
@@ -1510,11 +1655,11 @@ The reads of `Orders` fell from 15,178 to 127, and the result is the same.
 
 **Questions to try:**
 
-- [13.1 A query was fast yesterday and is slow today, and nobody changed the code. What do you check?](#answer-13-1)
-- [13.2 All users say that everything has been slow for ten minutes. What do you do first?](#answer-13-2)
-- [13.3 An `UPDATE` of one order needs 30 seconds. The plan shows a seek for one row. What is going on?](#answer-13-3)
+- [14.1 A query was fast yesterday and is slow today, and nobody changed the code. What do you check?](#answer-14-1)
+- [14.2 All users say that everything has been slow for ten minutes. What do you do first?](#answer-14-2)
+- [14.3 An `UPDATE` of one order needs 30 seconds. The plan shows a seek for one row. What is going on?](#answer-14-3)
 
-## 14. Answers
+## 15. Answers
 
 Try each question before you read its answer. Every answer was run on fresh data, so run `setup.sql` again before each one.
 
@@ -1619,7 +1764,7 @@ ORDER BY TableName DESC;
 TableName     Pages  PercentFull  PercentFragmented
 ------------  -----  -----------  -----------------
 OrdersById      282           98                  0
-OrdersByGuid    457           67                 98
+OrdersByGuid    461           66                 98
 ```
 
 The table with the GUID needs many more pages. (Your numbers differ a little, because the values are random.) But is this the size of the key, or the page splits? A rebuild creates the index again with full pages, so after it, only the size makes a difference:
@@ -1642,7 +1787,7 @@ OrdersById      282           98                  0
 OrdersByGuid    313           98                  0
 ```
 
-The larger key costs only about 30 pages. The page splits cost about 140, and they start again with the next inserts. Chapter 11 explains the last two columns.
+The larger key costs only about 30 pages. The page splits cost more than four times as many, and they start again with the next inserts. Chapter 12 explains the last two columns.
 
 The size matters more in the other indexes, because the 16 bytes are copied into every nonclustered index.
 
@@ -1797,9 +1942,26 @@ Logical reads: 34
 
 Both return the same total. The second function is calculated only once, because it doesn't contain a column.
 
-#### <a id="answer-5-2"></a>5.2 The .NET application sends nvarchar
+#### <a id="answer-5-2"></a>5.2 Search by the last digits
 
-Send the parameter as `varchar`, the type of the column. `AddWithValue` and a C# string give an `nvarchar` parameter. SQL Server then converts the column in every row. This is what the application sends now:
+An index is sorted from the first letter on, so `LIKE '%4711'` can't seek. We store what we search for in a column of its own. A **computed column** is calculated from other columns, and it can have an index:
+
+```sql
+ALTER TABLE Orders ADD LastDigits AS RIGHT(OrderNumber, 4);
+CREATE INDEX IX_Orders_LastDigits ON Orders (LastDigits);
+GO
+SELECT OrderId, OrderNumber FROM Orders WHERE LastDigits = '4711';
+```
+
+```text
+Logical reads: 318
+```
+
+It returns 100 orders, and most of the reads are their lookups. This works for exactly four digits. For any number of digits, store `REVERSE(OrderNumber)`, and search for the reversed digits with `LIKE '1174%'`. For words inside long strings, SQL Server has a different tool, the full-text index.
+
+#### <a id="answer-6-1"></a>6.1 The .NET application sends nvarchar
+
+Send the parameter as `varchar`, the type of the column. In .NET, a string becomes an `nvarchar` parameter if you don't set the type, for example with `AddWithValue`. SQL Server then converts the column in every row. This is what the application sends now:
 
 ```sql
 CREATE UNIQUE INDEX UX_Orders_OrderNumber ON Orders (OrderNumber);
@@ -1831,24 +1993,42 @@ modelBuilder.Entity<Order>().Property(o => o.OrderNumber)
             .HasMaxLength(20).IsUnicode(false);
 ```
 
-#### <a id="answer-5-3"></a>5.3 Search by the last digits
+#### <a id="answer-6-2"></a>6.2 An int column and a value in quotes
 
-An index is sorted from the first letter on, so `LIKE '%4711'` can't seek. We store what we search for in a column of its own. A **computed column** is calculated from other columns, and it can have an index:
+No, it is just as fast. The types are different, so SQL Server converts one side. But a string is converted to a number, and not the other way round. So here, it converts the **value**, and only once:
 
 ```sql
-ALTER TABLE Orders ADD LastDigits AS RIGHT(OrderNumber, 4);
-CREATE INDEX IX_Orders_LastDigits ON Orders (LastDigits);
+CREATE INDEX IX_Orders_CustomerId ON Orders (CustomerId);
 GO
-SELECT OrderId, OrderNumber FROM Orders WHERE LastDigits = '4711';
+SELECT OrderId, Amount FROM Orders WHERE CustomerId = '4711';
 ```
 
 ```text
-Logical reads: 318
+Plan                                          Rows read  Rows
+--------------------------------------------  ---------  ----
+Nested Loops                                          -    18
+  Index Seek  IX_Orders_CustomerId                   18    18
+  Key Lookup  PK_Orders                              18    18
+
+Logical reads: 57
 ```
 
-It returns 100 orders, and most of the reads are their lookups. This works for exactly four digits. For any number of digits, store `REVERSE(OrderNumber)`, and search for the reversed digits with `LIKE '1174%'`. For words inside long strings, SQL Server has a different tool, the full-text index.
+The same rule is bad for a `varchar` column that is compared with a number. Then the column is converted, and our order numbers can't even become numbers:
 
-#### <a id="answer-6-1"></a>6.1 The filtered index and the parameter
+```sql
+SELECT OrderId, Amount FROM Orders WHERE OrderNumber = 500000;
+```
+
+```text
+Msg 245, Level 16, State 1
+Conversion failed when converting the varchar value 'SO-0000001' to data type int.
+
+OrderId  Amount
+-------  ------
+(no rows)
+```
+
+#### <a id="answer-7-1"></a>7.1 The filtered index and the parameter
 
 The saved plan must be right for every value of `@Status`. For `Shipped`, the filtered index would return nothing, so SQL Server can't use it:
 
@@ -1885,7 +2065,7 @@ Logical reads: 10
 
 With `OPTION (RECOMPILE)`, SQL Server makes a plan for this one value, and can use the index. If the page always shows the open orders, write `Status = 'Open'` directly into the query. This is simpler, and needs no recompile.
 
-#### <a id="answer-6-2"></a>6.2 Open orders above 480
+#### <a id="answer-7-2"></a>7.2 Open orders above 480
 
 Only the open orders matter, so we filter by the status. Inside the index, we sort by the amount, because we search a range of it:
 
@@ -1907,7 +2087,7 @@ Logical reads: 2
 
 We could also put the 480 into the filter. But then the index helps only this one question, and not "above 400".
 
-#### <a id="answer-7-1"></a>7.1 The plan of a query that runs for an hour
+#### <a id="answer-8-1"></a>8.1 The plan of a query that runs for an hour
 
 - **The estimated plan** (Ctrl+L) needs no run at all, and often shows the problem already.
 - **Query Store** has the plans of earlier runs, with their real times and reads.
@@ -1915,13 +2095,13 @@ We could also put the 480 into the filter. But then the index helps only this on
 
 Don't start it a second time in production only to get the actual plan.
 
-#### <a id="answer-7-2"></a>7.2 Hash Match or Nested Loops?
+#### <a id="answer-8-2"></a>8.2 Hash Match or Nested Loops?
 
 Because of the expected number of rows. For the orders of the last 40 minutes, SQL Server expected about 40 rows. One seek into `Customers` for each of them is cheap. For all orders since 1 November, it expected 36,642 rows. Each seek reads two pages, so this would be more than 70,000, and all customers together are only 239 pages. So it read them once and built a hash table.
 
 If SQL Server expects a wrong number of rows, it can choose the wrong join. This is one of the most common reasons why a query is suddenly slow.
 
-#### <a id="answer-7-3"></a>7.3 Get rid of the Sort
+#### <a id="answer-8-3"></a>8.3 Get rid of the Sort
 
 Use an index whose entries are already in the right order. The key contains first the columns with `=`, and then the columns of the `ORDER BY`:
 
@@ -1965,7 +2145,7 @@ Logical reads: 423
 
 The reads are nearly the same, but SQL Server no longer needs memory and processor time for sorting 125,000 rows. Also ask if the sort is needed at all. Sometimes the application sorts the rows again.
 
-#### <a id="answer-8-1"></a>8.1 A fixed value is fast, and a variable is slow
+#### <a id="answer-9-1"></a>9.1 A fixed value is fast, and a variable is slow
 
 SQL Server makes the plan for the whole batch before it runs. At this time, the variable has no value yet. So SQL Server uses the average number of orders for each customer:
 
@@ -2002,9 +2182,9 @@ Clustered Index Scan  PK_Orders                 125,000  125,000
 Logical reads: 15,178
 ```
 
-A parameter of a procedure is different. SQL Server knows its value at the first call, as chapter 9 shows.
+A parameter of a procedure is different. SQL Server knows its value at the first call, as chapter 10 shows.
 
-#### <a id="answer-8-2"></a>8.2 When were the statistics updated?
+#### <a id="answer-9-2"></a>9.2 When were the statistics updated?
 
 `sys.dm_db_stats_properties` shows the date, the number of rows at that time, and the number of changes since then:
 
@@ -2021,12 +2201,12 @@ WHERE  s.object_id = OBJECT_ID('Orders') AND s.name LIKE 'IX%';
 ```text
 name              last_updated            rows  modification_counter
 ----------------  -------------------  -------  --------------------
-IX_Orders_Status  2026-12-27 10:40:13  1000000                 20000
+IX_Orders_Status  2026-12-27 11:56:01  1000000                 20000
 ```
 
 The last column is as interesting as the date: 20,000 changes that the statistics don't know about.
 
-#### <a id="answer-9-1"></a>9.1 A search page with optional filters
+#### <a id="answer-10-1"></a>10.1 A search page with optional filters
 
 Use one query with `OPTION (RECOMPILE)`, or build the query text only with the filters that are used. To see why, look at the simple form, with one query for all combinations. Before SQL Server 2025, one saved plan had to fit all of them. We switch the new feature off to see it:
 
@@ -2097,13 +2277,13 @@ Logical reads: 6
 
 A new plan for each search costs some processor time. For a page that is called hundreds of times a second, build the query text only with the filters that are used, and run it with `sp_executesql` and parameters. Then each combination has its own saved plan. SQL Server 2025 with compatibility level 170 can by itself keep separate plans for `NULL` and for a value. It helps in many cases, but test your query.
 
-#### <a id="answer-9-2"></a>9.2 Slow in the application, fast in Management Studio
+#### <a id="answer-10-2"></a>10.2 Slow in the application, fast in Management Studio
 
 They probably use two different plans. Management Studio sets the option `ARITHABORT` to `ON`, and .NET doesn't. Plans are saved separately for different settings, so your test gets a new plan for your value, and the application goes on using the old one. So it is parameter sniffing. To see the slow plan, get it from Query Store, or run `SET ARITHABORT OFF` before your test.
 
 Also check that you test with the same parameter types and values, and that the application isn't just waiting for a lock.
 
-#### <a id="answer-10-1"></a>10.1 The suggested index
+#### <a id="answer-11-1"></a>11.1 The suggested index
 
 Not directly. First check four things:
 
@@ -2114,7 +2294,7 @@ Not directly. First check four things:
 
 Then create it, measure the query again, and look at the use of the index after some weeks.
 
-#### <a id="answer-10-2"></a>10.2 A table with 15 indexes
+#### <a id="answer-11-2"></a>11.2 A table with 15 indexes
 
 1. Read `sys.dm_db_index_usage_stats` after a long time without a restart, so that monthly reports are included. If reports run on a readable copy of the database, look there, too, because each server counts only its own reads. An index with many updates and no reads is a candidate.
 2. Look for duplicates, where one index begins with the same columns as another one, and combine them.
@@ -2123,15 +2303,15 @@ Then create it, measure the query again, and look at the use of the index after 
 
 `ALTER INDEX ... DISABLE` is a careful first step: the definition stays, and a `REBUILD` brings the index back.
 
-#### <a id="answer-11-1"></a>11.1 Fast after the rebuild, slow on Thursday
+#### <a id="answer-12-1"></a>12.1 Fast after the rebuild, slow on Thursday
 
 Probably not. The rebuild also updates the statistics with all rows, and removes the old plans. By Thursday, many new orders have arrived, and the statistics don't know about them, or a bad plan was saved. Test it: on Thursday, run only `UPDATE STATISTICS ... WITH FULLSCAN`. If the query is fast again, you need no rebuild, but a daily update of the statistics.
 
-#### <a id="answer-11-2"></a>11.2 A fill factor of 80
+#### <a id="answer-12-2"></a>12.2 A fill factor of 80
 
 For an index with many new entries in the middle, and only if page splits are a measured problem. An example is an index on a random GUID. For `PK_Orders`, it would be wrong: the new orders are always added at the end, so the free space would never be used, and each scan would read a quarter more pages.
 
-#### <a id="answer-12-1"></a>12.1 The revenue of each day
+#### <a id="answer-13-1"></a>13.1 The revenue of each day
 
 An **indexed view** stores the result. It must be created with `SCHEMABINDING`, which forbids changes to the table that would break the view. With `GROUP BY`, it also needs a `COUNT_BIG(*)`. The unique clustered index stores the rows:
 
@@ -2164,7 +2344,7 @@ Logical reads: 2
 
 `NOEXPAND` tells SQL Server to read the stored rows. In editions below Enterprise, it is needed for this. The price: every new order must also update the row of its day. If many orders arrive at the same moment, they wait for each other at this one row. If the numbers may be an hour old, a small table that a job fills is often the better choice.
 
-#### <a id="answer-12-2"></a>12.2 "Let's partition the table"
+#### <a id="answer-13-2"></a>13.2 "Let's partition the table"
 
 I ask first which problem we want to solve:
 
@@ -2174,7 +2354,7 @@ I ask first which problem we want to solve:
 
 Partitioning can even make a query slower. If the condition doesn't contain the partition column, SQL Server must search in every part.
 
-#### <a id="answer-13-1"></a>13.1 Fast yesterday, slow today
+#### <a id="answer-14-1"></a>14.1 Fast yesterday, slow today
 
 If the code is the same, something else has changed. I check in this order:
 
@@ -2186,7 +2366,7 @@ If the code is the same, something else has changed. I check in this order:
 
 Then I look for the cause, because a forced plan isn't a repair.
 
-#### <a id="answer-13-2"></a>13.2 Everything is slow
+#### <a id="answer-14-2"></a>14.2 Everything is slow
 
 If all users are affected, I don't start with a single query. I look at what the server is doing at this moment. `sys.dm_exec_requests` shows all running queries, their wait types and, in `blocking_session_id`, who blocks them:
 
@@ -2203,17 +2383,19 @@ WHERE  s.is_user_process = 1;
 - **Many wait for the disk:** probably large scans, or a backup or a maintenance job at the wrong time.
 - **Nothing is running:** then the problem is in front of the database, for example in the application or in the network.
 
-#### <a id="answer-13-3"></a>13.3 An update of one row needs 30 seconds
+#### <a id="answer-14-3"></a>14.3 An update of one row needs 30 seconds
 
 The plan is good, so the query is probably waiting. The usual reason is a lock: another transaction has changed the same row, and hasn't finished yet. The wait type begins with `LCK_M_`. An index for this query doesn't help. But if the blocking statement scans the table, an index for that one makes it shorter, and it locks fewer rows. Find the blocking session, and make its transaction shorter. For example, the application shouldn't call a web service between `BEGIN TRANSACTION` and `COMMIT`.
 
 A slow trigger on the table is another possible reason. Its statements appear in the actual plan.
 
-## 15. More questions, in short
+## 16. More questions, in short
 
 #### Indexes
 
 - **What is the difference between a key and an index?** A key is a rule about the data, such as "this value is unique". An index is a structure for finding rows quickly. SQL Server uses a unique index to enforce a primary key or a `UNIQUE` constraint, so you get both together.
+- **Do two indexes with one column each replace a composite index?** Usually not. SQL Server can combine them, but it usually uses one, and checks the other condition in the table.
+- **Can a condition with `OR` use an index?** If it has two columns, each of them needs an index. If one is missing, SQL Server scans the table, because the rows of this condition can be anywhere.
 - **Unique constraint or unique index?** For queries, they are the same. The constraint says clearly that this is a rule. The index can do more: it can have included columns and a filter.
 - **What does "selectivity" mean?** The part of the rows that a condition returns. `OrderNumber` is very selective: one row for each value. `Status` isn't, because `Shipped` returns nearly everything. An index for finding rows is most useful for selective conditions.
 - **What is a forwarded record?** In a heap, a row that has grown and no longer fits moves to another page, and leaves a pointer behind. Each read through this pointer costs one more page. `ALTER TABLE ... REBUILD` cleans it up.
@@ -2257,7 +2439,7 @@ A slow trigger on the table is another possible reason. Its statements appear in
 - **A developer wants to add an index in production. What do you ask?** Which query is it for, and how often does it run? Is there a similar index already? How many writes does the table have? How long will the creation block others, and how do we go back? A table that is always in use needs `ONLINE = ON`, or a quiet time.
 - **How do you stop slow queries before they reach production?** Test with a realistic amount of data, look at the plan and the reads in the code review, and compare Query Store before and after each release.
 
-## 16. Everything to remember
+## 17. Everything to remember
 
 These are the bullets of all chapters, for the evening before the interview. If one of them surprises you, go back to its chapter.
 
@@ -2284,20 +2466,28 @@ These are the bullets of all chapters, for the evening before the interview. If 
 - The clustered key is in every nonclustered index already.
 - Cover the important queries, and not all of them.
 
-#### The order of the columns in an index
+#### Composite indexes
 
-- An index is sorted by its first column, then by the second, and so on. Without a condition on the first column, there is no seek.
-- Columns with `=` come first, then the column with a range or the column for the sort.
-- If the columns with `=` come first and the sort column follows, the rows come out of the index already sorted.
+- A composite index has several key columns. It is sorted by the first one, then by the second.
+- Without a condition on the first column, there is no seek.
+- First the columns with `=`, then the column with a range or the column for the sort.
+- If the index has the order that the query asks for, no Sort is needed.
 - A seek can still read far too many rows. Compare the rows read with the rows returned.
 
 #### When SQL Server can't use an index
 
 - A condition is sargable if SQL Server can use it for a seek. A function or a calculation on the column prevents this.
-- Leave the column alone, and move the calculation to the other side. For dates, write a range with `>=` and `<`.
-- If a `varchar` column is compared with an `nvarchar` value, SQL Server converts the column, and often has to scan. Use the same type as the column.
+- Leave the column alone, and move the calculation to the other side.
+- For a month or a year, write a range with `>=` and `<`.
 - `LIKE 'abc%'` can seek, and `LIKE '%abc'` can't.
-- Other reasons for an unused index: no condition on its first column, too many lookups, a wrong estimate of the number of rows, or a small table.
+- Other reasons for an unused index: no condition on its first column, too many lookups, different types, a wrong estimate of the number of rows, or a small table.
+
+#### Implicit conversion
+
+- If two sides of a comparison have different types, SQL Server converts one of them. This is an implicit conversion.
+- If it converts the column, it often has to scan the index.
+- A `varchar` column compared with an `nvarchar` value is the usual case. In .NET, set the type of the parameter.
+- Use the same type for the column, the parameter and the columns of a join.
 
 #### Filtered indexes
 
@@ -2364,21 +2554,21 @@ We read 44 pages, and 398 of their questions are about the topics of this book. 
 | Group | Pages | Chapter |
 | --- | --- | --- |
 | What an index is and how it works | 26 | 1 |
-| Diagnosing and tuning a slow query | 25 | 13 |
+| Diagnosing and tuning a slow query | 25 | 14 |
 | Clustered and nonclustered indexes, heaps | 25 | 2 |
-| Execution plans and their operators | 20 | 7 |
-| Statistics and row estimates | 15 | 8 |
-| Fragmentation, rebuild, fill factor, page splits | 13 | 11 |
-| Parameter sniffing | 13 | 9 |
-| Cost of indexes, unused and missing indexes | 11 | 10 |
+| Execution plans and their operators | 20 | 8 |
+| Statistics and row estimates | 15 | 9 |
+| Fragmentation, rebuild, fill factor, page splits | 13 | 12 |
+| Parameter sniffing | 13 | 10 |
+| Cost of indexes, unused and missing indexes | 11 | 11 |
 | Covering indexes and INCLUDE | 10 | 3 |
-| Why an index is not used, sargable conditions | 9 | 5 |
+| Why an index is not used, sargable conditions | 9 | 5 and 6 |
 | Column order and composite indexes | 8 | 4 |
-| Hints and NOLOCK | 8 | 13 |
-| Query Store, DMVs and wait statistics | 7 | 13 |
-| Indexing large tables, online builds | 6 | 10 |
-| Partitioned tables | 5 | 12 |
-| Filtered indexes | 4 | 6 |
+| Hints and NOLOCK | 8 | 14 |
+| Query Store, DMVs and wait statistics | 7 | 14 |
+| Indexing large tables, online builds | 6 | 11 |
+| Partitioned tables | 5 | 13 |
+| Filtered indexes | 4 | 7 |
 
 The pages: [Adaface](https://www.adaface.com/blog/sql-server-interview-questions/), [AlgoMaster](https://algomaster.io/learn/sql-interview/exists-not-exists-in), [Brent Ozar](https://www.brentozar.com/archive/2015/03/five-interview-questions-to-ask-sql-server-developers/), [Built In](https://builtin.com/data-science/sql-interview-questions), [CodeWithHarry](https://www.codewithharry.com/tutorial/sql-interview-questions), [DataCamp](https://www.datacamp.com/blog/sql-server-interview-questions), [DEV, SQL Server 2025](https://dev.to/gowthampotureddi/sql-server-2025-interview-questions-whats-new-in-t-sql-performance-ai-features-3e87), [Edureka](https://www.edureka.co/blog/interview-questions/sql-server-interview-questions/), [GeeksforGeeks, SQL](https://www.geeksforgeeks.org/sql/sql-interview-questions/), [GeeksforGeeks, SQL Server](https://www.geeksforgeeks.org/sql/sql-server-interview-questions/), [Intellipaat](https://intellipaat.com/blog/interview-question/sql-server-interview-questions/), [InterviewBit](https://www.interviewbit.com/sql-server-interview-questions/), [jopr.org, .NET developers](https://jopr.org/blog/detail/part-7-sql-database-dotnet-interview-questions), [LearnSQL, SQL Server](https://learnsql.com/blog/sql-server-interview-questions/), [MSSQLTips, developers](https://www.mssqltips.com/sqlservertip/11486/sql-developer-interview-questions/), [PassDotNet](https://passdotnet.netlify.app/sql-interview-questions-for-dotnet-developers), [Red Gate](https://www.red-gate.com/simple-talk/opinion/career/sql-server-interview-questions-for-experienced-developers/), [roadmap.sh](https://roadmap.sh/questions/sql-queries), [Software Testing Help](https://www.softwaretestinghelp.com/sql-server-interview-question-for-testers/), [Toptal](https://www.toptal.com/sql/interview-questions), [WeCreateProblems](https://www.wecreateproblems.com/interview-questions/t-sql-interview-questions), [Data and AI Knowledge, indexes](https://dataandaiknowledge.blogspot.com/2015/08/sql-server-indexes-ques-ans.html), [Climb the Ladder, query performance](https://climbtheladder.com/sql-query-performance-tuning-interview-questions/), [Climb the Ladder, SQL Server performance](https://climbtheladder.com/sql-server-performance-tuning-interview-questions/), [Climb the Ladder, SQL tuning](https://climbtheladder.com/sql-tuning-interview-questions/), [Coddy, advanced](https://coddy.tech/interview-questions/sql/advanced), [CodeSignal](https://codesignal.com/learn/courses/ai-interviews-network-and-data-management/lessons/key-considerations-for-database-indexing), [Dataford](https://dataford.io/questions/explain-the-impact-on-performance-when-adding-multiple-indexes-to-a-database-table), [DbVisualizer](https://www.dbvis.com/thetable/top-sql-performance-tuning-interview-questions-and-answers/), [DEV, performance killers](https://dev.to/mashrulhaque/why-was-your-query-fast-yesterday-10-sql-server-performance-killers-4n0f), [InterviewPal](https://www.interviewpal.com/question/optimize-slow-sql), [MSSQLTips, performance tuning](https://www.mssqltips.com/sqlservertip/1429/sql-server-dba-performance-tuning-interview-questions/), [Red Gate, 14 indexing questions](https://www.red-gate.com/simple-talk/sql/performance/14-sql-server-indexing-questions-you-were-too-shy-to-ask/), [Red Gate, statistics](https://www.red-gate.com/simple-talk/?p=1583), [SolarWinds](https://www.solarwinds.com/blog/how-to-prepare-for-a-sql-server-dba-interview-and-questions), [SQLShack, 10 questions on indexes](https://www.sqlshack.com/top-10-questions-answers-sql-server-indexes/), [SQLShack, 25 questions on indexes](https://www.sqlshack.com/top-25-interview-questions-and-answers-about-sql-server-indexes/), [SQLShack, execution plans](https://www.sqlshack.com/sql-server-execution-plans-interview-questions/), [SQLServerCentral, covering index](https://www.sqlservercentral.com/editorials/interviews-covering-index), [SQLServerCentral, questions](https://www.sqlservercentral.com/blogs/interview-questions), [.NET and SQL Learning, common questions](https://taylorbobaylor.github.io/dotnet-sql-learning/interview-prep/common-questions), [techinterview.org, indexing](https://www.techinterview.org/post/3233463536/database-indexing-query-optimization/), [techinterview.org, query plans](https://www.techinterview.org/post/3233476166/reading-query-plans-slow-sql/), [WeCreateProblems, MS SQL](https://www.wecreateproblems.com/interview-questions/ms-sql-interview-questions).
 
