@@ -7,6 +7,12 @@
       "pdf": "topics/sql-server/queries/SQL-Server-Queries-Interview-Book.pdf",
       "compact": true,
       "layout": "interview"
+    },
+    {
+      "file": "topics/sql-server/indexes/sql-server-indexes-interview.md",
+      "pdf": "topics/sql-server/indexes/SQL-Server-Indexes-Interview-Book.pdf",
+      "compact": true,
+      "layout": "interview"
     }
   ]
 }

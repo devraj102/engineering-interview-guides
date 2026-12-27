@@ -94,7 +94,7 @@ We work for a small online shop. The support team, the marketing team and the ma
 
 **How to practise:** at the end of a chapter, write the queries yourself first. Then click the question to see the answer. Come back after a few days, and do it again without the book. Trying to remember helps much more than reading twice.
 
-**The data:** run [setup.sql](https://github.com/devraj102/engineering-interview-guides/blob/main/topics/sql-server/queries/setup.sql) on a test server, for example with the free SQL Server Developer or Express edition. It creates the database `InterviewShop` if it doesn't exist, and these tables with their data. Run it again before each chapter, and you have fresh data. Run your queries in `InterviewShop`, too.
+**The data:** run [setup.sql](https://github.com/devraj102/engineering-interview-guides/blob/main/topics/sql-server/queries/setup.sql) on a test server, for example with the free SQL Server Developer or Express edition. It creates the database `InterviewShop` and these tables with their data. Run it again before each chapter: it drops the old database, and you have fresh data. Run your queries in `InterviewShop`, too.
 
 | Table | Columns | Good to know |
 | --- | --- | --- |

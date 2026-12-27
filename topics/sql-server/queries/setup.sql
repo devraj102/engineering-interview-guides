@@ -1,19 +1,23 @@
 -- Tables and data for the book "SQL Server: Queries and Stored Procedures".
--- It creates the database InterviewShop if it doesn't exist, and works only there.
--- Run it again whenever you want fresh data: it deletes its tables and creates them again.
+-- It creates its own database, InterviewShop, and works only there.
+-- Run it again whenever you want fresh data. If the database exists, the script drops it
+-- with everything in it, and creates a new one.
 
-IF DB_ID('InterviewShop') IS NULL
-    CREATE DATABASE InterviewShop;
+USE master;
+GO
+IF DB_ID('InterviewShop') IS NOT NULL
+BEGIN
+    -- Close all other connections to it. Otherwise, it can't be dropped.
+    ALTER DATABASE InterviewShop SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE InterviewShop;
+END;
+GO
+CREATE DATABASE InterviewShop;
 GO
 USE InterviewShop;
 GO
 -- Stop here if the database couldn't be created, so that no other database is changed.
 IF DB_NAME() <> 'InterviewShop' RETURN;
-
-DROP TABLE IF EXISTS OrderLines, Orders, Products, Customers;
-DROP TABLE IF EXISTS Employees, Subscribers, Logins, PriceLog;
-DROP PROCEDURE IF EXISTS dbo.GetOrdersByIds;
-DROP TYPE IF EXISTS dbo.IdList;
 
 CREATE TABLE Customers (CustomerId int PRIMARY KEY, Name varchar(20) NOT NULL,
                         City varchar(20) NULL, ReferredBy int NULL);
