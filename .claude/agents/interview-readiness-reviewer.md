@@ -22,6 +22,8 @@ Finished answers are wanted here. The parts have no fixed form: judge whether th
 
 ## What to read
 
+**Before you open the book,** write down the questions that you would really ask on its topic for each level inside the scope, with your follow-ups. Afterwards, judge each one: answered, partly, not answered, or another subject. A reviewer who reads first only asks what the book already says. List the questions with their verdicts at the start of the report.
+
 1. The book, the chapters or the change that you were given. For a change, read the changed parts, and the explanations, answers and bullets that belong to them.
 2. `CURRICULUM.md`, if it exists, for the book's boundary. Without it, use the subject folder and the introduction.
 3. Sections 4 and 5 in `skills/interview-ready/SKILL.md`, to know what the parts intend.

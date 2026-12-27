@@ -15,7 +15,9 @@ Keep a short record in `review.md` beside the experiments: for each review, what
 
 Go through every group of collected questions, and not only the frequent ones. Write down for each group which topic or short question answers it. Then compare the book with a second list that doesn't come from the questions: the contents of the official documentation, and what is new in the current version. Interview lists copy each other, so they can all miss the same thing.
 
-Every group and every main part of the documentation ends in one of two ways: the book answers it, or the record says why it doesn't belong. "It was forgotten" is a gap to close. Say in the book's Sources what was left out on purpose.
+The third list comes from the other side of the table. Before you read the draft again, write down what you would ask if you hired somebody for each level that the book aims at, with your follow-ups. Then check which of them the book answers. If you read first, you only ask what the book already says.
+
+Every group, every main part of the documentation and every question of yours ends in one of two ways: the book answers it, or the record says why it doesn't belong. "It was forgotten" is a gap to close. Say in the book's Sources what was left out on purpose.
 
 ### Technical and interview review
 
