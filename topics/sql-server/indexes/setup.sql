@@ -2,7 +2,7 @@
 -- It creates its own database, InterviewShopLarge, and works only there.
 -- Run it again whenever you want fresh data. If the database exists, the script drops it
 -- with everything in it, and creates a new one.
--- It needs SQL Server 2016 SP1 or later. Some examples of the book need 2022, and answer 8.1 needs 2025.
+-- It needs SQL Server 2016 SP1 or later. Some examples of the book need 2022, and answer 6.1 needs 2025.
 -- It adds a million orders, so it needs some seconds and about 300 MB on the disk.
 
 USE master;
