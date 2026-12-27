@@ -56,7 +56,7 @@ The senior questions are worth nothing if the explanation before them can't be f
 - a question to try that needs something which comes only later
 - a "Remember" bullet that can't be understood alone, that is new, or that is wrong without its condition
 
-At the end, it explains the main idea of each chapter in three sentences of its own, **without the technical terms**, and then answers the first question of each topic. Compare both with the book. Where the explanation is wrong or empty, the chapter is unclear, so rewrite that passage and let a fresh reader try it again. If there are no agents, do this reading yourself, separately from the others, and say so when you deliver.
+At the end, it explains the main idea of each chapter in three sentences of its own, **without the technical terms**, and then answers the first question of each topic. It also answers each "why?" question of the book and names the most important reason. Compare all of it with the book. Where the explanation is wrong or empty, the chapter is unclear, so rewrite that passage and let a fresh reader try it again. If there are no agents, do this reading yourself, separately from the others, and say so when you deliver.
 
 ### Natural language
 

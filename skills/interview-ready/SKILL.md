@@ -115,6 +115,12 @@ The owner prepares for many topics in a few months, and reads these books to ref
 
 The middle is a complete explanation with few examples. After a topic, the reader can say why the tool is needed, what it is, how it works and what goes wrong. Save space on the number of examples and side topics, and never on understanding.
 
+Three rules for every explanation, all from a reader who couldn't follow one:
+
+- **Several reasons aren't equal.** When a "why?" has more than one, say first which one matters most, and then the others. Mention each fact at the place of its real reason: a reader who first meets the random GUID under "the key must be narrow" believes that its size is the problem. If a test can separate the reasons, run it and show both numbers.
+- **Show a change inside a structure before you measure it.** For a page split, a hash table or a queue, draw the state before and after with a few small values, such as four letters on a page. A table of measurements proves that something happens, but it doesn't explain it.
+- **Say which one is meant.** When two similar things are in use, such as a clustered and a nonclustered index, name the kind each time one is created, and show with a few real values what each contains. Otherwise, the reader applies what is true for one to the other.
+
 ### What helps the reader to remember
 
 These points come from research on learning, read in December 2026:

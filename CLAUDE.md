@@ -39,6 +39,15 @@ Before writing or changing any guide:
 
 Two styles were tried and rejected. Don't go back to them: compressed revision notes full of codes and abbreviations, and broad guides that cover a whole area and teach little. The guides in those styles were deleted in December 2026, and Git still has them. All other older guides followed on 25 December 2026, because the owner starts again with the new method. Never use them as a model.
 
+## Feedback makes the next book better
+
+The owner reads each book and says what is unclear. Every such remark is about more than one passage:
+
+1. Explain it to the owner in the conversation first, until it is clear.
+2. Rewrite the passage, and also the places that lead to it or sum it up.
+3. Find out why it was unclear, and look for the same weakness in the rest of the book.
+4. Add the lesson to both skills as a general rule, and to the reviews if they should have found it. If a rule for it exists already, make that one clearer instead of adding another.
+
 ## Rules that always hold
 
 - Never publish, quote or link anything from `private/`. Git ignores it, and that must stay so.

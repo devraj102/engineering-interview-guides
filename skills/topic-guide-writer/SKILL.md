@@ -131,6 +131,9 @@ Many readers use English as a second language. A sentence must be clear the firs
 - **Say it literally.** Write "the balancer still sends requests to the stopped server", and not "the balancer is loyal to a dead server". No idioms, wordplay or jokes.
 - **One new term in a paragraph.** Explain it at once, in everyday words. Never use a term that is explained later.
 - **Don't leave out steps.** If the reader must think "why?" or "how?" between two sentences, a sentence is missing. Being short isn't the same as being clear.
+- **Several reasons aren't equal.** When a "why?" has more than one, say first which one matters most, and then the others. Mention each fact at the place of its real reason: a reader who first meets the random GUID under "the key must be narrow" believes that its size is the problem. If a test can separate the reasons, run it and show both numbers.
+- **Show a change inside a structure before you measure it.** For a page split, a hash table or a queue, draw the state before and after with a few small values, such as four letters on a page. A table of measurements proves that something happens, but it doesn't explain it.
+- **Say which one is meant.** When two similar things are in use, such as a clustered and a nonclustered index, name the kind each time one is created, and show with a few real values what each contains. Otherwise, the reader applies what is true for one to the other.
 - **Follow one example with real values** through every step. In a chapter about consistent hashing: the helmet has the number 92, it walks past 99, and it meets server B at 28.
 - **A hard concept gets a chapter of its own,** with a picture, and not a paragraph inside another chapter.
 

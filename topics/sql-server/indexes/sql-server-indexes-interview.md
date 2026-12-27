@@ -117,6 +117,8 @@ An **index** solves this. The usual kind is a separate, sorted copy of some colu
 CREATE INDEX IX_Orders_CustomerId ON Orders (CustomerId);
 ```
 
+This is a **nonclustered index**: it stands next to the table, and `CREATE INDEX` creates this kind if we don't say anything else. `PK_Orders` in the plan above is the other kind, the clustered index, and chapter 2 compares the two.
+
 Then we run the same query again:
 
 ```sql
@@ -218,9 +220,9 @@ Each lookup goes through the three levels of the clustered index. So the 57 page
 
 The key of the clustered index is copied into every nonclustered index, so it matters for all of them. A good key has four properties:
 
-- **It is narrow.** An `int` needs 4 bytes and a `uniqueidentifier` 16. This is a GUID, a long value that is usually random. These bytes are repeated in every index.
+- **It is narrow.** Its bytes are repeated in every index. An `int` needs 4 bytes, and a `datetime2` needs up to 8.
 - **It is unique.** Otherwise, SQL Server adds a hidden number, the **uniqueifier**, to rows with the same key.
-- **It always grows,** like an `IDENTITY` column, for which SQL Server counts the numbers itself. New rows then go to the end of the table. If a new row belongs in a full page in the middle, SQL Server must move about half of this page to a new one. This is a page split, and chapter 11 shows what it does.
+- **It always grows,** like an `IDENTITY` column, for which SQL Server counts the numbers itself. New rows then go to the end of the table. If a new row belongs in a full page in the middle, SQL Server must move about half of this page to a new one. This is a **page split**, and chapter 11 shows what it does. A **GUID** (`uniqueidentifier`) is the usual bad example: its values are random, so new rows belong everywhere in the table. It also needs 16 bytes, but this is the smaller problem. Question 2.2 measures both.
 - **It never changes.** If it changes, the row must move, and every nonclustered index must be updated.
 
 An `int` or `bigint` with `IDENTITY` has all four.
@@ -237,7 +239,7 @@ An `int` or `bigint` with `IDENTITY` has all four.
 
 - The clustered index is the table: its leaf pages contain the complete rows. There can be only one.
 - A nonclustered index contains its columns and the clustered key. If the query needs more columns, a key lookup gets each row from the clustered index.
-- A good clustered key is narrow, unique and always growing, and it never changes.
+- A good clustered key is narrow, unique and always growing, and it never changes. A random GUID is a bad one, mainly because of page splits.
 - The primary key is clustered by default, but it doesn't have to be.
 - A table without a clustered index is a heap.
 
@@ -291,13 +293,29 @@ No, SQL Server was right. With the index, it must do 125,000 key lookups, and it
 
 ### INCLUDE: no more lookups
 
-The lookups are there because two columns are missing from the index. So we add them with `INCLUDE`. `DROP_EXISTING = ON` replaces the old index in one step:
+The lookups are there because two columns are missing from the index. It is nonclustered, so its leaf pages don't contain the complete rows. For customer 1, they begin like this:
+
+| CustomerId | OrderId |
+| --- | --- |
+| 1 | 8 |
+| 1 | 16 |
+| 1 | 24 |
+
+SQL Server must take each `OrderId` to the clustered index `PK_Orders`, only to get the date and the amount. So we add these two columns to our index with `INCLUDE`. `DROP_EXISTING = ON` replaces the old index in one step:
 
 ```sql
 CREATE INDEX IX_Orders_CustomerId ON Orders (CustomerId)
 INCLUDE (OrderDate, Amount)
 WITH (DROP_EXISTING = ON);
 ```
+
+Now the same leaf pages contain all four columns:
+
+| CustomerId | OrderId | OrderDate | Amount |
+| --- | --- | --- | --- |
+| 1 | 8 | 2025-01-01 00:08 | 306.00 |
+| 1 | 16 | 2025-01-01 00:16 | 112.00 |
+| 1 | 24 | 2025-01-01 00:24 | 408.00 |
 
 The query for customer 1, without a hint:
 
@@ -322,6 +340,7 @@ We didn't have to include `OrderId`. It is the clustered key, so it is in every 
 ### What you must know about covering indexes
 
 - **"Covering" belongs to an index and a query together.** The same index covers one query and not another. If somebody adds `Status` to the query, the lookups come back.
+- **Covering and composite aren't the same.** A **composite index** has several key columns, such as `(CustomerId, OrderDate)`, and is sorted by all of them. A covering index contains every column that the query needs, in the key or in `INCLUDE`. Ours is covering, but its key is only `CustomerId`.
 - **Key column or included column?** Key columns are sorted and stored on all levels of the tree, so you can search and sort by them. Included columns are stored only in the leaf pages. They only avoid the lookup.
 - **Columns for `WHERE`, `JOIN` and `ORDER BY` go into the key.** Columns that you only show go into `INCLUDE`.
 - **`SELECT *` can almost never be covered.** This is one more reason to name the columns.
@@ -1274,7 +1293,7 @@ Sort                                                  -          2
 Logical reads: 2,684
 ```
 
-It is faster for three reasons:
+It is faster for three reasons, and the first one saves most of the page reads:
 
 - **It reads only the columns that the query needs,** here two of seven.
 - **The values of one column are similar, so they can be compressed well.** For example, `Shipped` appears 998,000 times.
@@ -1558,7 +1577,23 @@ In both cases, the primary key stays as the rule for unique rows.
 
 #### <a id="answer-2-2"></a>2.2 Why is a random GUID a bad clustered key?
 
-New rows go to random places, so full pages must be split all the time. We insert 20,000 rows into two tables, one after the other:
+Mainly because its values are random. Its size is the smaller reason.
+
+The clustered index is the table, and its rows are stored in the order of the key. So the key of a new row decides which page it belongs to. An `IDENTITY` number is always the highest one. The row goes to the last page, and full pages stay as they are. But a random GUID can belong anywhere. Here, letters stand for the GUIDs, four rows fit on a page, and `C` arrives:
+
+```text
+Before   Page 1: A B D E     Page 2: K M P T
+
+After    Page 1: A B C _     Page 3: D E _ _     Page 2: K M P T
+```
+
+`C` belongs between `B` and `D`, but page 1 is full. SQL Server must create page 3 and move half of the rows there. This is a page split, and with random values, it happens again and again:
+
+- **Inserts are slower,** because each split moves rows and writes more to the log.
+- **The pages are partly empty,** so the same data needs more of them, on the disk and in memory.
+- **The new rows are spread over the whole table.** With `IDENTITY`, inserts need only the last page in memory. With random values, they can need any page.
+
+We insert 20,000 rows into two tables, to see how much this costs:
 
 ```sql
 CREATE TABLE OrdersById   (Id int IDENTITY PRIMARY KEY, Address char(100));
@@ -1584,10 +1619,34 @@ ORDER BY TableName DESC;
 TableName     Pages  PercentFull  PercentFragmented
 ------------  -----  -----------  -----------------
 OrdersById      282           98                  0
-OrdersByGuid    458           67                 98
+OrdersByGuid    457           67                 98
 ```
 
-Your numbers for the GUID differ a little, because the values are random. The pages are only partly full because of the page splits, and nearly all of them are out of order. Chapter 11 explains both columns. A GUID also has 16 bytes, and it is copied into every nonclustered index. `NEWSEQUENTIALID()`, or `Guid.CreateVersion7()` in .NET 9 and later, creates GUIDs that grow with time. But SQL Server compares the bytes of a GUID in an unusual order, so version 7 values don't arrive in sorted order there. If you need GUIDs, test it, or cluster by another column.
+The table with the GUID needs many more pages. (Your numbers differ a little, because the values are random.) But is this the size of the key, or the page splits? A rebuild creates the index again with full pages, so after it, only the size makes a difference:
+
+```sql
+ALTER INDEX ALL ON OrdersByGuid REBUILD;
+
+SELECT OBJECT_NAME(object_id) AS TableName, page_count AS Pages,
+       CAST(avg_page_space_used_in_percent AS int) AS PercentFull,
+       CAST(avg_fragmentation_in_percent AS int) AS PercentFragmented
+FROM   sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'SAMPLED')
+WHERE  object_id IN (OBJECT_ID('OrdersById'), OBJECT_ID('OrdersByGuid'))
+ORDER BY TableName DESC;
+```
+
+```text
+TableName     Pages  PercentFull  PercentFragmented
+------------  -----  -----------  -----------------
+OrdersById      282           98                  0
+OrdersByGuid    313           98                  0
+```
+
+The larger key costs only about 30 pages. The page splits cost about 140, and they start again with the next inserts. Chapter 11 explains the last two columns.
+
+The size matters more in the other indexes, because the 16 bytes are copied into every nonclustered index.
+
+**What if the application needs GUIDs?** Make the GUID a nonclustered primary key, and cluster by a column that grows. The small index on the GUID still has page splits, but the table doesn't. `NEWSEQUENTIALID()` creates GUIDs that grow. `Guid.CreateVersion7()` in .NET 9 and later also creates values that grow with time, but SQL Server compares the bytes of a GUID in an unusual order, so they don't arrive in sorted order there.
 
 #### <a id="answer-2-3"></a>2.3 A table without a clustered index
 
@@ -1650,11 +1709,11 @@ There is still no lookup. The price: when the status of an order changes, the in
 
 #### <a id="answer-3-2"></a>3.2 Why not put all columns into the key?
 
-It would work, but it has three disadvantages:
+Mainly because changes become more expensive. The queries would be just as fast, but there are three disadvantages, with the most important one first:
 
-- **The upper levels of the tree get larger,** because key columns are stored on all levels.
-- **Every change of such a column moves the entry** to another place in the index. A change of an included column only changes the entry.
+- **Every change of such a column moves the entry** to another place, because the index is sorted by it. A change of an included column stays in the same place.
 - **It says something wrong to the next developer:** that we search or sort by these columns.
+- **The upper levels of the tree get larger,** because key columns are stored on all levels. This is often a small effect. With the date and the amount in the key of our index, they grow from 9 to 14 pages, and the leaf level has 3,345 in both cases.
 
 The key also has limits: 32 columns and 1,700 bytes.
 
@@ -2213,7 +2272,7 @@ These are the bullets of all chapters, for the evening before the interview. If 
 
 - The clustered index is the table: its leaf pages contain the complete rows. There can be only one.
 - A nonclustered index contains its columns and the clustered key. If the query needs more columns, a key lookup gets each row from the clustered index.
-- A good clustered key is narrow, unique and always growing, and it never changes.
+- A good clustered key is narrow, unique and always growing, and it never changes. A random GUID is a bad one, mainly because of page splits.
 - The primary key is clustered by default, but it doesn't have to be.
 - A table without a clustered index is a heap.
 
